@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "shadcn@latest",
+        "mcp"
+      ]
+    },
+    "serena": {
+      "command": "C:\\Users\\AP\\.local\\bin\\uvx.exe",
+      "args": [
+        "--from",
+        "git+https://github.com/oraios/serena",
+        "serena",
+        "start-mcp-server"
+      ]
+    },
+    "shopify-dev-mcp": {
+      "command": "cmd",
+      "args": ["/k", "npx", "-y", "@shopify/dev-mcp@latest"]
+    }
+  }
+}

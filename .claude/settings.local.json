@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__serena__list_dir",
+      "mcp__serena__read_file",
+      "mcp__serena__activate_project",
+      "mcp__shadcn__get_project_registries",
+      "mcp__shadcn__search_items_in_registries",
+      "mcp__shadcn__list_items_in_registries",
+      "mcp__serena__initial_instructions",
+      "mcp__serena__list_memories",
+      "mcp__shadcn__view_items_in_registries",
+      "Bash(npx shadcn@latest add carousel avatar skeleton sheet navigation-menu tooltip dialog scroll-area -y)",
+      "mcp__serena__replace_content",
+      "Bash(npm run build:*)",
+      "mcp__serena__replace_symbol_body",
+      "mcp__serena__create_text_file",
+      "WebSearch"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "shadcn",
+    "serena"
+  ]
+}

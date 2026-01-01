@@ -1,0 +1,366 @@
+// Product Service
+// Bridges Shopify products to the app's Product type
+
+import type { Product, ProductTag, ProductBadge } from "@/types";
+import {
+  isShopifyEnabled,
+  getAllProducts as shopifyGetAllProducts,
+  getProductsByTag as shopifyGetProductsByTag,
+  getProductsByCollection as shopifyGetProductsByCollection,
+  getProductByHandle as shopifyGetProductByHandle,
+  searchProducts as shopifySearchProducts,
+  type ShopifyProduct,
+} from "./shopify";
+import { products as staticProducts } from "@/data/products";
+
+// Brand mapping from Shopify vendor to internal brand slug
+const vendorToBrand: Record<string, string> = {
+  GAN: "gan",
+  GANCUBE: "gan",
+  MoYu: "moyu",
+  QiYi: "qiyi",
+  "X-Man": "xman",
+  YJ: "yj",
+  DaYan: "dayan",
+  Cubing: "other",
+};
+
+// Category mapping from Shopify productType to internal category
+const productTypeToCategory: Record<string, string> = {
+  "3x3": "3x3-cubes",
+  "2x2": "2x2-cubes",
+  "4x4": "big-cubes",
+  "5x5": "big-cubes",
+  "6x6": "big-cubes",
+  "7x7": "big-cubes",
+  Pyraminx: "special-puzzles",
+  Megaminx: "special-puzzles",
+  Skewb: "special-puzzles",
+  "Square-1": "special-puzzles",
+  Timer: "accessories",
+  Accessories: "accessories",
+  "Smart Cube": "smart-cubes",
+  Lube: "accessories",
+};
+
+// Determine category from product type or tags
+function determineCategory(shopifyProduct: ShopifyProduct): string {
+  // Check product type first
+  const productType = shopifyProduct.productType?.toLowerCase() || "";
+  
+  for (const [key, value] of Object.entries(productTypeToCategory)) {
+    if (productType.includes(key.toLowerCase())) {
+      return value;
+    }
+  }
+  
+  // Check tags for category hints
+  const tags = shopifyProduct.tags.map((t) => t.toLowerCase());
+  
+  if (tags.includes("3x3") || tags.includes("3x3 cube")) return "3x3-cubes";
+  if (tags.includes("2x2") || tags.includes("2x2 cube")) return "2x2-cubes";
+  if (tags.some((t) => ["4x4", "5x5", "6x6", "7x7"].includes(t))) return "big-cubes";
+  if (tags.includes("smart cube") || tags.includes("bluetooth")) return "smart-cubes";
+  if (tags.includes("timer") || tags.includes("accessory") || tags.includes("accessories")) return "accessories";
+  if (tags.some((t) => ["pyraminx", "megaminx", "skewb", "square-1"].includes(t))) return "special-puzzles";
+  
+  return "3x3-cubes"; // Default category
+}
+
+// Determine skill level from tags
+function determineSkillLevel(
+  tags: string[]
+): "beginner" | "intermediate" | "competition" | undefined {
+  const lowerTags = tags.map((t) => t.toLowerCase());
+  
+  if (lowerTags.includes("beginner") || lowerTags.includes("entry level")) {
+    return "beginner";
+  }
+  if (lowerTags.includes("intermediate")) {
+    return "intermediate";
+  }
+  if (lowerTags.includes("competition") || lowerTags.includes("pro") || lowerTags.includes("flagship")) {
+    return "competition";
+  }
+  
+  return undefined;
+}
+
+// Convert Shopify tags to ProductTag array
+function convertTags(shopifyProduct: ShopifyProduct): ProductTag[] {
+  const tags: ProductTag[] = [];
+  const lowerTags = shopifyProduct.tags.map((t) => t.toLowerCase());
+  
+  // Tech tags
+  if (lowerTags.some((t) => t.includes("magnetic") || t.includes("magnet"))) {
+    tags.push({ label: "Magnetic", type: "tech" });
+  }
+  if (lowerTags.includes("maglev")) {
+    tags.push({ label: "MagLev", type: "tech" });
+  }
+  if (lowerTags.includes("bluetooth") || lowerTags.includes("smart")) {
+    tags.push({ label: "Smart", type: "tech" });
+  }
+  if (lowerTags.includes("bluetooth")) {
+    tags.push({ label: "Bluetooth", type: "tech" });
+  }
+  
+  // Feature tags
+  if (lowerTags.includes("uv") || lowerTags.includes("uv coated")) {
+    tags.push({ label: "UV Coated", type: "feature" });
+  }
+  if (lowerTags.includes("stickerless")) {
+    tags.push({ label: "Stickerless", type: "feature" });
+  }
+  if (lowerTags.includes("frosted")) {
+    tags.push({ label: "Frosted", type: "feature" });
+  }
+  
+  // Size/weight from variant title or product description
+  const variant = shopifyProduct.variants.edges[0]?.node;
+  if (variant?.title && variant.title !== "Default Title") {
+    tags.push({ label: variant.title, type: "feature" });
+  }
+  
+  return tags.slice(0, 4); // Limit to 4 tags
+}
+
+// Determine badges from tags and prices
+function determineBadges(shopifyProduct: ShopifyProduct): ProductBadge[] {
+  const badges: ProductBadge[] = [];
+  const lowerTags = shopifyProduct.tags.map((t) => t.toLowerCase());
+  
+  // Check for sale (compare at price exists and is higher)
+  const price = parseFloat(shopifyProduct.priceRange.minVariantPrice.amount);
+  const compareAtPrice = parseFloat(
+    shopifyProduct.compareAtPriceRange?.minVariantPrice?.amount || "0"
+  );
+  if (compareAtPrice > price) {
+    badges.push("SALE");
+  }
+  
+  // Check tags for badges
+  if (lowerTags.includes("new") || lowerTags.includes("new-arrival") || lowerTags.includes("new arrival")) {
+    badges.push("NEW");
+  }
+  if (lowerTags.includes("flagship") || lowerTags.includes("pro")) {
+    badges.push("PRO");
+  }
+  if (lowerTags.includes("popular") || lowerTags.includes("bestseller") || lowerTags.includes("best-seller")) {
+    badges.push("POPULAR");
+  }
+  if (lowerTags.includes("smart") || lowerTags.includes("bluetooth")) {
+    badges.push("SMART_TECH");
+  }
+  
+  return badges;
+}
+
+// Convert Shopify product to internal Product type
+export function shopifyToProduct(shopifyProduct: ShopifyProduct): Product {
+  const variant = shopifyProduct.variants.edges[0]?.node;
+  const images = shopifyProduct.images.edges.map((edge) => edge.node.url);
+  const price = parseFloat(shopifyProduct.priceRange.minVariantPrice.amount) || 0;
+  
+  // Handle compare at price
+  const compareAtAmount = shopifyProduct.compareAtPriceRange?.minVariantPrice?.amount;
+  const originalPrice =
+    compareAtAmount && parseFloat(compareAtAmount) > price
+      ? parseFloat(compareAtAmount)
+      : undefined;
+  
+  const brand = vendorToBrand[shopifyProduct.vendor] || shopifyProduct.vendor?.toLowerCase() || "other";
+  const category = determineCategory(shopifyProduct);
+  const tags = convertTags(shopifyProduct);
+  const badges = determineBadges(shopifyProduct);
+  const skillLevel = determineSkillLevel(shopifyProduct.tags);
+  const isFlagship = shopifyProduct.tags.some((t) => 
+    t.toLowerCase() === "flagship" || t.toLowerCase() === "pro"
+  );
+  
+  return {
+    id: shopifyProduct.id.split("/").pop() || shopifyProduct.id,
+    name: shopifyProduct.title,
+    slug: shopifyProduct.handle,
+    price,
+    originalPrice,
+    currency: "AED",
+    rating: 4.5, // Default rating - could be enhanced with metafields or reviews app
+    reviewsCount: 0, // Default - could be enhanced
+    image: shopifyProduct.featuredImage?.url || images[0] || "/placeholder.jpg",
+    images: images.length > 0 ? images : ["/placeholder.jpg"],
+    tags,
+    badges,
+    category,
+    brand,
+    inStock: shopifyProduct.availableForSale,
+    skillLevel,
+    isFlagship,
+    description: shopifyProduct.description?.substring(0, 200) || undefined,
+    // Store Shopify-specific fields for later use
+    shopifyId: shopifyProduct.id,
+    variantId: variant?.id,
+  } as Product & { shopifyId?: string; variantId?: string };
+}
+
+// ===== PUBLIC API =====
+
+// Get all products
+export async function getProducts(): Promise<Product[]> {
+  if (isShopifyEnabled()) {
+    try {
+      const shopifyProducts = await shopifyGetAllProducts(100);
+      return shopifyProducts.map(shopifyToProduct);
+    } catch (error) {
+      console.error("Failed to fetch from Shopify, using static data:", error);
+      return staticProducts;
+    }
+  }
+  return staticProducts;
+}
+
+// Get hot deals (products with compare at price)
+export async function getHotDeals(): Promise<Product[]> {
+  const products = await getProducts();
+  return products.filter((p) => p.originalPrice && p.originalPrice > p.price);
+}
+
+// Get new arrivals
+export async function getNewArrivals(): Promise<Product[]> {
+  if (isShopifyEnabled()) {
+    try {
+      const shopifyProducts = await shopifyGetProductsByTag("new-arrival", 20);
+      if (shopifyProducts.length > 0) {
+        return shopifyProducts.map(shopifyToProduct);
+      }
+      // Fallback: try "new" tag
+      const altProducts = await shopifyGetProductsByTag("new", 20);
+      if (altProducts.length > 0) {
+        return altProducts.map(shopifyToProduct);
+      }
+    } catch (error) {
+      console.error("Failed to fetch new arrivals from Shopify:", error);
+    }
+  }
+  return staticProducts.filter((p) => p.badges.includes("NEW"));
+}
+
+// Get best sellers
+export async function getBestSellers(): Promise<Product[]> {
+  if (isShopifyEnabled()) {
+    try {
+      const shopifyProducts = await shopifyGetProductsByTag("bestseller", 20);
+      if (shopifyProducts.length > 0) {
+        return shopifyProducts.map(shopifyToProduct);
+      }
+      // Fallback: try collection
+      const collectionProducts = await shopifyGetProductsByCollection("best-sellers", 20);
+      if (collectionProducts.length > 0) {
+        return collectionProducts.map(shopifyToProduct);
+      }
+    } catch (error) {
+      console.error("Failed to fetch best sellers from Shopify:", error);
+    }
+  }
+  return staticProducts
+    .filter((p) => p.reviewsCount > 100)
+    .sort((a, b) => b.reviewsCount - a.reviewsCount);
+}
+
+// Get flagship products
+export async function getFlagshipProducts(): Promise<Product[]> {
+  if (isShopifyEnabled()) {
+    try {
+      const shopifyProducts = await shopifyGetProductsByTag("flagship", 10);
+      if (shopifyProducts.length > 0) {
+        return shopifyProducts.map(shopifyToProduct);
+      }
+    } catch (error) {
+      console.error("Failed to fetch flagship products from Shopify:", error);
+    }
+  }
+  return staticProducts.filter((p) => p.isFlagship);
+}
+
+// Get products by category
+export async function getProductsByCategory(categorySlug: string): Promise<Product[]> {
+  if (isShopifyEnabled()) {
+    try {
+      // Try to get products from a collection matching the category
+      const collectionProducts = await shopifyGetProductsByCollection(categorySlug, 50);
+      if (collectionProducts.length > 0) {
+        return collectionProducts.map(shopifyToProduct);
+      }
+    } catch (error) {
+      console.error("Failed to fetch category from Shopify:", error);
+    }
+  }
+  return staticProducts.filter((p) => p.category === categorySlug);
+}
+
+// Get products by brand
+export async function getProductsByBrand(brandSlug: string): Promise<Product[]> {
+  if (isShopifyEnabled()) {
+    try {
+      const brandName = Object.entries(vendorToBrand).find(
+        ([, slug]) => slug === brandSlug
+      )?.[0] || brandSlug;
+      const shopifyProducts = await shopifySearchProducts(`vendor:${brandName}`, 50);
+      return shopifyProducts.map(shopifyToProduct);
+    } catch (error) {
+      console.error("Failed to fetch brand products from Shopify:", error);
+    }
+  }
+  return staticProducts.filter((p) => p.brand === brandSlug);
+}
+
+// Get products by skill level
+export async function getProductsBySkillLevel(
+  level: "beginner" | "intermediate" | "competition"
+): Promise<Product[]> {
+  if (isShopifyEnabled()) {
+    try {
+      const shopifyProducts = await shopifyGetProductsByTag(level, 20);
+      if (shopifyProducts.length > 0) {
+        return shopifyProducts.map(shopifyToProduct);
+      }
+    } catch (error) {
+      console.error("Failed to fetch skill level products from Shopify:", error);
+    }
+  }
+  return staticProducts.filter((p) => p.skillLevel === level);
+}
+
+// Get product by slug
+export async function getProductBySlug(slug: string): Promise<Product | null> {
+  if (isShopifyEnabled()) {
+    try {
+      const shopifyProduct = await shopifyGetProductByHandle(slug);
+      if (shopifyProduct) {
+        return shopifyToProduct(shopifyProduct);
+      }
+    } catch (error) {
+      console.error("Failed to fetch product from Shopify:", error);
+    }
+  }
+  return staticProducts.find((p) => p.slug === slug) || null;
+}
+
+// Search products
+export async function searchProductsQuery(query: string): Promise<Product[]> {
+  if (isShopifyEnabled()) {
+    try {
+      const shopifyProducts = await shopifySearchProducts(query, 20);
+      return shopifyProducts.map(shopifyToProduct);
+    } catch (error) {
+      console.error("Failed to search Shopify:", error);
+    }
+  }
+  const lowerQuery = query.toLowerCase();
+  return staticProducts.filter(
+    (p) =>
+      p.name.toLowerCase().includes(lowerQuery) ||
+      p.description?.toLowerCase().includes(lowerQuery) ||
+      p.tags.some((t) => t.label.toLowerCase().includes(lowerQuery))
+  );
+}
