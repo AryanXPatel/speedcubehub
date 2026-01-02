@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { DM_Sans, Inter, Noto_Sans_Arabic, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, Noto_Sans_Arabic, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-// Display font - for headings and hero text
-const dmSans = DM_Sans({
+// Display font - Modern, clean geometric sans for headings
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-display",
   weight: ["400", "500", "600", "700", "800"],
@@ -76,18 +76,11 @@ export default function RootLayout({
     <html
       lang={locale}
       dir={dir}
-      className={`${dmSans.variable} ${inter.variable} ${notoArabic.variable} ${geistMono.variable}`}
+      className={`${plusJakarta.variable} ${inter.variable} ${notoArabic.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <head>
-        {/* Preload critical fonts */}
-        <link
-          rel="preload"
-          href="https://fonts.gstatic.com/s/dmsans/v15/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwAop1hS2fj.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
+        {/* Fonts automatically optimized by next/font */}
       </head>
       <body className="antialiased min-h-screen bg-background text-foreground">
         {children}

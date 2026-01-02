@@ -12,36 +12,61 @@ interface WholesaleSectionProps {
 
 export function WholesaleSection({ className }: WholesaleSectionProps) {
   return (
-    <section className={cn("py-12 md:py-16", className)}>
+    <section className={cn("py-16 md:py-20 bg-white", className)}>
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+        <div className="grid md:grid-cols-2 gap-5 md:gap-6">
           {/* Wholesale */}
-          <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-6 md:p-8">
-            <h3 className="text-xl md:text-2xl font-bold text-neutral-900 dark:text-white mb-3">
-              WHOLESALE SOLUTIONS
+          <div 
+            className={cn(
+              "bg-[var(--neutral-50)] rounded-xl p-6 md:p-8",
+              "border border-[var(--neutral-100)]",
+              "transition-all duration-300",
+              "hover:border-[var(--neutral-200)]",
+              "hover:shadow-lg hover:shadow-black/[0.03]"
+            )}
+          >
+            <h3 className="text-display text-xl md:text-2xl font-bold text-[var(--neutral-900)] mb-3">
+              Wholesale Solutions
             </h3>
-            <p className="text-neutral-600 dark:text-neutral-400 text-sm mb-6">
-              WE OFFER COMPETITIVE WHOLESALE PRICING FOR STORES AND CLUBS AROUND THE WORLD.
+            <p className="text-[var(--neutral-600)] text-sm mb-6 leading-relaxed">
+              We offer competitive wholesale pricing for stores and clubs around the world. Partner with us for the best speedcubing products.
             </p>
-            <Button asChild variant="outline">
-              <Link href="/wholesale">CONTACT SALES</Link>
+            <Button asChild variant="outline" className="group">
+              <Link href="/wholesale" className="flex items-center gap-2">
+                Contact Sales
+                <HugeiconsIcon 
+                  icon={ArrowRight01Icon} 
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl-flip" 
+                />
+              </Link>
             </Button>
           </div>
 
           {/* Philosophy */}
-          <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-6 md:p-8">
-            <h3 className="text-xl md:text-2xl font-bold text-neutral-900 dark:text-white mb-3">
-              THE SPEEDCUBEHUB WAY
+          <div 
+            className={cn(
+              "bg-[var(--neutral-50)] rounded-xl p-6 md:p-8",
+              "border border-[var(--neutral-100)]",
+              "transition-all duration-300",
+              "hover:border-[var(--neutral-200)]",
+              "hover:shadow-lg hover:shadow-black/[0.03]"
+            )}
+          >
+            <h3 className="text-display text-xl md:text-2xl font-bold text-[var(--neutral-900)] mb-3">
+              The SpeedCubeHub Way
             </h3>
-            <p className="text-neutral-600 dark:text-neutral-400 text-sm mb-6">
-              Our goal is to provide the best speedcubing experience to everyone. We believe in quality over quantity. Innovation in magnetic systems and plastic molding techniques sets us apart from the competition.
+            <p className="text-[var(--neutral-600)] text-sm mb-6 leading-relaxed">
+              Our goal is to provide the best speedcubing experience to everyone. We believe in quality over quantity. Innovation in magnetic systems and plastic molding techniques sets us apart.
             </p>
             <Link
               href="/about"
-              className="inline-flex items-center gap-1 text-sm font-medium text-neutral-900 dark:text-white hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--neutral-900)] hover:text-[var(--brand-600)] transition-colors duration-200 group"
             >
-              OUR PHILOSOPHY
-              <HugeiconsIcon icon={ArrowRight01Icon} className="w-4 h-4" />
+              Our Philosophy
+              <HugeiconsIcon 
+                icon={ArrowRight01Icon} 
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl-flip" 
+              />
             </Link>
           </div>
         </div>

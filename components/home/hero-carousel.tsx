@@ -21,7 +21,7 @@ interface HeroCarouselProps {
 export function HeroCarousel({
   slides,
   autoPlay = true,
-  interval = 5000,
+  interval = 6000,
   className,
 }: HeroCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -34,7 +34,7 @@ export function HeroCarousel({
       setCurrentIndex((prev) => (prev + 1) % slides.length);
       setProgress(0);
       setIsTransitioning(false);
-    }, 200);
+    }, 150);
   }, [slides.length]);
 
   const prevSlide = () => {
@@ -43,7 +43,7 @@ export function HeroCarousel({
       setCurrentIndex((prev) => (prev - 1 + slides.length) % slides.length);
       setProgress(0);
       setIsTransitioning(false);
-    }, 200);
+    }, 150);
   };
 
   const goToSlide = (index: number) => {
@@ -53,7 +53,7 @@ export function HeroCarousel({
       setCurrentIndex(index);
       setProgress(0);
       setIsTransitioning(false);
-    }, 200);
+    }, 150);
   };
 
   useEffect(() => {
@@ -75,63 +75,64 @@ export function HeroCarousel({
   const currentSlide = slides[currentIndex];
 
   return (
-    <section className={cn("relative overflow-hidden", className)}>
-      {/* Dark gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[var(--neutral-950)] via-[var(--neutral-900)] to-[var(--neutral-950)]" />
-
-      {/* Subtle radial glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[var(--burgundy-900)]/20 via-transparent to-transparent" />
+    <section className={cn("relative overflow-hidden bg-white", className)}>
+      {/* Subtle gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[var(--neutral-50)] via-white to-[var(--brand-50)]/30" />
+      
+      {/* Decorative elements */}
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[var(--brand-50)]/40 to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-[var(--brand-100)]/20 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2 pointer-events-none" />
 
       <div className="container mx-auto px-4 relative">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center min-h-[520px] md:min-h-[600px] py-10 md:py-16">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[480px] md:min-h-[540px] py-12 md:py-16">
           {/* Content */}
           <div
             className={cn(
               "order-2 lg:order-1 text-center lg:text-start",
-              "transition-all duration-300",
-              isTransitioning ? "opacity-0 translate-y-4" : "opacity-100 translate-y-0"
+              "transition-all duration-200",
+              isTransitioning ? "opacity-0 translate-y-3" : "opacity-100 translate-y-0"
             )}
           >
             {/* Badges */}
-            <div className="flex items-center gap-2.5 justify-center lg:justify-start mb-5">
+            <div className="flex items-center gap-2 justify-center lg:justify-start mb-4">
               {currentSlide.badge && (
-                <Badge className="bg-[var(--burgundy-600)] hover:bg-[var(--burgundy-500)] text-white px-3 py-1 text-xs font-medium tracking-wide">
+                <Badge className="bg-[var(--brand-600)] hover:bg-[var(--brand-500)] text-white px-3 py-1 text-[10px] font-semibold tracking-wide">
                   {currentSlide.badge}
                 </Badge>
               )}
               {currentSlide.stockBadge && (
                 <Badge
                   variant="outline"
-                  className="border-emerald-500/50 bg-emerald-500/10 text-emerald-400 px-3 py-1"
+                  className="border-emerald-300 bg-emerald-50 text-emerald-700 px-3 py-1 text-[10px] font-semibold"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 me-1.5 animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 me-1.5 animate-subtle-pulse" />
                   {currentSlide.stockBadge}
                 </Badge>
               )}
             </div>
 
             {/* Title */}
-            <h1 className="text-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-white mb-2 leading-[1.1]">
+            <h1 className="text-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--neutral-900)] mb-1.5 leading-[1.08]">
               {currentSlide.title}
             </h1>
-            <h2 className="text-display text-2xl md:text-3xl lg:text-4xl font-bold text-[var(--burgundy-400)] mb-4">
+            <h2 className="text-display text-2xl md:text-3xl lg:text-4xl font-semibold text-[var(--brand-600)] mb-4">
               {currentSlide.subtitle}
             </h2>
 
             {/* Description */}
-            <p className="text-[var(--neutral-400)] text-base md:text-lg mb-8 max-w-lg mx-auto lg:mx-0">
+            <p className="text-[var(--neutral-600)] text-base md:text-lg mb-6 max-w-md mx-auto lg:mx-0 leading-relaxed">
               {currentSlide.description}
             </p>
 
             {/* Specs */}
             {currentSlide.specs && (
-              <div className="flex flex-wrap items-center gap-6 md:gap-8 justify-center lg:justify-start mb-8">
+              <div className="flex flex-wrap items-center gap-6 md:gap-8 justify-center lg:justify-start mb-6">
                 {currentSlide.specs.map((spec, index) => (
                   <div key={index} className="flex flex-col">
-                    <span className="text-eyebrow text-[var(--neutral-500)] mb-1">
+                    <span className="text-eyebrow text-[var(--neutral-400)] mb-0.5">
                       {spec.label}
                     </span>
-                    <span className="font-semibold text-white text-lg">
+                    <span className="font-semibold text-[var(--neutral-900)] text-base">
                       {spec.value}
                     </span>
                   </div>
@@ -140,12 +141,12 @@ export function HeroCarousel({
             )}
 
             {/* Price & CTAs */}
-            <div className="flex flex-col sm:flex-row items-center gap-5 justify-center lg:justify-start">
+            <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
               <div className="text-start">
-                <p className="text-eyebrow text-[var(--neutral-500)] mb-1">
+                <p className="text-eyebrow text-[var(--neutral-400)] mb-0.5">
                   Starting at
                 </p>
-                <p className="text-2xl md:text-3xl font-bold text-white">
+                <p className="text-2xl md:text-3xl font-bold text-[var(--neutral-900)]">
                   {formatPrice(currentSlide.price, currentSlide.currency)}
                 </p>
               </div>
@@ -154,10 +155,11 @@ export function HeroCarousel({
                   asChild
                   size="lg"
                   className={cn(
-                    "bg-[var(--burgundy-600)] hover:bg-[var(--burgundy-500)]",
+                    "bg-[var(--brand-600)] hover:bg-[var(--brand-500)]",
                     "text-white font-medium px-6",
-                    "transition-all duration-300",
-                    "btn-glow"
+                    "transition-all duration-200",
+                    "hover:shadow-lg hover:shadow-[var(--brand-500)]/20",
+                    "hover:-translate-y-0.5"
                   )}
                 >
                   <Link href={currentSlide.ctaPrimary.href} className="flex items-center gap-2">
@@ -170,7 +172,7 @@ export function HeroCarousel({
                     asChild
                     variant="outline"
                     size="lg"
-                    className="border-white/20 text-white hover:bg-white/10 hover:border-white/30 transition-all duration-300"
+                    className="border-[var(--neutral-200)] text-[var(--neutral-700)] hover:bg-[var(--neutral-50)] hover:border-[var(--neutral-300)] transition-all duration-200"
                   >
                     <Link href={currentSlide.ctaSecondary.href}>
                       {currentSlide.ctaSecondary.label}
@@ -185,38 +187,39 @@ export function HeroCarousel({
           <div
             className={cn(
               "order-1 lg:order-2 relative",
-              "transition-all duration-300",
-              isTransitioning ? "opacity-0 scale-95" : "opacity-100 scale-100"
+              "transition-all duration-200",
+              isTransitioning ? "opacity-0 scale-97" : "opacity-100 scale-100"
             )}
           >
-            <div className="relative aspect-square max-w-[380px] md:max-w-[480px] mx-auto">
-              {/* Spotlight effect from top */}
-              <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[150%] h-[60%] bg-[radial-gradient(ellipse_at_top_center,_var(--tw-gradient-stops))] from-white/15 via-white/5 to-transparent pointer-events-none animate-spotlight" />
-
-              {/* Ambient glow behind product */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[var(--burgundy-500)]/10 to-amber-500/10 rounded-full blur-3xl scale-75 opacity-60" />
+            <div className="relative aspect-square max-w-[340px] md:max-w-[420px] mx-auto">
+              {/* Soft glow behind product */}
+              <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand-200)]/40 via-[var(--brand-100)]/30 to-transparent rounded-full blur-3xl scale-90" />
+              
+              {/* Subtle ring decoration */}
+              <div className="absolute inset-4 border border-[var(--neutral-200)]/50 rounded-full" />
+              <div className="absolute inset-8 border border-[var(--neutral-200)]/30 rounded-full" />
 
               {/* Image Container */}
-              <div className="relative w-full h-full">
+              <div className="relative w-full h-full animate-float">
                 <Image
                   src={currentSlide.image}
                   alt={`${currentSlide.title} ${currentSlide.subtitle}`}
                   fill
-                  className="object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+                  className="object-contain drop-shadow-xl"
                   priority
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               </div>
 
-              {/* Floating Stats Card - Glass morphism */}
-              <div className="absolute top-8 end-0 glass-dark rounded-xl shadow-2xl p-4 hidden md:block border border-white/10">
-                <p className="text-eyebrow text-[var(--neutral-500)] mb-0.5">
+              {/* Stats Card - Clean style */}
+              <div className="absolute top-6 end-0 bg-white rounded-xl shadow-lg shadow-black/5 p-3 hidden md:block border border-[var(--neutral-100)]">
+                <p className="text-eyebrow text-[var(--neutral-400)] mb-0.5">
                   Precision
                 </p>
-                <p className="text-2xl font-bold text-white">
+                <p className="text-xl font-bold text-[var(--neutral-900)]">
                   0.001s
                 </p>
-                <p className="text-xs text-[var(--neutral-400)]">
+                <p className="text-[10px] text-[var(--neutral-500)]">
                   Tracking Accuracy
                 </p>
               </div>
@@ -229,33 +232,35 @@ export function HeroCarousel({
           {/* Arrow Controls */}
           <button
             onClick={prevSlide}
-            className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-200 border border-white/10"
+            className="p-2 rounded-full bg-white hover:bg-[var(--neutral-50)] transition-all duration-200 border border-[var(--neutral-200)] shadow-sm hover:shadow-md"
             aria-label="Previous slide"
           >
-            <HugeiconsIcon icon={ArrowLeft01Icon} className="w-4 h-4 text-white rtl-flip" />
+            <HugeiconsIcon icon={ArrowLeft01Icon} className="w-4 h-4 text-[var(--neutral-600)] rtl-flip" />
           </button>
 
-          {/* Slide indicator */}
-          <div className="flex items-center gap-1 text-sm text-[var(--neutral-400)]">
-            <span className="font-medium text-white">0{currentIndex + 1}</span>
-            <span className="mx-2">—</span>
-            {/* Progress bar */}
-            <div className="w-24 h-0.5 bg-white/20 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-[var(--burgundy-500)] rounded-full transition-all duration-100"
-                style={{ width: `${progress}%` }}
+          {/* Slide indicators */}
+          <div className="flex items-center gap-2">
+            {slides.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => goToSlide(index)}
+                className={cn(
+                  "h-1.5 rounded-full transition-all duration-300",
+                  index === currentIndex 
+                    ? "w-8 bg-[var(--brand-600)]" 
+                    : "w-1.5 bg-[var(--neutral-300)] hover:bg-[var(--neutral-400)]"
+                )}
+                aria-label={`Go to slide ${index + 1}`}
               />
-            </div>
-            <span className="mx-2">—</span>
-            <span>0{slides.length}</span>
+            ))}
           </div>
 
           <button
             onClick={nextSlide}
-            className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-200 border border-white/10"
+            className="p-2 rounded-full bg-white hover:bg-[var(--neutral-50)] transition-all duration-200 border border-[var(--neutral-200)] shadow-sm hover:shadow-md"
             aria-label="Next slide"
           >
-            <HugeiconsIcon icon={ArrowRight01Icon} className="w-4 h-4 text-white rtl-flip" />
+            <HugeiconsIcon icon={ArrowRight01Icon} className="w-4 h-4 text-[var(--neutral-600)] rtl-flip" />
           </button>
         </div>
       </div>

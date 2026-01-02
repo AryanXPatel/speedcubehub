@@ -33,13 +33,13 @@ export function TrustBadgesSection({
   return (
     <section
       className={cn(
-        "py-4 bg-[var(--neutral-100)] dark:bg-[var(--neutral-900)]/50",
-        "border-y border-[var(--neutral-200)] dark:border-white/5",
+        "py-4 bg-[var(--neutral-50)]",
+        "border-y border-[var(--neutral-100)]",
         className
       )}
     >
       <div className="container mx-auto px-4">
-        <div className="flex flex-wrap items-center justify-center md:justify-between gap-x-4 gap-y-3 md:gap-x-0">
+        <div className="flex flex-wrap items-center justify-center md:justify-between gap-x-6 gap-y-3">
           {badges.map((badge, index) => {
             const IconComponent = iconMap[badge.icon] || Award01Icon;
             const isLast = index === badges.length - 1;
@@ -48,30 +48,25 @@ export function TrustBadgesSection({
               <div
                 key={badge.id}
                 className={cn(
-                  "flex items-center gap-3 px-4 py-2",
+                  "flex items-center gap-3 px-3 py-2",
                   "group cursor-default",
-                  // Divider between items (hidden on mobile, shown on md+)
-                  !isLast && "md:border-e md:border-[var(--neutral-200)] dark:md:border-white/10"
+                  !isLast && "md:border-e md:border-[var(--neutral-200)]"
                 )}
               >
                 {/* Icon */}
-                <div className="flex-shrink-0">
+                <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-white flex items-center justify-center border border-[var(--neutral-200)] shadow-sm group-hover:border-[var(--brand-200)] transition-colors duration-200">
                   <HugeiconsIcon
                     icon={IconComponent}
-                    className={cn(
-                      "w-5 h-5",
-                      "text-[var(--neutral-500)] group-hover:text-[var(--burgundy-600)]",
-                      "transition-colors duration-200"
-                    )}
+                    className="w-4 h-4 text-[var(--neutral-600)] group-hover:text-[var(--brand-600)] transition-colors duration-200"
                   />
                 </div>
 
                 {/* Text */}
                 <div className="flex flex-col">
-                  <span className="text-xs font-semibold text-[var(--neutral-800)] dark:text-white leading-tight">
+                  <span className="text-xs font-semibold text-[var(--neutral-800)] leading-tight">
                     {badge.title}
                   </span>
-                  <span className="text-[10px] text-[var(--neutral-500)] dark:text-[var(--neutral-400)] leading-tight hidden sm:block">
+                  <span className="text-[10px] text-[var(--neutral-500)] leading-tight hidden sm:block">
                     {badge.description}
                   </span>
                 </div>

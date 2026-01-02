@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { InstagramIcon } from "@hugeicons/core-free-icons";
+import Image from "next/image";
+import { InstagramIcon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -19,28 +19,34 @@ export function InstagramFeedSection({
   className,
 }: InstagramFeedSectionProps) {
   return (
-    <section className={cn("py-12 md:py-16", className)}>
+    <section className={cn("py-16 md:py-20 bg-[var(--neutral-50)]", className)}>
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs md:text-sm font-medium tracking-[0.2em] uppercase text-neutral-500 mb-2">
+            <p className="text-eyebrow text-[var(--neutral-500)] mb-2">
               JOIN THE MOVEMENT
             </p>
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
-              ON INSTAGRAM
+            <h2 className="text-display text-2xl md:text-3xl font-bold tracking-tight text-[var(--neutral-900)]">
+              On Instagram
             </h2>
           </div>
           <Button
             asChild
-            className="bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+            className="bg-[var(--neutral-900)] hover:bg-[var(--neutral-800)] text-white group"
           >
             <a
               href={`https://instagram.com/${handle.replace("@", "")}`}
               target="_blank"
               rel="noopener noreferrer"
+              className="flex items-center gap-2"
             >
-              FOLLOW US {handle} →
+              <HugeiconsIcon icon={InstagramIcon} className="w-4 h-4" />
+              Follow {handle}
+              <HugeiconsIcon 
+                icon={ArrowRight01Icon} 
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl-flip" 
+              />
             </a>
           </Button>
         </div>
@@ -53,23 +59,30 @@ export function InstagramFeedSection({
               href={post.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative aspect-square bg-neutral-200 dark:bg-neutral-800 rounded-lg overflow-hidden"
+              className={cn(
+                "group relative aspect-square rounded-lg overflow-hidden",
+                "bg-[var(--neutral-100)]",
+                "transition-all duration-300",
+                "hover:shadow-lg hover:shadow-black/[0.06]",
+                "animate-fade-in-up"
+              )}
+              style={{ animationDelay: `${index * 40}ms` }}
             >
-              {/* Placeholder - Replace with actual images */}
+              {/* Placeholder */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-16 h-16 bg-neutral-300 dark:bg-neutral-700 rounded-lg flex items-center justify-center">
+                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
                   <HugeiconsIcon
                     icon={InstagramIcon}
-                    className="w-6 h-6 text-neutral-500"
+                    className="w-5 h-5 text-[var(--neutral-400)]"
                   />
                 </div>
               </div>
 
               {/* Hover Overlay */}
-              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div className="absolute inset-0 bg-[var(--brand-600)]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                 <HugeiconsIcon
                   icon={InstagramIcon}
-                  className="w-8 h-8 text-white"
+                  className="w-6 h-6 text-white"
                 />
               </div>
             </a>

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import type { Product } from "@/types";
 import { cn } from "@/lib/utils";
 import { SectionHeader } from "@/components/shared/section-header";
@@ -17,24 +19,36 @@ export function NewArrivalsSection({
   className,
 }: NewArrivalsSectionProps) {
   return (
-    <section className={cn("py-12 md:py-16 bg-neutral-50 dark:bg-neutral-900/30", className)}>
+    <section className={cn("py-16 md:py-20 bg-white", className)}>
       <div className="container mx-auto px-4">
         <SectionHeader
           eyebrow="JUST LANDED"
-          title="NEW Arrivals"
+          title="New Arrivals"
           description="Fresh drops from top brands. Be the first to experience the latest in speedcubing technology."
           alignment="center"
         />
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
-          {products.slice(0, 10).map((product) => (
-            <ProductCard key={product.id} product={product} />
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5">
+          {products.slice(0, 10).map((product, index) => (
+            <div 
+              key={product.id}
+              className="animate-fade-in-up"
+              style={{ animationDelay: `${index * 40}ms` }}
+            >
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
 
-        <div className="mt-8 text-center">
-          <Button asChild variant="outline" size="lg">
-            <Link href="/new-arrivals">View All Products →</Link>
+        <div className="mt-10 text-center">
+          <Button asChild variant="outline" size="lg" className="group">
+            <Link href="/new-arrivals" className="flex items-center gap-2">
+              View All Products
+              <HugeiconsIcon 
+                icon={ArrowRight01Icon} 
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl-flip" 
+              />
+            </Link>
           </Button>
         </div>
       </div>

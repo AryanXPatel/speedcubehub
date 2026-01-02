@@ -23,48 +23,56 @@ const iconMap: Record<string, typeof Magnet01Icon> = {
 
 export function WhyGanSection({ features, className }: WhyGanSectionProps) {
   return (
-    <section className={cn("py-12 md:py-16 bg-neutral-50 dark:bg-neutral-900/30", className)}>
+    <section className={cn("py-16 md:py-20 bg-white", className)}>
       <div className="container mx-auto px-4">
         <SectionHeader
           eyebrow="ENGINEERING EXCELLENCE"
-          title="WHY GAN CUBES"
+          title="Why GAN Cubes"
           description="The technology that powers world records. Every GAN cube is precision-engineered for competition-level performance."
           alignment="center"
         />
 
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-5 md:gap-6 max-w-5xl mx-auto">
           {features.map((feature, index) => {
             const IconComponent = iconMap[feature.icon] || Settings01Icon;
 
             return (
               <div
                 key={index}
-                className="bg-white dark:bg-neutral-800 rounded-xl p-6 md:p-8 text-center border border-neutral-200 dark:border-neutral-700"
+                className={cn(
+                  "bg-[var(--neutral-50)] rounded-xl p-6 md:p-8 text-center",
+                  "border border-[var(--neutral-100)]",
+                  "transition-all duration-300",
+                  "hover:border-[var(--neutral-200)]",
+                  "hover:shadow-lg hover:shadow-black/[0.03]",
+                  "animate-fade-in-up"
+                )}
+                style={{ animationDelay: `${index * 80}ms` }}
               >
                 {/* Icon */}
-                <div className="w-12 h-12 mx-auto mb-4 bg-neutral-100 dark:bg-neutral-700 rounded-full flex items-center justify-center">
+                <div className="w-12 h-12 mx-auto mb-4 bg-white rounded-xl flex items-center justify-center border border-[var(--neutral-200)] shadow-sm">
                   <HugeiconsIcon
                     icon={IconComponent}
-                    className="w-6 h-6 text-neutral-700 dark:text-neutral-300"
+                    className="w-5 h-5 text-[var(--neutral-700)]"
                   />
                 </div>
 
                 {/* Title */}
-                <h3 className="font-semibold text-lg text-neutral-900 dark:text-white mb-2">
+                <h3 className="font-semibold text-base text-[var(--neutral-900)] mb-2">
                   {feature.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-4">
+                <p className="text-sm text-[var(--neutral-600)] mb-5 leading-relaxed">
                   {feature.description}
                 </p>
 
                 {/* Stat */}
-                <div className="pt-4 border-t border-neutral-200 dark:border-neutral-700">
-                  <p className="text-3xl md:text-4xl font-bold text-red-600">
+                <div className="pt-4 border-t border-[var(--neutral-200)]">
+                  <p className="text-3xl md:text-4xl font-bold text-[var(--brand-600)]">
                     {feature.stat}
                   </p>
-                  <p className="text-xs text-neutral-500 uppercase tracking-wider">
+                  <p className="text-eyebrow text-[var(--neutral-500)] mt-1">
                     {feature.statLabel}
                   </p>
                 </div>

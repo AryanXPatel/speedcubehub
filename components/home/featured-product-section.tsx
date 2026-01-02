@@ -6,6 +6,8 @@ import type { FeaturedProduct } from "@/types";
 import { cn } from "@/lib/utils";
 import { StarRating } from "@/components/shared/star-rating";
 import { Button } from "@/components/ui/button";
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 
 interface FeaturedProductSectionProps {
   product: FeaturedProduct;
@@ -19,8 +21,7 @@ export function FeaturedProductSection({
   return (
     <section
       className={cn(
-        "py-16 md:py-24",
-        "bg-[var(--neutral-100)] dark:bg-[var(--neutral-900)]",
+        "py-16 md:py-20 bg-[var(--neutral-50)]",
         className
       )}
     >
@@ -28,39 +29,47 @@ export function FeaturedProductSection({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           {/* Product Image - Left Side */}
           <div className="relative aspect-square max-w-lg mx-auto lg:mx-0">
-            <div className="absolute inset-0 bg-gradient-to-br from-[var(--neutral-200)] to-[var(--neutral-300)] dark:from-[var(--neutral-800)] dark:to-[var(--neutral-700)] rounded-2xl" />
-            <Image
-              src={product.image}
-              alt={product.name}
-              fill
-              className="object-contain drop-shadow-2xl p-8 relative z-10"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              priority
-            />
+            {/* Subtle background shape */}
+            <div className="absolute inset-0 bg-gradient-to-br from-white via-[var(--neutral-100)] to-[var(--brand-50)]/50 rounded-3xl" />
+            
+            {/* Decorative rings */}
+            <div className="absolute inset-8 border border-[var(--neutral-200)]/40 rounded-full" />
+            <div className="absolute inset-16 border border-[var(--neutral-200)]/30 rounded-full" />
+            
+            <div className="relative z-10 p-8 animate-float">
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                className="object-contain drop-shadow-xl"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                priority
+              />
+            </div>
           </div>
 
           {/* Product Details - Right Side */}
           <div className="text-center lg:text-start">
             {/* Eyebrow */}
-            <p className="text-eyebrow text-[var(--neutral-500)] dark:text-[var(--neutral-400)] mb-4">
+            <p className="text-eyebrow text-[var(--brand-600)] mb-3 font-semibold">
               {product.eyebrow}
             </p>
 
             {/* Product Name */}
-            <h2 className="text-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--neutral-900)] dark:text-white mb-6">
+            <h2 className="text-display text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--neutral-900)] mb-5">
               {product.name}
             </h2>
 
             {/* Rating */}
-            <div className="flex items-center justify-center lg:justify-start gap-3 mb-6">
+            <div className="flex items-center justify-center lg:justify-start gap-3 mb-5">
               <StarRating rating={product.rating} size="md" />
-              <span className="text-sm font-medium text-[var(--neutral-600)] dark:text-[var(--neutral-400)] tracking-wide">
-                {product.reviewsCount.toLocaleString()} REVIEWS
+              <span className="text-sm font-medium text-[var(--neutral-500)] tracking-wide">
+                {product.reviewsCount.toLocaleString()} reviews
               </span>
             </div>
 
             {/* Description */}
-            <p className="text-[var(--neutral-600)] dark:text-[var(--neutral-400)] text-base md:text-lg leading-relaxed max-w-md mx-auto lg:mx-0 mb-8">
+            <p className="text-[var(--neutral-600)] text-base md:text-lg leading-relaxed max-w-md mx-auto lg:mx-0 mb-8">
               {product.description}
             </p>
 
@@ -69,15 +78,21 @@ export function FeaturedProductSection({
               asChild
               size="lg"
               className={cn(
-                "px-8 h-12 text-sm font-semibold tracking-wide",
-                "bg-[var(--neutral-900)] dark:bg-white",
-                "text-white dark:text-[var(--neutral-900)]",
-                "hover:bg-[var(--neutral-800)] dark:hover:bg-[var(--neutral-100)]",
-                "transition-all duration-200"
+                "px-6 h-12 text-sm font-semibold",
+                "bg-[var(--neutral-900)] hover:bg-[var(--neutral-800)]",
+                "text-white",
+                "transition-all duration-200",
+                "hover:shadow-lg hover:shadow-black/10",
+                "hover:-translate-y-0.5",
+                "group"
               )}
             >
-              <Link href={product.ctaHref}>
+              <Link href={product.ctaHref} className="flex items-center gap-2">
                 {product.ctaLabel}
+                <HugeiconsIcon 
+                  icon={ArrowRight01Icon} 
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl-flip" 
+                />
               </Link>
             </Button>
           </div>

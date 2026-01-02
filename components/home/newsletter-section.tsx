@@ -25,7 +25,6 @@ export function NewsletterSection({
     if (!email) return;
 
     setIsSubmitting(true);
-    // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 1000));
     setIsSubmitting(false);
     setIsSubmitted(true);
@@ -35,36 +34,36 @@ export function NewsletterSection({
   return (
     <section
       className={cn(
-        "py-12 md:py-16",
-        "bg-[var(--neutral-100)] dark:bg-[var(--neutral-900)]",
-        "border-y border-[var(--neutral-200)] dark:border-[var(--neutral-800)]",
+        "py-14 md:py-16",
+        "bg-white",
+        "border-y border-[var(--neutral-100)]",
         className
       )}
     >
       <div className="container mx-auto px-4">
-        <div className="max-w-2xl mx-auto text-center">
+        <div className="max-w-xl mx-auto text-center">
           {/* Eyebrow */}
-          <p className="text-eyebrow text-[var(--neutral-500)] dark:text-[var(--neutral-400)] mb-3">
+          <p className="text-eyebrow text-[var(--neutral-500)] mb-3">
             JOIN THE COMMUNITY
           </p>
 
-          {/* Title - Refined */}
-          <h2 className="text-display text-2xl md:text-3xl font-bold tracking-tight text-[var(--neutral-900)] dark:text-white mb-3">
+          {/* Title */}
+          <h2 className="text-display text-2xl md:text-3xl font-bold tracking-tight text-[var(--neutral-900)] mb-3">
             Get {discountPercent}% Off Your First Order
           </h2>
 
-          {/* Description - Subtle */}
-          <p className="text-[var(--neutral-600)] dark:text-[var(--neutral-400)] mb-8">
+          {/* Description */}
+          <p className="text-[var(--neutral-600)] mb-8 text-sm">
             Subscribe for exclusive deals, new releases, and cubing tips.
           </p>
 
           {/* Form */}
           {isSubmitted ? (
-            <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-xl p-6">
-              <p className="font-semibold text-emerald-900 dark:text-emerald-100 mb-1">
+            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6">
+              <p className="font-semibold text-emerald-900 mb-1">
                 Thanks for subscribing!
               </p>
-              <p className="text-sm text-emerald-700 dark:text-emerald-300">
+              <p className="text-sm text-emerald-700">
                 Check your email for your {discountPercent}% discount code.
               </p>
             </div>
@@ -86,9 +85,10 @@ export function NewsletterSection({
                   required
                   className={cn(
                     "pl-10 h-11",
-                    "bg-white dark:bg-[var(--neutral-800)]",
-                    "border-[var(--neutral-300)] dark:border-[var(--neutral-700)]",
-                    "focus:border-[var(--neutral-400)] dark:focus:border-[var(--neutral-600)]"
+                    "bg-[var(--neutral-50)]",
+                    "border-[var(--neutral-200)]",
+                    "focus:border-[var(--neutral-300)]",
+                    "focus:bg-white"
                   )}
                 />
               </div>
@@ -97,10 +97,10 @@ export function NewsletterSection({
                 disabled={isSubmitting}
                 className={cn(
                   "h-11 px-6",
-                  "bg-[var(--neutral-900)] dark:bg-white",
-                  "text-white dark:text-[var(--neutral-900)]",
-                  "hover:bg-[var(--neutral-800)] dark:hover:bg-[var(--neutral-100)]",
-                  "font-medium transition-all duration-200"
+                  "bg-[var(--brand-600)] hover:bg-[var(--brand-500)]",
+                  "text-white",
+                  "font-medium transition-all duration-200",
+                  "hover:shadow-lg hover:shadow-[var(--brand-500)]/20"
                 )}
               >
                 {isSubmitting ? "Subscribing..." : "Subscribe"}
@@ -109,7 +109,7 @@ export function NewsletterSection({
           )}
 
           {/* Disclaimer */}
-          <p className="text-xs text-[var(--neutral-500)] dark:text-[var(--neutral-400)] mt-6">
+          <p className="text-xs text-[var(--neutral-400)] mt-6">
             No spam, ever. Unsubscribe anytime.
           </p>
         </div>

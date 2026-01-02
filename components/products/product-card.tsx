@@ -27,26 +27,19 @@ export function ProductCard({
   showWishlist = true,
   className,
 }: ProductCardProps) {
+  const isCompact = variant === "compact";
   const isFlagship = variant === "flagship";
 
   return (
     <div
       className={cn(
         "group relative flex flex-col rounded-xl overflow-hidden",
+        "bg-white",
+        "border border-[var(--neutral-200)]",
         "transition-all duration-300",
-        isFlagship
-          ? [
-              "bg-[var(--neutral-900)]",
-              "border border-white/10",
-              "hover:border-[var(--gold)]/30",
-              "hover:shadow-[0_0_30px_rgba(212,175,55,0.1)]",
-            ]
-          : [
-              "bg-white dark:bg-[var(--neutral-900)]",
-              "border border-[var(--neutral-200)] dark:border-white/10",
-              "hover:border-[var(--neutral-300)] dark:hover:border-white/20",
-              "card-hover",
-            ],
+        "hover:border-[var(--neutral-300)]",
+        "hover:shadow-lg hover:shadow-black/[0.04]",
+        "hover:-translate-y-1",
         className
       )}
     >
@@ -54,16 +47,9 @@ export function ProductCard({
       <div
         className={cn(
           "relative aspect-square overflow-hidden",
-          isFlagship
-            ? "bg-[var(--neutral-950)]"
-            : "bg-[var(--neutral-100)] dark:bg-[var(--neutral-800)]"
+          "bg-[var(--neutral-50)]"
         )}
       >
-        {/* Spotlight Effect (flagship only) */}
-        {isFlagship && (
-          <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-[120%] h-[50%] bg-[radial-gradient(ellipse_at_top_center,_var(--tw-gradient-stops))] from-white/15 via-white/5 to-transparent pointer-events-none z-10" />
-        )}
-
         <Link href={`/product/${product.slug}`} className="block h-full">
           <Image
             src={product.image}
@@ -71,52 +57,38 @@ export function ProductCard({
             fill
             className={cn(
               "object-cover transition-transform duration-500",
-              "group-hover:scale-105",
-              isFlagship && "drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+              "group-hover:scale-105"
             )}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           />
         </Link>
 
-        {/* Badges - RTL aware */}
+        {/* Badges - Top start */}
         {product.badges.length > 0 && (
           <div className="absolute top-2.5 start-2.5 flex flex-col gap-1.5 z-20">
             {product.badges.slice(0, 2).map((badge) => (
-              <ProductBadge key={badge} badge={badge} variant={isFlagship ? "flagship" : "default"} />
+              <ProductBadge key={badge} badge={badge} variant="default" />
             ))}
           </div>
         )}
 
-        {/* Wishlist Button - RTL aware */}
+        {/* Wishlist Button - Top end */}
         {showWishlist && (
           <button
             className={cn(
               "absolute top-2.5 end-2.5 p-2 rounded-full z-20",
-              "transition-all duration-300",
-              isFlagship
-                ? [
-                    "bg-white/10 backdrop-blur-sm border border-white/10",
-                    "opacity-0 group-hover:opacity-100",
-                    "hover:bg-white/20 hover:border-white/20",
-                  ]
-                : [
-                    "bg-white/90 dark:bg-[var(--neutral-900)]/90 backdrop-blur-sm",
-                    "border border-[var(--neutral-200)] dark:border-white/10",
-                    "opacity-0 group-hover:opacity-100",
-                    "hover:bg-white dark:hover:bg-[var(--neutral-800)]",
-                    "hover:border-[var(--burgundy-500)] hover:scale-110",
-                  ]
+              "bg-white/90 backdrop-blur-sm",
+              "border border-[var(--neutral-200)]",
+              "opacity-0 group-hover:opacity-100",
+              "transition-all duration-200",
+              "hover:bg-white hover:border-[var(--brand-500)]",
+              "hover:scale-105"
             )}
             aria-label="Add to wishlist"
           >
             <HugeiconsIcon
               icon={FavouriteIcon}
-              className={cn(
-                "w-4 h-4 transition-colors duration-200",
-                isFlagship
-                  ? "text-white/70 group-hover:text-white"
-                  : "text-[var(--neutral-500)] group-hover:text-[var(--burgundy-500)]"
-              )}
+              className="w-4 h-4 text-[var(--neutral-500)] transition-colors duration-200 group-hover:text-[var(--brand-500)]"
             />
           </button>
         )}
@@ -129,42 +101,30 @@ export function ProductCard({
               "opacity-0 group-hover:opacity-100",
               "translate-y-2 group-hover:translate-y-0",
               "transition-all duration-300",
-              isFlagship
-                ? "bg-gradient-to-t from-black/80 via-black/40 to-transparent"
-                : "bg-gradient-to-t from-black/60 to-transparent"
+              "bg-gradient-to-t from-black/50 to-transparent"
             )}
           >
             <Button
               variant="secondary"
               size="sm"
-              className={cn(
-                "w-full font-medium",
-                isFlagship
-                  ? "bg-white hover:bg-[var(--neutral-100)] text-[var(--neutral-900)]"
-                  : "bg-white hover:bg-[var(--neutral-100)] text-[var(--neutral-900)]"
-              )}
+              className="w-full font-medium bg-white hover:bg-[var(--neutral-50)] text-[var(--neutral-900)]"
             >
               <HugeiconsIcon icon={ViewIcon} className="w-4 h-4 me-1.5" />
-              VIEW PRODUCT
+              Quick View
             </Button>
           </div>
         )}
       </div>
 
       {/* Content */}
-      <div
-        className={cn(
-          "flex flex-col flex-1",
-          isFlagship ? "p-4 md:p-5" : "p-3 md:p-4"
-        )}
-      >
+      <div className={cn("flex flex-col flex-1", isCompact ? "p-3" : "p-4")}>
         {/* Tags */}
         {product.tags.length > 0 && (
           <ProductTags
             tags={product.tags}
-            maxVisible={variant === "compact" ? 2 : 3}
+            maxVisible={isCompact ? 2 : 3}
             className="mb-2"
-            variant={isFlagship ? "flagship" : "default"}
+            variant="default"
           />
         )}
 
@@ -173,11 +133,10 @@ export function ProductCard({
           <h3
             className={cn(
               "font-semibold line-clamp-2 mb-2",
+              "text-[var(--neutral-900)]",
               "transition-colors duration-200",
-              isFlagship
-                ? "text-white hover:text-[var(--gold)]"
-                : "text-[var(--neutral-900)] dark:text-white hover:text-[var(--burgundy-600)] dark:hover:text-[var(--burgundy-400)]",
-              variant === "compact" ? "text-sm" : "text-sm md:text-base"
+              "hover:text-[var(--brand-600)]",
+              isCompact ? "text-sm" : "text-sm md:text-[15px]"
             )}
           >
             {product.name}
@@ -189,7 +148,7 @@ export function ProductCard({
           rating={product.rating}
           reviewsCount={product.reviewsCount}
           className="mb-3"
-          variant={isFlagship ? "flagship" : "default"}
+          variant="default"
         />
 
         {/* Price & Cart */}
@@ -197,25 +156,17 @@ export function ProductCard({
           <ProductPrice
             price={product.price}
             originalPrice={product.originalPrice}
-            size={variant === "compact" ? "sm" : "md"}
-            variant={isFlagship ? "flagship" : "default"}
+            size={isCompact ? "sm" : "md"}
+            variant="default"
           />
           <Button
             size="icon"
             className={cn(
               "shrink-0 h-9 w-9 rounded-full",
-              "transition-all duration-300",
-              isFlagship
-                ? [
-                    "bg-[var(--gold)] hover:bg-[var(--gold)]/90",
-                    "text-[var(--neutral-900)]",
-                    "hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]",
-                  ]
-                : [
-                    "bg-[var(--burgundy-600)] hover:bg-[var(--burgundy-500)]",
-                    "text-white",
-                    "hover:shadow-[0_0_20px_rgba(127,29,29,0.3)]",
-                  ]
+              "bg-[var(--brand-600)] hover:bg-[var(--brand-500)]",
+              "text-white",
+              "transition-all duration-200",
+              "hover:shadow-md hover:shadow-[var(--brand-500)]/20"
             )}
             aria-label="Add to cart"
           >

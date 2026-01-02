@@ -19,54 +19,52 @@ export function ShopBySkillSection({
   className,
 }: ShopBySkillSectionProps) {
   return (
-    <section className={cn("py-16 md:py-20", className)}>
+    <section className={cn("py-16 md:py-20 bg-white", className)}>
       <div className="container mx-auto px-4">
         <SectionHeader
           eyebrow="FIND YOUR PERFECT CUBE"
-          title="SHOP BY SKILL LEVEL"
+          title="Shop by Skill Level"
           alignment="center"
         />
 
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid md:grid-cols-3 gap-5 lg:gap-6">
           {levels.map((level, index) => (
             <div
               key={level.id}
               className={cn(
-                "group relative bg-white dark:bg-[var(--neutral-900)]",
+                "group relative bg-white",
                 "rounded-xl overflow-hidden",
-                "border border-[var(--neutral-200)] dark:border-white/10",
+                "border border-[var(--neutral-200)]",
                 "transition-all duration-300",
-                "hover:border-[var(--neutral-300)] dark:hover:border-white/20",
-                "card-hover",
+                "hover:border-[var(--neutral-300)]",
+                "hover:shadow-xl hover:shadow-black/[0.04]",
+                "hover:-translate-y-1",
                 "animate-fade-in-up"
               )}
-              style={{ animationDelay: `${index * 100}ms` }}
+              style={{ animationDelay: `${index * 80}ms` }}
             >
-              {/* Color Top Border - 4px accent */}
+              {/* Accent line */}
               <div
-                className="h-1"
+                className="h-1 transition-all duration-300 group-hover:h-1.5"
                 style={{ backgroundColor: level.color }}
               />
 
-              <div className="p-6 lg:p-8">
+              <div className="p-5 lg:p-6">
                 {/* Header */}
-                <div className="mb-6">
+                <div className="mb-5">
                   <h3
-                    className="text-display text-xl font-bold tracking-tight mb-1"
+                    className="text-display text-lg font-bold tracking-tight mb-1"
                     style={{ color: level.color }}
                   >
                     {level.title}
                   </h3>
-                  <p className="text-sm text-[var(--neutral-500)] dark:text-[var(--neutral-400)]">
+                  <p className="text-sm text-[var(--neutral-500)]">
                     {level.subtitle}
                   </p>
                 </div>
 
-                {/* Image - with spotlight effect */}
-                <div className="relative aspect-square mb-6 rounded-lg overflow-hidden bg-[var(--neutral-900)]">
-                  {/* Spotlight from top */}
-                  <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-[120%] h-[50%] bg-[radial-gradient(ellipse_at_top_center,_var(--tw-gradient-stops))] from-white/20 via-white/5 to-transparent pointer-events-none" />
-
+                {/* Image */}
+                <div className="relative aspect-square mb-5 rounded-lg overflow-hidden bg-[var(--neutral-50)]">
                   <Image
                     src={level.image}
                     alt={level.title}
@@ -77,11 +75,11 @@ export function ShopBySkillSection({
                 </div>
 
                 {/* Recommended Product */}
-                <div className="mb-5">
-                  <p className="text-eyebrow text-[var(--neutral-400)] mb-1">
+                <div className="mb-4 p-3 rounded-lg bg-[var(--neutral-50)]">
+                  <p className="text-eyebrow text-[var(--neutral-400)] mb-0.5">
                     RECOMMENDED
                   </p>
-                  <p className="font-semibold text-[var(--neutral-900)] dark:text-white">
+                  <p className="font-semibold text-[var(--neutral-900)] text-sm">
                     {level.level === "beginner" && "GAN 356 RS"}
                     {level.level === "intermediate" && "GAN 356 M Standard"}
                     {level.level === "competition" && "GAN 12 MagLev"}
@@ -89,16 +87,16 @@ export function ShopBySkillSection({
                 </div>
 
                 {/* Features */}
-                <ul className="space-y-2.5 mb-6">
+                <ul className="space-y-2 mb-5">
                   {level.features.map((feature, featureIndex) => (
                     <li
                       key={featureIndex}
-                      className="flex items-center gap-2.5 text-sm text-[var(--neutral-600)] dark:text-[var(--neutral-400)]"
+                      className="flex items-center gap-2.5 text-sm text-[var(--neutral-600)]"
                     >
-                      <div className="flex-shrink-0 w-4 h-4 rounded-full bg-emerald-500/10 flex items-center justify-center">
+                      <div className="flex-shrink-0 w-4 h-4 rounded-full bg-emerald-100 flex items-center justify-center">
                         <HugeiconsIcon
                           icon={Tick01Icon}
-                          className="w-3 h-3 text-emerald-500"
+                          className="w-2.5 h-2.5 text-emerald-600"
                         />
                       </div>
                       {feature}
@@ -107,12 +105,12 @@ export function ShopBySkillSection({
                 </ul>
 
                 {/* Price Range & CTA */}
-                <div className="flex items-center justify-between pt-4 border-t border-[var(--neutral-100)] dark:border-white/10">
+                <div className="flex items-center justify-between pt-4 border-t border-[var(--neutral-100)]">
                   <div>
                     <p className="text-eyebrow text-[var(--neutral-400)] mb-0.5">
-                      PRICE RANGE
+                      FROM
                     </p>
-                    <p className="font-semibold text-[var(--neutral-900)] dark:text-white">
+                    <p className="font-bold text-[var(--neutral-900)]">
                       {level.priceRange}
                     </p>
                   </div>
@@ -121,7 +119,7 @@ export function ShopBySkillSection({
                     size="sm"
                     className={cn(
                       "bg-[var(--neutral-900)] hover:bg-[var(--neutral-800)]",
-                      "dark:bg-white dark:text-[var(--neutral-900)] dark:hover:bg-[var(--neutral-100)]",
+                      "text-white",
                       "transition-all duration-200",
                       "group/btn"
                     )}

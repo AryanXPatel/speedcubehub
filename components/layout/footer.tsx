@@ -26,33 +26,33 @@ export function Footer({ className }: FooterProps) {
   return (
     <footer
       className={cn(
-        "bg-[var(--neutral-950)] text-white",
+        "bg-[var(--neutral-900)] text-white",
         className
       )}
     >
       {/* Main Footer Content */}
       <div className="container mx-auto px-4 py-12 md:py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 lg:gap-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 lg:gap-10">
           {/* Brand */}
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-2.5 mb-5 group">
               <div
                 className={cn(
-                  "w-10 h-10 rounded-xl flex items-center justify-center",
-                  "bg-[var(--burgundy-600)] group-hover:bg-[var(--burgundy-500)]",
+                  "w-9 h-9 rounded-lg flex items-center justify-center",
+                  "bg-[var(--brand-600)] group-hover:bg-[var(--brand-500)]",
                   "transition-colors duration-200"
                 )}
               >
-                <span className="text-white font-bold text-sm">SCH</span>
+                <span className="text-white font-bold text-xs">SCH</span>
               </div>
-              <span className="font-display font-bold text-lg tracking-tight">
-                SPEEDCUBEHUB
+              <span className="text-display font-bold text-base tracking-tight">
+                SpeedCubeHub
               </span>
             </Link>
             <p className="text-sm text-[var(--neutral-400)] mb-5 leading-relaxed max-w-xs">
               {SITE_CONFIG.description}
             </p>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <SocialLink
                 href={`https://instagram.com/${SITE_CONFIG.social.instagram}`}
                 icon={InstagramIcon}
@@ -82,19 +82,11 @@ export function Footer({ className }: FooterProps) {
               SHOP
             </h3>
             <ul className="space-y-2.5">
-              {footerNavigation.shop.map((link, index) => (
-                <li
-                  key={link.href}
-                  className="animate-fade-in-up"
-                  style={{ animationDelay: `${index * 50}ms` }}
-                >
+              {footerNavigation.shop.map((link) => (
+                <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={cn(
-                      "text-sm text-[var(--neutral-300)]",
-                      "hover:text-white hover:ps-1",
-                      "transition-all duration-200"
-                    )}
+                    className="text-sm text-[var(--neutral-400)] hover:text-white transition-colors duration-200"
                   >
                     {link.label}
                   </Link>
@@ -109,19 +101,11 @@ export function Footer({ className }: FooterProps) {
               SUPPORT
             </h3>
             <ul className="space-y-2.5">
-              {footerNavigation.support.map((link, index) => (
-                <li
-                  key={link.href}
-                  className="animate-fade-in-up"
-                  style={{ animationDelay: `${(index + 3) * 50}ms` }}
-                >
+              {footerNavigation.support.map((link) => (
+                <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={cn(
-                      "text-sm text-[var(--neutral-300)]",
-                      "hover:text-white hover:ps-1",
-                      "transition-all duration-200"
-                    )}
+                    className="text-sm text-[var(--neutral-400)] hover:text-white transition-colors duration-200"
                   >
                     {link.label}
                   </Link>
@@ -136,19 +120,11 @@ export function Footer({ className }: FooterProps) {
               COMPANY
             </h3>
             <ul className="space-y-2.5">
-              {footerNavigation.company.map((link, index) => (
-                <li
-                  key={link.href}
-                  className="animate-fade-in-up"
-                  style={{ animationDelay: `${(index + 6) * 50}ms` }}
-                >
+              {footerNavigation.company.map((link) => (
+                <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={cn(
-                      "text-sm text-[var(--neutral-300)]",
-                      "hover:text-white hover:ps-1",
-                      "transition-all duration-200"
-                    )}
+                    className="text-sm text-[var(--neutral-400)] hover:text-white transition-colors duration-200"
                   >
                     {link.label}
                   </Link>
@@ -166,15 +142,11 @@ export function Footer({ className }: FooterProps) {
               <li>
                 <a
                   href={`tel:${SITE_CONFIG.phone}`}
-                  className={cn(
-                    "flex items-center gap-2.5",
-                    "text-[var(--neutral-300)] hover:text-white",
-                    "transition-colors duration-200"
-                  )}
+                  className="flex items-center gap-2.5 text-[var(--neutral-400)] hover:text-white transition-colors duration-200"
                 >
                   <HugeiconsIcon
                     icon={Call02Icon}
-                    className="w-4 h-4 text-[var(--burgundy-400)]"
+                    className="w-4 h-4 text-[var(--brand-400)]"
                   />
                   <span dir="ltr">{SITE_CONFIG.phone}</span>
                 </a>
@@ -182,36 +154,31 @@ export function Footer({ className }: FooterProps) {
               <li>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className={cn(
-                    "flex items-center gap-2.5",
-                    "text-[var(--neutral-300)] hover:text-white",
-                    "transition-colors duration-200"
-                  )}
+                  className="flex items-center gap-2.5 text-[var(--neutral-400)] hover:text-white transition-colors duration-200"
                 >
                   <HugeiconsIcon
                     icon={Mail01Icon}
-                    className="w-4 h-4 text-[var(--burgundy-400)]"
+                    className="w-4 h-4 text-[var(--brand-400)]"
                   />
                   {SITE_CONFIG.email}
                 </a>
               </li>
-              <li className="flex items-start gap-2.5 text-[var(--neutral-400)]">
+              <li className="flex items-start gap-2.5 text-[var(--neutral-500)]">
                 <HugeiconsIcon
                   icon={Location01Icon}
-                  className="w-4 h-4 text-[var(--burgundy-400)] mt-0.5 shrink-0"
+                  className="w-4 h-4 text-[var(--brand-400)] mt-0.5 shrink-0"
                 />
-                <span>{SITE_CONFIG.address}</span>
+                <span className="text-[var(--neutral-400)]">{SITE_CONFIG.address}</span>
               </li>
-              <li className="pt-3">
+              <li className="pt-2">
                 <a
                   href={`https://wa.me/${SITE_CONFIG.whatsapp?.replace(/\s/g, "")}`}
                   className={cn(
-                    "inline-flex items-center gap-2 px-4 py-2.5",
+                    "inline-flex items-center gap-2 px-4 py-2",
                     "bg-emerald-600 hover:bg-emerald-500",
                     "text-white rounded-lg",
                     "transition-all duration-200",
-                    "text-sm font-medium",
-                    "hover:shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                    "text-sm font-medium"
                   )}
                 >
                   <HugeiconsIcon icon={WhatsappIcon} className="w-4 h-4" />
@@ -225,12 +192,12 @@ export function Footer({ className }: FooterProps) {
 
       {/* Bottom Bar */}
       <div className="border-t border-white/10">
-        <div className="container mx-auto px-4 py-6">
+        <div className="container mx-auto px-4 py-5">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-[var(--neutral-500)]">
+            <p className="text-xs text-[var(--neutral-500)]">
               © {currentYear} SpeedCubeHub. All rights reserved.
             </p>
-            <div className="flex items-center gap-6 text-sm text-[var(--neutral-500)]">
+            <div className="flex items-center gap-5 text-xs text-[var(--neutral-500)]">
               <Link
                 href="/privacy"
                 className="hover:text-white transition-colors duration-200"
@@ -272,11 +239,10 @@ function SocialLink({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "w-9 h-9 rounded-full",
-        "bg-white/10 hover:bg-[var(--burgundy-600)]",
+        "w-8 h-8 rounded-lg",
+        "bg-white/10 hover:bg-[var(--brand-600)]",
         "flex items-center justify-center",
-        "transition-all duration-200",
-        "hover:scale-110"
+        "transition-all duration-200"
       )}
       aria-label={label}
     >

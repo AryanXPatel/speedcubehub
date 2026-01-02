@@ -26,27 +26,38 @@ export function StatsSection({ stats, className }: StatsSectionProps) {
   return (
     <section
       className={cn(
-        "py-12 md:py-16 bg-neutral-900 dark:bg-neutral-950",
+        "py-14 md:py-16 bg-[var(--neutral-50)] border-y border-[var(--neutral-100)]",
         className
       )}
     >
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
           {stats.map((stat, index) => {
             const IconComponent = iconMap[stat.icon] || StarIcon;
 
             return (
-              <div key={index} className="text-center">
+              <div 
+                key={index} 
+                className={cn(
+                  "text-center p-4 rounded-xl",
+                  "transition-all duration-300",
+                  "hover:bg-white hover:shadow-lg hover:shadow-black/[0.03]",
+                  "animate-fade-in-up"
+                )}
+                style={{ animationDelay: `${index * 80}ms` }}
+              >
                 <div className="mb-3 flex justify-center">
-                  <HugeiconsIcon
-                    icon={IconComponent}
-                    className="w-6 h-6 text-neutral-400"
-                  />
+                  <div className="w-10 h-10 rounded-lg bg-white border border-[var(--neutral-200)] flex items-center justify-center shadow-sm">
+                    <HugeiconsIcon
+                      icon={IconComponent}
+                      className="w-5 h-5 text-[var(--brand-600)]"
+                    />
+                  </div>
                 </div>
-                <p className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2">
+                <p className="text-3xl md:text-4xl font-bold text-[var(--neutral-900)] mb-1">
                   {stat.value}
                 </p>
-                <p className="text-xs md:text-sm text-neutral-400 uppercase tracking-wider">
+                <p className="text-eyebrow text-[var(--neutral-500)]">
                   {stat.label}
                 </p>
               </div>

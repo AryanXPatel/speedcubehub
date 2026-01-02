@@ -29,22 +29,19 @@ export function AnnouncementBar({ className }: AnnouncementBarProps) {
   return (
     <div
       className={cn(
-        "relative bg-[var(--neutral-950)] text-white py-2.5 px-4 overflow-hidden",
+        "relative bg-[var(--neutral-900)] text-white py-2 px-4 overflow-hidden",
         className
       )}
     >
-      {/* Subtle shimmer effect */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.03] to-transparent animate-shimmer" />
-
       <div className="container mx-auto flex items-center justify-center gap-4 text-xs md:text-sm relative z-10">
         <div className="flex items-center gap-3">
           {/* Delivery icon */}
           <HugeiconsIcon
             icon={TruckDeliveryIcon}
-            className="hidden sm:block w-4 h-4 text-[var(--burgundy-400)]"
+            className="hidden sm:block w-4 h-4 text-[var(--brand-400)]"
           />
 
-          {/* Announcement text with fade transition */}
+          {/* Announcement text */}
           <p className="text-center font-medium tracking-wide text-white/90">
             {ANNOUNCEMENTS[currentIndex]}
           </p>

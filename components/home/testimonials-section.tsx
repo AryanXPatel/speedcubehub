@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { QuoteDownIcon } from "@hugeicons/core-free-icons";
+import { ArrowRight01Icon, QuoteDownIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Testimonial } from "@/types";
 import { cn } from "@/lib/utils";
@@ -20,35 +19,37 @@ export function TestimonialsSection({
   className,
 }: TestimonialsSectionProps) {
   return (
-    <section className={cn("py-12 md:py-16", className)}>
+    <section className={cn("py-16 md:py-20 bg-[var(--neutral-50)]", className)}>
       <div className="container mx-auto px-4">
         {/* Featured Quote */}
-        <div className="relative bg-neutral-900 dark:bg-neutral-950 text-white rounded-xl p-8 md:p-12 mb-12 overflow-hidden">
-          {/* Background Text */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
-            <span className="text-[200px] font-black tracking-tighter">
-              SPEED
-            </span>
-          </div>
-
+        <div 
+          className={cn(
+            "relative bg-white rounded-2xl p-8 md:p-10 mb-12 overflow-hidden",
+            "border border-[var(--neutral-200)]",
+            "shadow-lg shadow-black/[0.03]"
+          )}
+        >
+          {/* Decorative accent */}
+          <div className="absolute top-0 left-0 w-24 h-24 bg-[var(--brand-50)] rounded-br-full" />
+          
           <div className="relative grid md:grid-cols-2 gap-8 items-center">
-            <div className="aspect-square max-w-[300px] mx-auto md:mx-0 bg-neutral-800 rounded-lg" />
+            <div className="aspect-square max-w-[260px] mx-auto md:mx-0 bg-[var(--neutral-100)] rounded-xl" />
             <div>
               <div className="mb-4">
                 <HugeiconsIcon
                   icon={QuoteDownIcon}
-                  className="w-8 h-8 text-neutral-500"
+                  className="w-8 h-8 text-[var(--brand-300)]"
                 />
               </div>
-              <p className="text-xs uppercase tracking-wider text-neutral-500 mb-2">
+              <p className="text-eyebrow text-[var(--brand-600)] mb-2">
                 INSPIRATIONAL
               </p>
-              <blockquote className="text-xl md:text-2xl font-bold mb-6">
-                SPEEDCUBING FREES THE MIND. CONCENTRATE ON THE NEXT MOVE. IT&apos;S A NEW SPORT THAT BRINGS PEOPLE TOGETHER.
+              <blockquote className="text-xl md:text-2xl font-semibold text-[var(--neutral-900)] mb-6 leading-snug">
+                "Speedcubing frees the mind. Concentrate on the next move. It's a new sport that brings people together."
               </blockquote>
               <div>
-                <p className="font-semibold">KEVIN DEYK</p>
-                <p className="text-sm text-neutral-400">TEAM MEMBER / PRO CUBER</p>
+                <p className="font-semibold text-[var(--neutral-900)]">Kevin Deyk</p>
+                <p className="text-sm text-[var(--neutral-500)]">Team Member / Pro Cuber</p>
               </div>
             </div>
           </div>
@@ -57,21 +58,29 @@ export function TestimonialsSection({
         {/* Testimonials Grid */}
         <SectionHeader
           eyebrow="VOICE OF THE EXPERTS"
-          title="TESTIMONIALS"
+          title="Testimonials"
           alignment="center"
         />
 
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-          {testimonials.slice(0, 3).map((testimonial) => (
+        <div className="grid md:grid-cols-3 gap-5 md:gap-6">
+          {testimonials.slice(0, 3).map((testimonial, index) => (
             <div
               key={testimonial.id}
-              className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-6"
+              className={cn(
+                "bg-white rounded-xl p-6",
+                "border border-[var(--neutral-200)]",
+                "transition-all duration-300",
+                "hover:border-[var(--neutral-300)]",
+                "hover:shadow-lg hover:shadow-black/[0.03]",
+                "animate-fade-in-up"
+              )}
+              style={{ animationDelay: `${index * 80}ms` }}
             >
               {/* Rating */}
               <StarRating rating={testimonial.rating} size="sm" className="mb-4" />
 
               {/* Content */}
-              <p className="text-neutral-600 dark:text-neutral-400 text-sm mb-6 line-clamp-4">
+              <p className="text-[var(--neutral-600)] text-sm mb-6 line-clamp-4 leading-relaxed">
                 {testimonial.content}
               </p>
 
@@ -79,7 +88,7 @@ export function TestimonialsSection({
               <div className="flex items-center gap-3">
                 <Avatar className="w-10 h-10">
                   <AvatarImage src={testimonial.avatar} />
-                  <AvatarFallback className="bg-neutral-200 dark:bg-neutral-700 text-sm font-medium">
+                  <AvatarFallback className="bg-[var(--neutral-100)] text-sm font-medium text-[var(--neutral-600)]">
                     {testimonial.author
                       .split(" ")
                       .map((n) => n[0])
@@ -87,10 +96,10 @@ export function TestimonialsSection({
                   </AvatarFallback>
                 </Avatar>
                 <div>
-                  <p className="font-semibold text-sm text-neutral-900 dark:text-white">
+                  <p className="font-semibold text-sm text-[var(--neutral-900)]">
                     {testimonial.author}
                   </p>
-                  <p className="text-xs text-neutral-500">{testimonial.role}</p>
+                  <p className="text-xs text-[var(--neutral-500)]">{testimonial.role}</p>
                 </div>
               </div>
             </div>
@@ -100,9 +109,13 @@ export function TestimonialsSection({
         <div className="mt-8 text-center">
           <Link
             href="/reviews"
-            className="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--neutral-600)] hover:text-[var(--brand-600)] transition-colors duration-200 group"
           >
-            READ ALL REVIEWS →
+            Read All Reviews
+            <HugeiconsIcon 
+              icon={ArrowRight01Icon} 
+              className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl-flip" 
+            />
           </Link>
         </div>
       </div>

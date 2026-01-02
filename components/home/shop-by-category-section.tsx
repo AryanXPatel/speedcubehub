@@ -7,12 +7,12 @@ import {
   CubeIcon,
   WifiIcon,
   RepairIcon,
+  ArrowRight01Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Category } from "@/types";
 import { cn } from "@/lib/utils";
 import { SectionHeader } from "@/components/shared/section-header";
-import { Button } from "@/components/ui/button";
 
 interface ShopByCategorySectionProps {
   categories: Category[];
@@ -31,40 +31,58 @@ export function ShopByCategorySection({
   className,
 }: ShopByCategorySectionProps) {
   return (
-    <section className={cn("py-12 md:py-16", className)}>
+    <section className={cn("py-16 md:py-20 bg-[var(--neutral-50)]", className)}>
       <div className="container mx-auto px-4">
         <SectionHeader
           eyebrow="CURATED CATEGORIES"
-          title="COLLECTIONS"
+          title="Collections"
           alignment="center"
         />
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-          {categories.slice(0, 4).map((category) => {
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
+          {categories.slice(0, 4).map((category, index) => {
             const IconComponent = iconMap[category.icon] || GridIcon;
 
             return (
               <Link
                 key={category.id}
                 href={`/category/${category.slug}`}
-                className="group relative bg-neutral-100 dark:bg-neutral-800 rounded-xl p-6 md:p-8 text-center transition-all duration-300 hover:bg-neutral-200 dark:hover:bg-neutral-700 hover:shadow-lg"
+                className={cn(
+                  "group relative bg-white rounded-xl p-5 md:p-6 text-center",
+                  "border border-[var(--neutral-200)]",
+                  "transition-all duration-300",
+                  "hover:border-[var(--neutral-300)]",
+                  "hover:shadow-xl hover:shadow-black/[0.04]",
+                  "hover:-translate-y-1",
+                  "animate-fade-in-up"
+                )}
+                style={{ animationDelay: `${index * 60}ms` }}
               >
                 {/* Icon */}
-                <div className="w-16 h-16 mx-auto mb-4 bg-white dark:bg-neutral-900 rounded-xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300">
+                <div className={cn(
+                  "w-14 h-14 mx-auto mb-4 rounded-xl flex items-center justify-center",
+                  "bg-[var(--neutral-50)] border border-[var(--neutral-100)]",
+                  "group-hover:bg-[var(--brand-50)] group-hover:border-[var(--brand-100)]",
+                  "transition-all duration-300 group-hover:scale-105"
+                )}>
                   <HugeiconsIcon
                     icon={IconComponent}
-                    className="w-8 h-8 text-neutral-700 dark:text-neutral-300"
+                    className="w-6 h-6 text-[var(--neutral-600)] group-hover:text-[var(--brand-600)] transition-colors duration-300"
                   />
                 </div>
 
                 {/* Name */}
-                <h3 className="font-semibold text-neutral-900 dark:text-white mb-1 uppercase tracking-wide text-sm">
+                <h3 className="font-semibold text-[var(--neutral-900)] mb-1 text-sm">
                   {category.name}
                 </h3>
 
-                {/* Product Count */}
-                <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                  EXPLORE COLLECTION
+                {/* CTA */}
+                <p className="text-eyebrow text-[var(--neutral-400)] flex items-center justify-center gap-1 group-hover:text-[var(--brand-600)] transition-colors duration-200">
+                  Explore
+                  <HugeiconsIcon 
+                    icon={ArrowRight01Icon} 
+                    className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5 rtl-flip" 
+                  />
                 </p>
               </Link>
             );
