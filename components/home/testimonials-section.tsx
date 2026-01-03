@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { ArrowRight01Icon, QuoteDownIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Testimonial } from "@/types";
@@ -18,11 +19,28 @@ export function TestimonialsSection({
   testimonials,
   className,
 }: TestimonialsSectionProps) {
+  const t = useTranslations("testimonials");
+  const tCommon = useTranslations("common");
+
+  // Role translation mapping
+  const roleTranslations: Record<string, string> = {
+    "Professional Cuber": t("roles.professionalCuber"),
+    "Speedcube Enthusiast": t("roles.speedcubeEnthusiast"),
+    "Collector": t("roles.collector"),
+    "Beginner Cuber": t("roles.beginnerCuber"),
+    "Competition Cuber": t("roles.competitionCuber"),
+    "Tech Enthusiast": t("roles.techEnthusiast"),
+  };
+
+  const getTranslatedRole = (role: string) => {
+    return roleTranslations[role] || role;
+  };
+
   return (
     <section className={cn("py-16 md:py-20 bg-[var(--neutral-50)]", className)}>
       <div className="container mx-auto px-4">
         {/* Featured Quote */}
-        <div 
+        <div
           className={cn(
             "relative bg-white rounded-2xl p-8 md:p-10 mb-12 overflow-hidden",
             "border border-[var(--neutral-200)]",
@@ -30,8 +48,8 @@ export function TestimonialsSection({
           )}
         >
           {/* Decorative accent */}
-          <div className="absolute top-0 left-0 w-24 h-24 bg-[var(--brand-50)] rounded-br-full" />
-          
+          <div className="absolute top-0 start-0 w-24 h-24 bg-[var(--brand-50)] rounded-br-full" />
+
           <div className="relative grid md:grid-cols-2 gap-8 items-center">
             <div className="aspect-square max-w-[260px] mx-auto md:mx-0 bg-[var(--neutral-100)] rounded-xl" />
             <div>
@@ -42,10 +60,10 @@ export function TestimonialsSection({
                 />
               </div>
               <p className="text-eyebrow text-[var(--brand-600)] mb-2">
-                INSPIRATIONAL
+                {t("inspirational")}
               </p>
               <blockquote className="text-xl md:text-2xl font-semibold text-[var(--neutral-900)] mb-6 leading-snug">
-                "Speedcubing frees the mind. Concentrate on the next move. It's a new sport that brings people together."
+                {t("quote")}
               </blockquote>
               <div>
                 <p className="font-semibold text-[var(--neutral-900)]">Kevin Deyk</p>
@@ -57,8 +75,8 @@ export function TestimonialsSection({
 
         {/* Testimonials Grid */}
         <SectionHeader
-          eyebrow="VOICE OF THE EXPERTS"
-          title="Testimonials"
+          eyebrow={t("eyebrow")}
+          title={t("title")}
           alignment="center"
         />
 
@@ -99,7 +117,7 @@ export function TestimonialsSection({
                   <p className="font-semibold text-sm text-[var(--neutral-900)]">
                     {testimonial.author}
                   </p>
-                  <p className="text-xs text-[var(--neutral-500)]">{testimonial.role}</p>
+                  <p className="text-xs text-[var(--neutral-500)]">{getTranslatedRole(testimonial.role)}</p>
                 </div>
               </div>
             </div>
@@ -111,7 +129,7 @@ export function TestimonialsSection({
             href="/reviews"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--neutral-600)] hover:text-[var(--brand-600)] transition-colors duration-200 group"
           >
-            Read All Reviews
+            {t("readAllReviews")}
             <HugeiconsIcon 
               icon={ArrowRight01Icon} 
               className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl-flip" 

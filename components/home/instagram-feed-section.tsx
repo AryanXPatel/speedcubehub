@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { InstagramIcon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
@@ -18,6 +19,8 @@ export function InstagramFeedSection({
   handle,
   className,
 }: InstagramFeedSectionProps) {
+  const t = useTranslations("instagram");
+
   return (
     <section className={cn("py-16 md:py-20 bg-[var(--neutral-50)]", className)}>
       <div className="container mx-auto px-4">
@@ -25,10 +28,10 @@ export function InstagramFeedSection({
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>
             <p className="text-eyebrow text-[var(--neutral-500)] mb-2">
-              JOIN THE MOVEMENT
+              {t("eyebrow")}
             </p>
             <h2 className="text-display text-2xl md:text-3xl font-bold tracking-tight text-[var(--neutral-900)]">
-              On Instagram
+              {t("title")}
             </h2>
           </div>
           <Button
@@ -42,7 +45,7 @@ export function InstagramFeedSection({
               className="flex items-center gap-2"
             >
               <HugeiconsIcon icon={InstagramIcon} className="w-4 h-4" />
-              Follow {handle}
+              {t("follow")}
               <HugeiconsIcon 
                 icon={ArrowRight01Icon} 
                 className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl-flip" 

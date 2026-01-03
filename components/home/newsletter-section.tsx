@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Mail01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,7 @@ export function NewsletterSection({
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const t = useTranslations("newsletter");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,27 +46,27 @@ export function NewsletterSection({
         <div className="max-w-xl mx-auto text-center">
           {/* Eyebrow */}
           <p className="text-eyebrow text-[var(--neutral-500)] mb-3">
-            JOIN THE COMMUNITY
+            {t("eyebrow")}
           </p>
 
           {/* Title */}
           <h2 className="text-display text-2xl md:text-3xl font-bold tracking-tight text-[var(--neutral-900)] mb-3">
-            Get {discountPercent}% Off Your First Order
+            {t("title", { percent: discountPercent })}
           </h2>
 
           {/* Description */}
           <p className="text-[var(--neutral-600)] mb-8 text-sm">
-            Subscribe for exclusive deals, new releases, and cubing tips.
+            {t("description")}
           </p>
 
           {/* Form */}
           {isSubmitted ? (
             <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6">
               <p className="font-semibold text-emerald-900 mb-1">
-                Thanks for subscribing!
+                {t("thankYou")}
               </p>
               <p className="text-sm text-emerald-700">
-                Check your email for your {discountPercent}% discount code.
+                {t("checkEmail", { percent: discountPercent })}
               </p>
             </div>
           ) : (
@@ -75,16 +77,16 @@ export function NewsletterSection({
               <div className="relative flex-1">
                 <HugeiconsIcon
                   icon={Mail01Icon}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--neutral-400)]"
+                  className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--neutral-400)]"
                 />
                 <Input
                   type="email"
-                  placeholder="Enter your email"
+                  placeholder={t("placeholder")}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   className={cn(
-                    "pl-10 h-11",
+                    "ps-10 h-11",
                     "bg-[var(--neutral-50)]",
                     "border-[var(--neutral-200)]",
                     "focus:border-[var(--neutral-300)]",
@@ -103,14 +105,14 @@ export function NewsletterSection({
                   "hover:shadow-lg hover:shadow-[var(--brand-500)]/20"
                 )}
               >
-                {isSubmitting ? "Subscribing..." : "Subscribe"}
+                {isSubmitting ? t("subscribing") : t("subscribe")}
               </Button>
             </form>
           )}
 
           {/* Disclaimer */}
           <p className="text-xs text-[var(--neutral-400)] mt-6">
-            No spam, ever. Unsubscribe anytime.
+            {t("noSpam")}
           </p>
         </div>
       </div>

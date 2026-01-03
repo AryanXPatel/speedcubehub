@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Product } from "@/types";
@@ -20,6 +21,9 @@ export function HotDealsSection({
   endDate = new Date(Date.now() + 24 * 60 * 60 * 1000),
   className,
 }: HotDealsSectionProps) {
+  const t = useTranslations("hotDeals");
+  const tCommon = useTranslations("common");
+
   return (
     <section className={cn("py-16 md:py-20", className)}>
       <div className="container mx-auto px-4">
@@ -28,21 +32,21 @@ export function HotDealsSection({
           <div>
             {/* Eyebrow - Subtle, not red */}
             <p className="text-eyebrow text-[var(--neutral-500)] dark:text-[var(--neutral-400)] mb-2">
-              LIMITED TIME OFFERS
+              {t("eyebrow")}
             </p>
             {/* Title - Clean, no emoji */}
             <h2 className="text-display text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--neutral-900)] dark:text-white">
-              Hot Deals
+              {t("title")}
             </h2>
             <p className="mt-3 text-[var(--neutral-600)] dark:text-[var(--neutral-400)] max-w-md">
-              Premium cubes at exceptional prices. Limited availability.
+              {t("description")}
             </p>
           </div>
 
           {/* Timer - Refined styling */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
             <span className="text-sm font-medium text-[var(--neutral-500)] dark:text-[var(--neutral-400)] uppercase tracking-wide">
-              Ends in
+              {t("endsIn")}
             </span>
             <CountdownTimer endDate={endDate} />
           </div>
@@ -70,7 +74,7 @@ export function HotDealsSection({
             className="group/btn"
           >
             <Link href="/deals" className="flex items-center gap-2">
-              View All Deals
+              {tCommon("viewAllDeals")}
               <HugeiconsIcon
                 icon={ArrowRight01Icon}
                 className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 rtl-flip"

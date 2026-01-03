@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import {
   Search01Icon,
   UserIcon,
   FavouriteIcon,
   ShoppingCart01Icon,
   Menu01Icon,
-  LanguageCircleIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
@@ -16,6 +16,7 @@ import { SITE_CONFIG } from "@/lib/constants";
 import { mainNavigation } from "@/data/navigation";
 import { Button } from "@/components/ui/button";
 import { MobileNav } from "./mobile-nav";
+import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -33,6 +34,40 @@ interface HeaderProps {
 export function Header({ className }: HeaderProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
+  const t = useTranslations("header");
+  const tCommon = useTranslations("common");
+  const tNav = useTranslations("navigation");
+
+  // Map navigation labels to translation keys
+  const navLabelKeys: Record<string, string> = {
+    "Shop All": "shopAll",
+    "3x3 Cubes": "3x3Cubes",
+    "Magnetic 3x3": "magnetic3x3",
+    "Non-Magnetic 3x3": "nonMagnetic3x3",
+    "Budget 3x3": "budget3x3",
+    "Competition 3x3": "competition3x3",
+    "Big Cubes": "bigCubes",
+    "4x4 Cubes": "4x4Cubes",
+    "5x5 Cubes": "5x5Cubes",
+    "6x6 Cubes": "6x6Cubes",
+    "7x7+ Cubes": "7x7PlusCubes",
+    "Smart Cubes": "smartCubes",
+    "GAN Smart Cubes": "ganSmartCubes",
+    "MoYu Smart Cubes": "moyuSmartCubes",
+    "Smart Timers": "smartTimers",
+    "Accessories": "accessories",
+    "Timers": "timers",
+    "Lubes": "lubes",
+    "Mats": "mats",
+    "Bags & Cases": "bagsCases",
+    "Bundles": "bundles",
+    "2x2 Cubes": "2x2Cubes",
+  };
+
+  const getNavLabel = (label: string) => {
+    const key = navLabelKeys[label];
+    return key ? tNav(key) : label;
+  };
 
   return (
     <header
@@ -53,7 +88,7 @@ export function Header({ className }: HeaderProps) {
             size="icon"
             className="md:hidden hover:bg-[var(--neutral-100)] transition-colors duration-200"
             onClick={() => setMobileNavOpen(true)}
-            aria-label="Open menu"
+            aria-label={t("openMenu")}
           >
             <HugeiconsIcon icon={Menu01Icon} className="w-5 h-5" />
           </Button>
@@ -102,7 +137,7 @@ export function Header({ className }: HeaderProps) {
                           item.featured && "text-[var(--burgundy-600)] dark:text-[var(--burgundy-400)]"
                         )}
                       >
-                        {item.label}
+                        {getNavLabel(item.label)}
                       </NavigationMenuTrigger>
                       <NavigationMenuContent>
                         <ul className="grid gap-1 p-3 w-52 bg-white dark:bg-[var(--neutral-900)] rounded-xl shadow-xl border border-[var(--neutral-200)] dark:border-white/10">
@@ -119,7 +154,7 @@ export function Header({ className }: HeaderProps) {
                                     "transition-all duration-200"
                                   )}
                                 >
-                                  {child.label}
+                                  {getNavLabel(child.label)}
                                 </Link>
                               </NavigationMenuLink>
                             </li>
@@ -140,7 +175,7 @@ export function Header({ className }: HeaderProps) {
                           item.featured && "text-[var(--burgundy-600)] dark:text-[var(--burgundy-400)]"
                         )}
                       >
-                        {item.label}
+                        {getNavLabel(item.label)}
                       </Link>
                     </NavigationMenuLink>
                   )}
@@ -162,7 +197,7 @@ export function Header({ className }: HeaderProps) {
               <div className="relative w-full">
                 <input
                   type="text"
-                  placeholder="Search..."
+                  placeholder={tCommon("search")}
                   className={cn(
                     "w-full h-10 ps-10 pe-3 rounded-lg",
                     "bg-transparent",
@@ -183,22 +218,17 @@ export function Header({ className }: HeaderProps) {
               </div>
             </div>
 
-            {/* Language Toggle */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="hidden lg:flex hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200"
-              aria-label="Switch language"
-            >
-              <HugeiconsIcon icon={LanguageCircleIcon} className="w-5 h-5 text-[var(--neutral-500)]" />
-            </Button>
+            {/* Language Switcher */}
+            <div className="hidden lg:block">
+              <LanguageSwitcher variant="icon" />
+            </div>
 
             {/* Account */}
             <Button
               variant="ghost"
               size="icon"
               className="hidden sm:flex hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200"
-              aria-label="Account"
+              aria-label={t("account")}
             >
               <HugeiconsIcon icon={UserIcon} className="w-5 h-5 text-[var(--neutral-500)]" />
             </Button>
@@ -208,7 +238,7 @@ export function Header({ className }: HeaderProps) {
               variant="ghost"
               size="icon"
               className="hidden sm:flex hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200"
-              aria-label="Wishlist"
+              aria-label={t("wishlist")}
             >
               <HugeiconsIcon icon={FavouriteIcon} className="w-5 h-5 text-[var(--neutral-500)]" />
             </Button>
@@ -218,7 +248,7 @@ export function Header({ className }: HeaderProps) {
               variant="ghost"
               size="icon"
               className="relative hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200"
-              aria-label="Cart"
+              aria-label={t("cart")}
             >
               <HugeiconsIcon icon={ShoppingCart01Icon} className="w-5 h-5 text-[var(--neutral-500)]" />
               <span className="absolute -top-0.5 -end-0.5 min-w-[18px] h-[18px] px-1 bg-[var(--burgundy-600)] text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse-badge">

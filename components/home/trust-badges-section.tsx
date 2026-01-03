@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   Award01Icon,
   DeliveryTruck01Icon,
@@ -26,10 +27,22 @@ const iconMap: Record<string, typeof Award01Icon> = {
   WhatsappIcon,
 };
 
+// Mapping from badge IDs to translation keys
+const badgeTranslationKeys: Record<string, { title: string; description: string }> = {
+  "official-dealer": { title: "officialDealer", description: "authorizedGanMoyu" },
+  "same-day": { title: "sameDayDispatch", description: "dubaiOrders" },
+  "cod": { title: "cashOnDelivery", description: "payWhenReceive" },
+  "returns": { title: "sevenDayReturns", description: "easyHassleFree" },
+  "genuine": { title: "genuineProducts", description: "authentic" },
+  "whatsapp": { title: "whatsappSupport", description: "quickResponses" },
+};
+
 export function TrustBadgesSection({
   badges,
   className,
 }: TrustBadgesSectionProps) {
+  const t = useTranslations("trustBadges");
+
   return (
     <section
       className={cn(
@@ -43,6 +56,7 @@ export function TrustBadgesSection({
           {badges.map((badge, index) => {
             const IconComponent = iconMap[badge.icon] || Award01Icon;
             const isLast = index === badges.length - 1;
+            const translationKeys = badgeTranslationKeys[badge.id];
 
             return (
               <div
@@ -64,10 +78,10 @@ export function TrustBadgesSection({
                 {/* Text */}
                 <div className="flex flex-col">
                   <span className="text-xs font-semibold text-[var(--neutral-800)] leading-tight">
-                    {badge.title}
+                    {translationKeys ? t(translationKeys.title) : badge.title}
                   </span>
                   <span className="text-[10px] text-[var(--neutral-500)] leading-tight hidden sm:block">
-                    {badge.description}
+                    {translationKeys ? t(translationKeys.description) : badge.description}
                   </span>
                 </div>
               </div>

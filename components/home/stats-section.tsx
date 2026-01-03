@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   GroupIcon,
   PackageIcon,
@@ -22,7 +23,17 @@ const iconMap: Record<string, typeof GroupIcon> = {
   TruckIcon,
 };
 
+// Mapping from stat labels to translation keys
+const statLabelKeys: Record<string, string> = {
+  "UAE CUBERS SERVED": "uaeCubersServed",
+  "BRANDS AVAILABLE": "brandsAvailable",
+  "AVERAGE RATING": "averageRating",
+  "AVG. DELIVERY TIME": "avgDeliveryTime",
+};
+
 export function StatsSection({ stats, className }: StatsSectionProps) {
+  const t = useTranslations("stats");
+
   return (
     <section
       className={cn(
@@ -34,10 +45,11 @@ export function StatsSection({ stats, className }: StatsSectionProps) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
           {stats.map((stat, index) => {
             const IconComponent = iconMap[stat.icon] || StarIcon;
+            const labelKey = statLabelKeys[stat.label];
 
             return (
-              <div 
-                key={index} 
+              <div
+                key={index}
                 className={cn(
                   "text-center p-4 rounded-xl",
                   "transition-all duration-300",
@@ -58,7 +70,7 @@ export function StatsSection({ stats, className }: StatsSectionProps) {
                   {stat.value}
                 </p>
                 <p className="text-eyebrow text-[var(--neutral-500)]">
-                  {stat.label}
+                  {labelKey ? t(labelKey) : stat.label}
                 </p>
               </div>
             );

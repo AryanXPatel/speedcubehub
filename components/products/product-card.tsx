@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import type { Product } from "@/types";
 import { cn } from "@/lib/utils";
 import { ProductBadge } from "./product-badge";
@@ -27,6 +28,7 @@ export function ProductCard({
   showWishlist = true,
   className,
 }: ProductCardProps) {
+  const t = useTranslations("common");
   const isCompact = variant === "compact";
   const isFlagship = variant === "flagship";
 
@@ -84,7 +86,7 @@ export function ProductCard({
               "hover:bg-white hover:border-[var(--brand-500)]",
               "hover:scale-105"
             )}
-            aria-label="Add to wishlist"
+            aria-label={t("addToWishlist")}
           >
             <HugeiconsIcon
               icon={FavouriteIcon}
@@ -110,7 +112,7 @@ export function ProductCard({
               className="w-full font-medium bg-white hover:bg-[var(--neutral-50)] text-[var(--neutral-900)]"
             >
               <HugeiconsIcon icon={ViewIcon} className="w-4 h-4 me-1.5" />
-              Quick View
+              {t("quickView")}
             </Button>
           </div>
         )}
@@ -168,7 +170,7 @@ export function ProductCard({
               "transition-all duration-200",
               "hover:shadow-md hover:shadow-[var(--brand-500)]/20"
             )}
-            aria-label="Add to cart"
+            aria-label={t("addToCart")}
           >
             <HugeiconsIcon icon={ShoppingCart01Icon} className="w-4 h-4" />
           </Button>

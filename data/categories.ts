@@ -61,3 +61,31 @@ export const categories: Category[] = [
     description: "Pocket cubes for quick solves",
   },
 ];
+
+/**
+ * Get a category by its slug
+ */
+export function getCategoryBySlug(slug: string): Category | undefined {
+  return categories.find((c) => c.slug === slug);
+}
+
+/**
+ * Get all category slugs for static params generation
+ */
+export function getAllCategorySlugs(): string[] {
+  return categories.map((c) => c.slug);
+}
+
+/**
+ * Check if a category should show skill level filter
+ * Cube categories have skill levels; accessories/bundles do not
+ */
+export function categoryHasSkillLevels(categorySlug: string): boolean {
+  const categoriesWithSkills = [
+    "3x3-cubes",
+    "big-cubes",
+    "smart-cubes",
+    "2x2-cubes",
+  ];
+  return categoriesWithSkills.includes(categorySlug);
+}

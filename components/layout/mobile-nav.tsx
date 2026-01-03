@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { ArrowDown01Icon, Cancel01Icon, LanguageCircleIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
@@ -21,6 +22,39 @@ interface MobileNavProps {
 
 export function MobileNav({ open, onOpenChange }: MobileNavProps) {
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
+  const t = useTranslations("header");
+  const tNav = useTranslations("navigation");
+
+  // Map navigation labels to translation keys
+  const navLabelKeys: Record<string, string> = {
+    "Shop All": "shopAll",
+    "3x3 Cubes": "3x3Cubes",
+    "Magnetic 3x3": "magnetic3x3",
+    "Non-Magnetic 3x3": "nonMagnetic3x3",
+    "Budget 3x3": "budget3x3",
+    "Competition 3x3": "competition3x3",
+    "Big Cubes": "bigCubes",
+    "4x4 Cubes": "4x4Cubes",
+    "5x5 Cubes": "5x5Cubes",
+    "6x6 Cubes": "6x6Cubes",
+    "7x7+ Cubes": "7x7PlusCubes",
+    "Smart Cubes": "smartCubes",
+    "GAN Smart Cubes": "ganSmartCubes",
+    "MoYu Smart Cubes": "moyuSmartCubes",
+    "Smart Timers": "smartTimers",
+    "Accessories": "accessories",
+    "Timers": "timers",
+    "Lubes": "lubes",
+    "Mats": "mats",
+    "Bags & Cases": "bagsCases",
+    "Bundles": "bundles",
+    "2x2 Cubes": "2x2Cubes",
+  };
+
+  const getNavLabel = (label: string) => {
+    const key = navLabelKeys[label];
+    return key ? tNav(key) : label;
+  };
 
   const toggleExpanded = (href: string) => {
     setExpandedItems((prev) =>
@@ -37,7 +71,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
         <SheetHeader className="p-4 border-b border-[var(--neutral-100)] dark:border-white/10">
           <div className="flex items-center justify-between">
             <SheetTitle className="text-lg font-bold text-[var(--neutral-900)] dark:text-white">
-              Menu
+              {t("menu")}
             </SheetTitle>
             <Button
               variant="ghost"
@@ -72,7 +106,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                       item.featured && "text-[var(--burgundy-600)] dark:text-[var(--burgundy-400)]"
                     )}
                   >
-                    {item.label}
+                    {getNavLabel(item.label)}
                     <HugeiconsIcon
                       icon={ArrowDown01Icon}
                       className={cn(
@@ -103,7 +137,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                           )}
                           onClick={() => onOpenChange(false)}
                         >
-                          {child.label}
+                          {getNavLabel(child.label)}
                         </Link>
                       ))}
                     </div>
@@ -121,7 +155,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                   )}
                   onClick={() => onOpenChange(false)}
                 >
-                  {item.label}
+                  {getNavLabel(item.label)}
                 </Link>
               )}
             </div>
@@ -140,7 +174,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
             )}
           >
             <HugeiconsIcon icon={LanguageCircleIcon} className="w-4 h-4 me-2" />
-            English / العربية
+            {t("switchLanguage")}
           </Button>
         </div>
       </SheetContent>

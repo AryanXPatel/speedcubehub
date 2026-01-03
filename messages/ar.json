@@ -1,0 +1,458 @@
+{
+  "metadata": {
+    "title": "سبيدكيوب هب | متجر المكعبات الأول في الإمارات",
+    "description": "وجهتك الأولى في الإمارات لمكعبات السرعة الاحترافية. وكيل رسمي لـ GAN و MoYu و QiYi. توصيل في نفس اليوم في دبي."
+  },
+  "common": {
+    "shopNow": "تسوق الآن",
+    "viewAll": "عرض الكل",
+    "addToCart": "أضف للسلة",
+    "learnMore": "اعرف المزيد",
+    "orderNow": "اطلب الآن",
+    "subscribe": "اشترك",
+    "subscribing": "جاري الاشتراك...",
+    "reviews": "تقييم",
+    "search": "بحث...",
+    "menu": "القائمة",
+    "close": "إغلاق",
+    "from": "من",
+    "startingAt": "يبدأ من",
+    "recommended": "موصى به",
+    "verified": "موثق",
+    "quickView": "عرض سريع",
+    "addToWishlist": "أضف للمفضلة",
+    "inStock": "متوفر",
+    "limitedStock": "كمية محدودة",
+    "outOfStock": "نفذت الكمية",
+    "new": "جديد",
+    "sale": "تخفيض",
+    "bestseller": "الأكثر مبيعاً",
+    "pro": "احترافي",
+    "popular": "شائع",
+    "flagship": "رائد",
+    "smartTech": "تقنية ذكية",
+    "viewAllProducts": "عرض جميع المنتجات",
+    "viewAllDeals": "عرض جميع العروض",
+    "contactSales": "تواصل مع المبيعات"
+  },
+  "header": {
+    "switchLanguage": "تغيير اللغة",
+    "account": "الحساب",
+    "wishlist": "المفضلة",
+    "cart": "السلة",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "menu": "القائمة"
+  },
+  "navigation": {
+    "shopAll": "تسوق الكل",
+    "3x3Cubes": "مكعبات 3×3",
+    "magnetic3x3": "مكعبات 3×3 مغناطيسية",
+    "nonMagnetic3x3": "مكعبات 3×3 غير مغناطيسية",
+    "budget3x3": "مكعبات 3×3 اقتصادية",
+    "competition3x3": "مكعبات 3×3 للمسابقات",
+    "bigCubes": "المكعبات الكبيرة",
+    "4x4Cubes": "مكعبات 4×4",
+    "5x5Cubes": "مكعبات 5×5",
+    "6x6Cubes": "مكعبات 6×6",
+    "7x7PlusCubes": "مكعبات 7×7 وأكبر",
+    "smartCubes": "المكعبات الذكية",
+    "ganSmartCubes": "مكعبات GAN الذكية",
+    "moyuSmartCubes": "مكعبات MoYu الذكية",
+    "smartTimers": "المؤقتات الذكية",
+    "accessories": "الإكسسوارات",
+    "timers": "المؤقتات",
+    "lubes": "زيوت التشحيم",
+    "mats": "الحصائر",
+    "bagsCases": "الحقائب والعلب",
+    "bundles": "العروض المجمعة",
+    "2x2Cubes": "مكعبات 2×2"
+  },
+  "footer": {
+    "shop": "التسوق",
+    "support": "الدعم",
+    "company": "الشركة",
+    "contact": "التواصل",
+    "allCubes": "جميع المكعبات",
+    "contactUs": "اتصل بنا",
+    "shippingInfo": "معلومات الشحن",
+    "returns": "الإرجاع",
+    "trackOrder": "تتبع الطلب",
+    "faq": "الأسئلة الشائعة",
+    "aboutUs": "من نحن",
+    "ourStory": "قصتنا",
+    "wholesale": "البيع بالجملة",
+    "clubRegistration": "تسجيل النادي",
+    "whatsappUs": "تواصل واتساب",
+    "copyright": "© {year} سبيدكيوب هب. جميع الحقوق محفوظة.",
+    "privacyPolicy": "سياسة الخصوصية",
+    "termsOfService": "شروط الخدمة",
+    "refundPolicy": "سياسة الاسترداد"
+  },
+  "announcement": {
+    "freeDelivery": "توصيل مجاني في الإمارات للطلبات فوق 150 درهم — شحن في نفس اليوم من دبي",
+    "closeAnnouncement": "إغلاق الإعلان"
+  },
+  "hero": {
+    "smartTech": "تقنية ذكية",
+    "flagship": "الرائد",
+    "newArrival": "وصل حديثاً",
+    "trainSmarter": "تدرب بذكاء. حل بسرعة.",
+    "experienceFuture": "اختبر مستقبل مكعبات السرعة.",
+    "ballCoreTech": "تقنية النواة الكروية للثبات المطلق.",
+    "precision": "الدقة",
+    "trackingAccuracy": "دقة التتبع",
+    "previousSlide": "الشريحة السابقة",
+    "nextSlide": "الشريحة التالية",
+    "goToSlide": "انتقل إلى الشريحة {number}",
+    "specs": {
+      "tracking": "التتبع",
+      "battery": "البطارية",
+      "app": "التطبيق",
+      "weight": "الوزن",
+      "pieces": "القطع",
+      "size": "الحجم",
+      "core": "النواة",
+      "magnets": "المغناطيس",
+      "finish": "التشطيب"
+    }
+  },
+  "trustBadges": {
+    "officialDealer": "وكيل رسمي",
+    "authorizedGanMoyu": "وكيل معتمد لـ GAN و MoYu",
+    "sameDayDispatch": "شحن في نفس اليوم",
+    "dubaiOrders": "طلبات دبي قبل الساعة 2",
+    "cashOnDelivery": "الدفع عند الاستلام",
+    "payWhenReceive": "ادفع عند الاستلام",
+    "sevenDayReturns": "إرجاع خلال 7 أيام",
+    "easyHassleFree": "سهل وبدون تعقيد",
+    "genuineProducts": "منتجات أصلية",
+    "authentic": "مكعبات أصلية 100%",
+    "whatsappSupport": "دعم واتساب",
+    "quickResponses": "ردود سريعة"
+  },
+  "stats": {
+    "uaeCubersServed": "لاعب في الإمارات",
+    "brandsAvailable": "علامة تجارية",
+    "averageRating": "متوسط التقييم",
+    "avgDeliveryTime": "متوسط وقت التوصيل"
+  },
+  "hotDeals": {
+    "eyebrow": "عروض لفترة محدودة",
+    "title": "عروض ساخنة",
+    "description": "مكعبات مميزة بأسعار استثنائية. كمية محدودة.",
+    "endsIn": "ينتهي خلال"
+  },
+  "countdown": {
+    "days": "أيام",
+    "hours": "ساعات",
+    "mins": "دقائق",
+    "secs": "ثواني"
+  },
+  "bestSellers": {
+    "eyebrow": "الأكثر طلباً",
+    "title": "الأكثر مبيعاً",
+    "description": "مكعباتنا المفضلة. موثوق بها من آلاف اللاعبين في الإمارات."
+  },
+  "newArrivals": {
+    "eyebrow": "وصل حديثاً",
+    "title": "المنتجات الجديدة",
+    "description": "أحدث المنتجات من أفضل العلامات التجارية. كن أول من يجرب أحدث تقنيات مكعبات السرعة."
+  },
+  "shopBySkill": {
+    "eyebrow": "اختر مكعبك المثالي",
+    "title": "تسوق حسب المستوى",
+    "beginner": "مبتدئ",
+    "intermediate": "متوسط",
+    "competition": "محترف",
+    "beginnerSubtitle": "ابدأ رحلتك",
+    "intermediateSubtitle": "طور أوقاتك",
+    "competitionSubtitle": "حطم الأرقام القياسية",
+    "beginnerFeatures": {
+      "nonMagnetic": "غير مغناطيسي",
+      "smoothTurning": "دوران سلس",
+      "budgetFriendly": "سعر مناسب"
+    },
+    "intermediateFeatures": {
+      "magnetic": "مغناطيسي",
+      "cornerMagnets": "مغناطيس الزوايا",
+      "adjustableTension": "شد قابل للتعديل"
+    },
+    "competitionFeatures": {
+      "maglevSystem": "نظام MagLev",
+      "proAdjustments": "تعديلات احترافية",
+      "competitionReady": "جاهز للمسابقات"
+    }
+  },
+  "whyGan": {
+    "eyebrow": "التميز الهندسي",
+    "title": "لماذا مكعبات GAN",
+    "description": "التقنية التي تصنع الأرقام القياسية العالمية. كل مكعب GAN مصمم بدقة للأداء الاحترافي.",
+    "maglevSystem": {
+      "title": "نظام MagLev",
+      "description": "الرفع المغناطيسي يحل محل النوابض. صفر احتكاك، نعومة لا نهائية.",
+      "stat": "0%",
+      "statLabel": "احتكاك النوابض"
+    },
+    "gesElasticity": {
+      "title": "مرونة +GES",
+      "description": "4 مستويات مرونة. خصص الشد ليناسب أسلوب لعبك.",
+      "stat": "24",
+      "statLabel": "إعداد"
+    },
+    "honeycombDesign": {
+      "title": "تصميم خلية النحل",
+      "description": "نمط داخلي متقدم يوزع زيت التشحيم بالتساوي لأداء طويل الأمد.",
+      "stat": "3X",
+      "statLabel": "عمر أطول للزيت"
+    }
+  },
+  "collections": {
+    "eyebrow": "تصفح حسب الفئة",
+    "title": "المجموعات"
+  },
+  "categories": {
+    "3x3Cubes": "مكعبات 3×3",
+    "3x3CubesDesc": "مكعبات السرعة الكلاسيكية للمبتدئين والمحترفين",
+    "bigCubes": "المكعبات الكبيرة",
+    "bigCubesDesc": "4×4، 5×5، 6×6، 7×7 وأكبر",
+    "smartCubes": "المكعبات الذكية",
+    "smartCubesDesc": "مكعبات بتقنية البلوتوث متصلة بالتطبيق",
+    "accessories": "الإكسسوارات",
+    "accessoriesDesc": "زيوت التشحيم، المؤقتات، الحصائر، والمزيد",
+    "bundles": "العروض المجمعة",
+    "bundlesDesc": "باقات قيمة وهدايا",
+    "2x2Cubes": "مكعبات 2×2",
+    "2x2CubesDesc": "مكعبات الجيب للحل السريع",
+    "special-puzzles": "ألغاز خاصة",
+    "special-puzzlesDesc": "تصاميم ألغاز فريدة وخاصة"
+  },
+  "wholesale": {
+    "solutionsTitle": "حلول البيع بالجملة",
+    "solutionsDescription": "نقدم أسعار جملة تنافسية للمتاجر والأندية حول العالم. تشارك معنا للحصول على أفضل منتجات مكعبات السرعة.",
+    "philosophyTitle": "طريقة سبيدكيوب هب",
+    "philosophyDescription": "هدفنا توفير أفضل تجربة مكعبات السرعة للجميع. نؤمن بالجودة على الكمية. الابتكار في أنظمة المغناطيس وتقنيات صب البلاستيك يميزنا.",
+    "ourPhilosophy": "فلسفتنا"
+  },
+  "featured": {
+    "eyebrow": "مصمم للفوز",
+    "description": "أداء استثنائي مع أحدث نظام تموضع مغناطيسي. متانة محسنة وآلية دوران فائقة النعومة لعشاق مكعبات السرعة من جميع المستويات."
+  },
+  "testimonials": {
+    "eyebrow": "صوت الخبراء",
+    "title": "آراء العملاء",
+    "inspirational": "ملهم",
+    "readAllReviews": "قراءة جميع التقييمات",
+    "quote": "\"حل المكعبات يحرر العقل. ركز على الحركة التالية. إنها رياضة جديدة تجمع الناس معاً.\"",
+    "roles": {
+      "professionalCuber": "لاعب محترف",
+      "speedcubeEnthusiast": "عاشق مكعبات السرعة",
+      "collector": "جامع",
+      "beginnerCuber": "لاعب مبتدئ",
+      "competitionCuber": "لاعب مسابقات",
+      "techEnthusiast": "عاشق التقنية"
+    }
+  },
+  "instagram": {
+    "eyebrow": "انضم لمجتمعنا",
+    "title": "على انستغرام",
+    "follow": "تابع @SpeedCubeHub"
+  },
+  "newsletter": {
+    "eyebrow": "انضم للمجتمع",
+    "title": "احصل على خصم {percent}% على طلبك الأول",
+    "description": "اشترك للحصول على عروض حصرية، منتجات جديدة، ونصائح حل المكعبات.",
+    "placeholder": "أدخل بريدك الإلكتروني",
+    "subscribe": "اشترك",
+    "subscribing": "جاري الاشتراك...",
+    "thankYou": "شكراً لاشتراكك!",
+    "checkEmail": "تحقق من بريدك الإلكتروني للحصول على كود خصم {percent}%.",
+    "noSpam": "لا رسائل مزعجة. إلغاء الاشتراك في أي وقت."
+  },
+  "product": {
+    "previousImage": "الصورة السابقة",
+    "nextImage": "الصورة التالية",
+    "hoverToZoom": "مرر للتكبير",
+    "selectImage": "اختر الصورة {number}",
+    "writeReview": "اكتب تقييم",
+    "savePercent": "وفر {percent}%",
+    "buyNow": "اشتر الآن",
+    "share": "مشاركة",
+    "askOnWhatsApp": "استفسر عبر واتساب",
+    "freeShipping": "شحن مجاني",
+    "freeShippingDesc": "للطلبات فوق 150 درهم",
+    "warranty": "إرجاع خلال 7 أيام",
+    "warrantyDesc": "إرجاع سهل",
+    "decreaseQuantity": "تقليل الكمية",
+    "increaseQuantity": "زيادة الكمية",
+    "breadcrumb": {
+      "home": "الرئيسية",
+      "shop": "المتجر"
+    },
+    "trust": {
+      "freeDelivery": "توصيل مجاني للإمارات",
+      "freeDeliveryDesc": "للطلبات فوق 150 درهم",
+      "genuineProducts": "منتجات أصلية",
+      "genuineProductsDesc": "مكعبات أصلية 100%",
+      "officialDealer": "وكيل رسمي",
+      "officialDealerDesc": "وكيل معتمد لـ GAN و MoYu",
+      "support": "دعم واتساب",
+      "supportDesc": "ردود سريعة"
+    },
+    "tabs": {
+      "description": "الوصف",
+      "specifications": "المواصفات",
+      "shipping": "الشحن",
+      "reviews": "التقييمات ({count})",
+      "aboutProduct": "عن هذا المنتج",
+      "keyFeatures": "المميزات الرئيسية",
+      "technicalSpecs": "المواصفات التقنية",
+      "specs": {
+        "brand": "العلامة التجارية",
+        "category": "الفئة",
+        "skillLevel": "مستوى المهارة",
+        "inBox": "في العلبة",
+        "inBoxValue": "المكعب، الدليل، أدوات التعديل"
+      },
+      "shipping": {
+        "sameDayTitle": "شحن نفس اليوم من دبي",
+        "sameDayDesc": "الطلبات قبل الساعة 2 ظهراً يتم شحنها في نفس اليوم لتوصيل دبي.",
+        "freeTitle": "توصيل مجاني للإمارات",
+        "freeDesc": "استمتع بشحن مجاني للطلبات فوق 150 درهم داخل الإمارات.",
+        "internationalTitle": "الشحن الدولي",
+        "internationalDesc": "نشحن لجميع أنحاء العالم. تواصل معنا للأسعار الدولية."
+      },
+      "shippingAndReturns": "الشحن والإرجاع",
+      "returns": {
+        "title": "إرجاع سهل",
+        "description": "غير راضٍ؟ أعد المنتج خلال 7 أيام لاسترداد كامل المبلغ. يجب أن تكون المنتجات غير مستخدمة وفي العبوة الأصلية."
+      },
+      "basedOn": "بناءً على {count} تقييم",
+      "verified": "شراء موثق",
+      "loadMoreReviews": "تحميل المزيد من التقييمات"
+    },
+    "related": {
+      "eyebrow": "قد يعجبك أيضاً",
+      "title": "منتجات مشابهة",
+      "description": "اكتشف المزيد من المكعبات من نفس الفئة"
+    }
+  },
+  "shop": {
+    "title": "تسوق جميع المنتجات",
+    "description": "تصفح مجموعتنا الكاملة من مكعبات السرعة والإكسسوارات",
+    "breadcrumb": {
+      "home": "الرئيسية",
+      "shop": "المتجر"
+    },
+    "filters": "التصفية",
+    "clearFilters": "مسح التصفية",
+    "clearAll": "مسح الكل",
+    "applyFilters": "تطبيق التصفية",
+    "showFilters": "إظهار التصفية",
+    "hideFilters": "إخفاء التصفية",
+    "activeFilters": "التصفية النشطة",
+    "noResults": "لم يتم العثور على منتجات",
+    "noResultsDescription": "جرب تعديل التصفية أو تصفح مجموعتنا الكاملة",
+    "browseAll": "تصفح جميع المنتجات",
+    "resultsCount": "عرض {count} من {total} منتج",
+    "loadMore": "تحميل المزيد",
+    "loading": "جاري التحميل...",
+    "sortBy": "ترتيب حسب",
+    "sortOptions": {
+      "bestselling": "الأكثر مبيعاً",
+      "priceAsc": "السعر: من الأقل للأعلى",
+      "priceDesc": "السعر: من الأعلى للأقل",
+      "rating": "الأعلى تقييماً",
+      "newest": "الأحدث"
+    },
+    "filterSections": {
+      "category": "الفئة",
+      "brand": "العلامة التجارية",
+      "priceRange": "نطاق السعر",
+      "skillLevel": "مستوى المهارة",
+      "availability": "التوفر"
+    },
+    "priceRange": {
+      "min": "الحد الأدنى",
+      "max": "الحد الأقصى",
+      "to": "إلى",
+      "currency": "درهم"
+    },
+    "skillLevels": {
+      "beginner": "مبتدئ",
+      "intermediate": "متوسط",
+      "competition": "محترف"
+    },
+    "availability": {
+      "inStock": "المتوفر فقط"
+    },
+    "allCategories": "جميع الفئات",
+    "allBrands": "جميع العلامات التجارية",
+    "allSkillLevels": "جميع المستويات",
+    "products": "منتج",
+    "product": "منتج"
+  },
+  "category": {
+    "breadcrumb": {
+      "home": "الرئيسية",
+      "shop": "المتجر"
+    },
+    "productsCount": "{count} منتج",
+    "productsCountSingular": "{count} منتج",
+    "noProducts": "لا توجد منتجات في هذه الفئة",
+    "noProductsDescription": "جرب تعديل التصفية أو تحقق لاحقاً",
+    "browseAll": "تصفح جميع المنتجات",
+    "filters": "التصفية",
+    "clearFilters": "مسح التصفية",
+    "clearAll": "مسح الكل",
+    "applyFilters": "تطبيق التصفية",
+    "resultsCount": "عرض {count} من {total} منتج",
+    "loadMore": "تحميل المزيد",
+    "loading": "جاري التحميل...",
+    "sortBy": "ترتيب حسب",
+    "filterSections": {
+      "brand": "العلامة التجارية",
+      "priceRange": "نطاق السعر",
+      "skillLevel": "مستوى المهارة",
+      "availability": "التوفر"
+    },
+    "pages": {
+      "3x3-cubes": {
+        "title": "مكعبات 3×3",
+        "description": "مكعبات السرعة الكلاسيكية للمبتدئين والمحترفين. اعثر على المكعب المثالي لمستواك.",
+        "metaTitle": "مكعبات 3×3 - GAN، MoYu، QiYi | سبيدكيوب هب الإمارات",
+        "metaDescription": "تسوق مكعبات 3×3 في الإمارات. وكيل رسمي لـ GAN، MoYu، QiYi. مكعبات مغناطيسية للمسابقات مع توصيل في نفس اليوم في دبي."
+      },
+      "big-cubes": {
+        "title": "المكعبات الكبيرة",
+        "description": "4×4، 5×5، 6×6، 7×7 وأكبر. أتقن تحدي الألغاز الأكبر.",
+        "metaTitle": "المكعبات الكبيرة - 4×4، 5×5، 6×6، 7×7 | سبيدكيوب هب الإمارات",
+        "metaDescription": "تسوق المكعبات الكبيرة (4×4 إلى 7×7+) في الإمارات. مكعبات سرعة مغناطيسية من أفضل العلامات. توصيل في نفس اليوم في دبي."
+      },
+      "smart-cubes": {
+        "title": "المكعبات الذكية",
+        "description": "مكعبات بتقنية البلوتوث متصلة بالتطبيق. تتبع حلولك وتنافس عالمياً.",
+        "metaTitle": "المكعبات الذكية - مكعبات بلوتوث | سبيدكيوب هب الإمارات",
+        "metaDescription": "تسوق المكعبات الذكية بتقنية البلوتوث في الإمارات. مكعبات GAN الذكية، تكامل مع التطبيق، تتبع الحلول. توصيل في نفس اليوم في دبي."
+      },
+      "accessories": {
+        "title": "الإكسسوارات",
+        "description": "زيوت التشحيم، المؤقتات، الحصائر، الحقائب وكل ما تحتاجه لتحسين تجربة المكعبات.",
+        "metaTitle": "إكسسوارات المكعبات - مؤقتات، زيوت، حصائر | سبيدكيوب هب الإمارات",
+        "metaDescription": "تسوق إكسسوارات المكعبات في الإمارات. مؤقتات، زيوت تشحيم، حصائر، حقائب وعلب. إكسسوارات GAN الرسمية مع توصيل في نفس اليوم في دبي."
+      },
+      "bundles": {
+        "title": "العروض المجمعة",
+        "description": "باقات قيمة وهدايا. وفر أكثر عند الشراء معاً.",
+        "metaTitle": "باقات المكعبات والهدايا | سبيدكيوب هب الإمارات",
+        "metaDescription": "تسوق باقات المكعبات والهدايا في الإمارات. باقات قيمة مع المكعبات والإكسسوارات والمزيد. توصيل في نفس اليوم في دبي."
+      },
+      "2x2-cubes": {
+        "title": "مكعبات 2×2",
+        "description": "مكعبات الجيب للحل السريع. مثالية للمبتدئين وتحديات السرعة.",
+        "metaTitle": "مكعبات 2×2 - مكعبات الجيب | سبيدكيوب هب الإمارات",
+        "metaDescription": "تسوق مكعبات 2×2 في الإمارات. خيارات مغناطيسية وغير مغناطيسية من GAN، MoYu، QiYi. توصيل في نفس اليوم في دبي."
+      }
+    }
+  }
+}

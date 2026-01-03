@@ -1,6 +1,7 @@
 // Revalidate the page every 60 seconds for ISR with Shopify data
 export const revalidate = 60;
 
+import { setRequestLocale } from "next-intl/server";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -23,11 +24,33 @@ import { NewsletterSection } from "@/components/home/newsletter-section";
 // Data imports
 import { brands } from "@/data/brands";
 import { categories } from "@/data/categories";
-import { fetchHotDeals, fetchNewArrivals, fetchBestSellers, fetchProducts } from "@/data/products";
+import {
+  fetchHotDeals,
+  fetchNewArrivals,
+  fetchBestSellers,
+  fetchProducts,
+} from "@/data/products";
 import { testimonials } from "@/data/testimonials";
-import { heroSlides, trustBadges, stats, ganFeatures, skillLevels, instagramPosts, featuredProduct } from "@/data/site-data";
+import {
+  heroSlides,
+  trustBadges,
+  stats,
+  ganFeatures,
+  skillLevels,
+  instagramPosts,
+  featuredProduct,
+} from "@/data/site-data";
 
-export default async function HomePage() {
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  // Enable static rendering
+  setRequestLocale(locale);
+
   // Fetch data from Shopify (or fallback to static data)
   const [hotDeals, newArrivals, bestSellers, products] = await Promise.all([
     fetchHotDeals(),
@@ -76,7 +99,9 @@ export default async function HomePage() {
         <WhyGanSection features={ganFeatures} />
 
         {/* New Arrivals */}
-        <NewArrivalsSection products={newArrivals.length > 0 ? newArrivals : products.slice(0, 10)} />
+        <NewArrivalsSection
+          products={newArrivals.length > 0 ? newArrivals : products.slice(0, 10)}
+        />
 
         {/* Shop by Category */}
         <ShopByCategorySection categories={categories} />
@@ -91,10 +116,7 @@ export default async function HomePage() {
         <TestimonialsSection testimonials={testimonials} />
 
         {/* Instagram Feed */}
-        <InstagramFeedSection
-          images={instagramPosts}
-          handle="@SpeedCubeHub"
-        />
+        <InstagramFeedSection images={instagramPosts} handle="@SpeedCubeHub" />
 
         {/* Newsletter */}
         <NewsletterSection discountPercent={10} />

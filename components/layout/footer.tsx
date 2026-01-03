@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import {
   InstagramIcon,
   FacebookIcon,
@@ -14,7 +15,6 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
 import { SITE_CONFIG } from "@/lib/constants";
-import { footerNavigation } from "@/data/navigation";
 
 interface FooterProps {
   className?: string;
@@ -22,6 +22,32 @@ interface FooterProps {
 
 export function Footer({ className }: FooterProps) {
   const currentYear = new Date().getFullYear();
+  const t = useTranslations("footer");
+  const tNav = useTranslations("navigation");
+
+  const shopLinks = [
+    { label: tNav("shopAll"), href: "/shop" },
+    { label: tNav("3x3Cubes"), href: "/category/3x3-cubes" },
+    { label: tNav("bigCubes"), href: "/category/big-cubes" },
+    { label: tNav("smartCubes"), href: "/category/smart-cubes" },
+    { label: tNav("accessories"), href: "/category/accessories" },
+    { label: tNav("bundles"), href: "/category/bundles" },
+  ];
+
+  const supportLinks = [
+    { label: t("contactUs"), href: "/contact" },
+    { label: t("shippingInfo"), href: "/shipping" },
+    { label: t("returns"), href: "/returns" },
+    { label: t("trackOrder"), href: "/track-order" },
+    { label: t("faq"), href: "/faq" },
+  ];
+
+  const companyLinks = [
+    { label: t("aboutUs"), href: "/about" },
+    { label: t("ourStory"), href: "/our-story" },
+    { label: t("wholesale"), href: "/wholesale" },
+    { label: t("clubRegistration"), href: "/club" },
+  ];
 
   return (
     <footer
@@ -79,10 +105,10 @@ export function Footer({ className }: FooterProps) {
           {/* Shop Links */}
           <div>
             <h3 className="text-eyebrow text-[var(--neutral-500)] mb-4">
-              SHOP
+              {t("shop")}
             </h3>
             <ul className="space-y-2.5">
-              {footerNavigation.shop.map((link) => (
+              {shopLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -98,10 +124,10 @@ export function Footer({ className }: FooterProps) {
           {/* Support Links */}
           <div>
             <h3 className="text-eyebrow text-[var(--neutral-500)] mb-4">
-              SUPPORT
+              {t("support")}
             </h3>
             <ul className="space-y-2.5">
-              {footerNavigation.support.map((link) => (
+              {supportLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -117,10 +143,10 @@ export function Footer({ className }: FooterProps) {
           {/* Company Links */}
           <div>
             <h3 className="text-eyebrow text-[var(--neutral-500)] mb-4">
-              COMPANY
+              {t("company")}
             </h3>
             <ul className="space-y-2.5">
-              {footerNavigation.company.map((link) => (
+              {companyLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -136,7 +162,7 @@ export function Footer({ className }: FooterProps) {
           {/* Contact */}
           <div>
             <h3 className="text-eyebrow text-[var(--neutral-500)] mb-4">
-              CONTACT
+              {t("contact")}
             </h3>
             <ul className="space-y-3 text-sm">
               <li>
@@ -160,7 +186,7 @@ export function Footer({ className }: FooterProps) {
                     icon={Mail01Icon}
                     className="w-4 h-4 text-[var(--brand-400)]"
                   />
-                  {SITE_CONFIG.email}
+                  <span dir="ltr">{SITE_CONFIG.email}</span>
                 </a>
               </li>
               <li className="flex items-start gap-2.5 text-[var(--neutral-500)]">
@@ -182,7 +208,7 @@ export function Footer({ className }: FooterProps) {
                   )}
                 >
                   <HugeiconsIcon icon={WhatsappIcon} className="w-4 h-4" />
-                  WhatsApp Us
+                  {t("whatsappUs")}
                 </a>
               </li>
             </ul>
@@ -195,26 +221,26 @@ export function Footer({ className }: FooterProps) {
         <div className="container mx-auto px-4 py-5">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-xs text-[var(--neutral-500)]">
-              © {currentYear} SpeedCubeHub. All rights reserved.
+              {t("copyright", { year: currentYear })}
             </p>
             <div className="flex items-center gap-5 text-xs text-[var(--neutral-500)]">
               <Link
                 href="/privacy"
                 className="hover:text-white transition-colors duration-200"
               >
-                Privacy Policy
+                {t("privacyPolicy")}
               </Link>
               <Link
                 href="/terms"
                 className="hover:text-white transition-colors duration-200"
               >
-                Terms of Service
+                {t("termsOfService")}
               </Link>
               <Link
                 href="/refund"
                 className="hover:text-white transition-colors duration-200"
               >
-                Refund Policy
+                {t("refundPolicy")}
               </Link>
             </div>
           </div>

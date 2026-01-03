@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import type { FeaturedProduct } from "@/types";
 import { cn } from "@/lib/utils";
 import { StarRating } from "@/components/shared/star-rating";
@@ -18,6 +19,9 @@ export function FeaturedProductSection({
   product,
   className,
 }: FeaturedProductSectionProps) {
+  const tCommon = useTranslations("common");
+  const tFeatured = useTranslations("featured");
+
   return (
     <section
       className={cn(
@@ -52,7 +56,7 @@ export function FeaturedProductSection({
           <div className="text-center lg:text-start">
             {/* Eyebrow */}
             <p className="text-eyebrow text-[var(--brand-600)] mb-3 font-semibold">
-              {product.eyebrow}
+              {tFeatured("eyebrow")}
             </p>
 
             {/* Product Name */}
@@ -64,13 +68,13 @@ export function FeaturedProductSection({
             <div className="flex items-center justify-center lg:justify-start gap-3 mb-5">
               <StarRating rating={product.rating} size="md" />
               <span className="text-sm font-medium text-[var(--neutral-500)] tracking-wide">
-                {product.reviewsCount.toLocaleString()} reviews
+                {product.reviewsCount.toLocaleString()} {tCommon("reviews")}
               </span>
             </div>
 
             {/* Description */}
             <p className="text-[var(--neutral-600)] text-base md:text-lg leading-relaxed max-w-md mx-auto lg:mx-0 mb-8">
-              {product.description}
+              {tFeatured("description")}
             </p>
 
             {/* CTA Button */}

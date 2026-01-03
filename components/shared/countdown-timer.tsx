@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { formatCountdown, padNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,7 @@ export function CountdownTimer({
   variant = "default",
 }: CountdownTimerProps) {
   const [timeLeft, setTimeLeft] = useState<number>(0);
+  const t = useTranslations("countdown");
 
   useEffect(() => {
     const calculateTimeLeft = () => {
@@ -57,11 +59,11 @@ export function CountdownTimer({
   return (
     <div className={cn("flex items-center gap-2 md:gap-3", className)}>
       {days > 0 && (
-        <TimeUnit value={days} label="Days" />
+        <TimeUnit value={days} label={t("days")} />
       )}
-      <TimeUnit value={hours} label="Hours" />
-      <TimeUnit value={minutes} label="Mins" />
-      <TimeUnit value={seconds} label="Secs" />
+      <TimeUnit value={hours} label={t("hours")} />
+      <TimeUnit value={minutes} label={t("mins")} />
+      <TimeUnit value={seconds} label={t("secs")} />
     </div>
   );
 }

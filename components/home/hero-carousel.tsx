@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { ArrowLeft01Icon, ArrowRight01Icon, ShoppingCart01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { HeroSlide } from "@/types";
@@ -27,6 +28,8 @@ export function HeroCarousel({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const t = useTranslations("hero");
+  const tCommon = useTranslations("common");
 
   const nextSlide = useCallback(() => {
     setIsTransitioning(true);
@@ -144,7 +147,7 @@ export function HeroCarousel({
             <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
               <div className="text-start">
                 <p className="text-eyebrow text-[var(--neutral-400)] mb-0.5">
-                  Starting at
+                  {tCommon("startingAt")}
                 </p>
                 <p className="text-2xl md:text-3xl font-bold text-[var(--neutral-900)]">
                   {formatPrice(currentSlide.price, currentSlide.currency)}
@@ -214,13 +217,13 @@ export function HeroCarousel({
               {/* Stats Card - Clean style */}
               <div className="absolute top-6 end-0 bg-white rounded-xl shadow-lg shadow-black/5 p-3 hidden md:block border border-[var(--neutral-100)]">
                 <p className="text-eyebrow text-[var(--neutral-400)] mb-0.5">
-                  Precision
+                  {t("precision")}
                 </p>
                 <p className="text-xl font-bold text-[var(--neutral-900)]">
                   0.001s
                 </p>
                 <p className="text-[10px] text-[var(--neutral-500)]">
-                  Tracking Accuracy
+                  {t("trackingAccuracy")}
                 </p>
               </div>
             </div>
@@ -233,7 +236,7 @@ export function HeroCarousel({
           <button
             onClick={prevSlide}
             className="p-2 rounded-full bg-white hover:bg-[var(--neutral-50)] transition-all duration-200 border border-[var(--neutral-200)] shadow-sm hover:shadow-md"
-            aria-label="Previous slide"
+            aria-label={t("previousSlide")}
           >
             <HugeiconsIcon icon={ArrowLeft01Icon} className="w-4 h-4 text-[var(--neutral-600)] rtl-flip" />
           </button>
@@ -250,7 +253,7 @@ export function HeroCarousel({
                     ? "w-8 bg-[var(--brand-600)]" 
                     : "w-1.5 bg-[var(--neutral-300)] hover:bg-[var(--neutral-400)]"
                 )}
-                aria-label={`Go to slide ${index + 1}`}
+                aria-label={t("goToSlide", { number: index + 1 })}
               />
             ))}
           </div>
@@ -258,7 +261,7 @@ export function HeroCarousel({
           <button
             onClick={nextSlide}
             className="p-2 rounded-full bg-white hover:bg-[var(--neutral-50)] transition-all duration-200 border border-[var(--neutral-200)] shadow-sm hover:shadow-md"
-            aria-label="Next slide"
+            aria-label={t("nextSlide")}
           >
             <HugeiconsIcon icon={ArrowRight01Icon} className="w-4 h-4 text-[var(--neutral-600)] rtl-flip" />
           </button>

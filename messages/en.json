@@ -1,0 +1,458 @@
+{
+  "metadata": {
+    "title": "SpeedCubeHub | UAE's Premier Cube Store",
+    "description": "UAE's premier destination for competition-grade speedcubes. Official GAN, MoYu, QiYi dealer. Same-day Dubai delivery."
+  },
+  "common": {
+    "shopNow": "Shop Now",
+    "viewAll": "View All",
+    "addToCart": "Add to Cart",
+    "learnMore": "Learn More",
+    "orderNow": "Order Now",
+    "subscribe": "Subscribe",
+    "subscribing": "Subscribing...",
+    "reviews": "reviews",
+    "search": "Search...",
+    "menu": "Menu",
+    "close": "Close",
+    "from": "FROM",
+    "startingAt": "Starting at",
+    "recommended": "RECOMMENDED",
+    "verified": "Verified",
+    "quickView": "Quick View",
+    "addToWishlist": "Add to wishlist",
+    "inStock": "In Stock",
+    "limitedStock": "Limited Stock",
+    "outOfStock": "Out of Stock",
+    "new": "NEW",
+    "sale": "SALE",
+    "bestseller": "BESTSELLER",
+    "pro": "PRO",
+    "popular": "POPULAR",
+    "flagship": "FLAGSHIP",
+    "smartTech": "SMART TECH",
+    "viewAllProducts": "View All Products",
+    "viewAllDeals": "View All Deals",
+    "contactSales": "Contact Sales"
+  },
+  "header": {
+    "switchLanguage": "Switch language",
+    "account": "Account",
+    "wishlist": "Wishlist",
+    "cart": "Cart",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu"
+  },
+  "navigation": {
+    "shopAll": "Shop All",
+    "3x3Cubes": "3x3 Cubes",
+    "magnetic3x3": "Magnetic 3x3",
+    "nonMagnetic3x3": "Non-Magnetic 3x3",
+    "budget3x3": "Budget 3x3",
+    "competition3x3": "Competition 3x3",
+    "bigCubes": "Big Cubes",
+    "4x4Cubes": "4x4 Cubes",
+    "5x5Cubes": "5x5 Cubes",
+    "6x6Cubes": "6x6 Cubes",
+    "7x7PlusCubes": "7x7+ Cubes",
+    "smartCubes": "Smart Cubes",
+    "ganSmartCubes": "GAN Smart Cubes",
+    "moyuSmartCubes": "MoYu Smart Cubes",
+    "smartTimers": "Smart Timers",
+    "accessories": "Accessories",
+    "timers": "Timers",
+    "lubes": "Lubes",
+    "mats": "Mats",
+    "bagsCases": "Bags & Cases",
+    "bundles": "Bundles",
+    "2x2Cubes": "2x2 Cubes"
+  },
+  "footer": {
+    "shop": "SHOP",
+    "support": "SUPPORT",
+    "company": "COMPANY",
+    "contact": "CONTACT",
+    "allCubes": "All Cubes",
+    "contactUs": "Contact Us",
+    "shippingInfo": "Shipping Info",
+    "returns": "Returns",
+    "trackOrder": "Track Order",
+    "faq": "FAQ",
+    "aboutUs": "About Us",
+    "ourStory": "Our Story",
+    "wholesale": "Wholesale",
+    "clubRegistration": "Club Registration",
+    "whatsappUs": "WhatsApp Us",
+    "copyright": "© {year} SpeedCubeHub. All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "refundPolicy": "Refund Policy"
+  },
+  "announcement": {
+    "freeDelivery": "FREE UAE DELIVERY ON ORDERS OVER AED 150 — SAME DAY DUBAI DISPATCH",
+    "closeAnnouncement": "Close announcement"
+  },
+  "hero": {
+    "smartTech": "SMART TECH",
+    "flagship": "FLAGSHIP",
+    "newArrival": "NEW ARRIVAL",
+    "trainSmarter": "Train Smarter. Solve Faster.",
+    "experienceFuture": "Experience the future of speedcubing.",
+    "ballCoreTech": "Ball-core technology for ultimate stability.",
+    "precision": "Precision",
+    "trackingAccuracy": "Tracking Accuracy",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "goToSlide": "Go to slide {number}",
+    "specs": {
+      "tracking": "TRACKING",
+      "battery": "BATTERY",
+      "app": "APP",
+      "weight": "WEIGHT",
+      "pieces": "PIECES",
+      "size": "SIZE",
+      "core": "CORE",
+      "magnets": "MAGNETS",
+      "finish": "FINISH"
+    }
+  },
+  "trustBadges": {
+    "officialDealer": "Official Dealer",
+    "authorizedGanMoyu": "Authorized GAN & MoYu",
+    "sameDayDispatch": "Same-Day Dispatch",
+    "dubaiOrders": "Dubai orders by 2PM",
+    "cashOnDelivery": "Cash on Delivery",
+    "payWhenReceive": "Pay when you receive",
+    "sevenDayReturns": "7-Day Returns",
+    "easyHassleFree": "Easy hassle-free",
+    "genuineProducts": "Genuine Products",
+    "authentic": "100% authentic cubes",
+    "whatsappSupport": "WhatsApp Support",
+    "quickResponses": "Quick responses"
+  },
+  "stats": {
+    "uaeCubersServed": "UAE CUBERS SERVED",
+    "brandsAvailable": "BRANDS AVAILABLE",
+    "averageRating": "AVERAGE RATING",
+    "avgDeliveryTime": "AVG. DELIVERY TIME"
+  },
+  "hotDeals": {
+    "eyebrow": "LIMITED TIME OFFERS",
+    "title": "Hot Deals",
+    "description": "Premium cubes at exceptional prices. Limited availability.",
+    "endsIn": "Ends in"
+  },
+  "countdown": {
+    "days": "Days",
+    "hours": "Hours",
+    "mins": "Mins",
+    "secs": "Secs"
+  },
+  "bestSellers": {
+    "eyebrow": "TOP PICKS",
+    "title": "Best Sellers",
+    "description": "Our most loved cubes. Trusted by thousands of UAE speedcubers."
+  },
+  "newArrivals": {
+    "eyebrow": "JUST LANDED",
+    "title": "New Arrivals",
+    "description": "Fresh drops from top brands. Be the first to experience the latest in speedcubing technology."
+  },
+  "shopBySkill": {
+    "eyebrow": "FIND YOUR PERFECT CUBE",
+    "title": "Shop by Skill Level",
+    "beginner": "BEGINNER",
+    "intermediate": "INTERMEDIATE",
+    "competition": "COMPETITION",
+    "beginnerSubtitle": "Start Your Journey",
+    "intermediateSubtitle": "Level Up Your Times",
+    "competitionSubtitle": "Break World Records",
+    "beginnerFeatures": {
+      "nonMagnetic": "Non-Magnetic",
+      "smoothTurning": "Smooth Turning",
+      "budgetFriendly": "Budget Friendly"
+    },
+    "intermediateFeatures": {
+      "magnetic": "Magnetic",
+      "cornerMagnets": "Corner Magnets",
+      "adjustableTension": "Adjustable Tension"
+    },
+    "competitionFeatures": {
+      "maglevSystem": "MagLev System",
+      "proAdjustments": "Pro Adjustments",
+      "competitionReady": "Competition Ready"
+    }
+  },
+  "whyGan": {
+    "eyebrow": "ENGINEERING EXCELLENCE",
+    "title": "Why GAN Cubes",
+    "description": "The technology that powers world records. Every GAN cube is precision-engineered for competition-level performance.",
+    "maglevSystem": {
+      "title": "MagLev System",
+      "description": "Magnetic levitation replaces springs. Zero friction, infinite smoothness.",
+      "stat": "0%",
+      "statLabel": "SPRING FRICTION"
+    },
+    "gesElasticity": {
+      "title": "GES+ Elasticity",
+      "description": "4 elasticity levels. Customize tension to match your turning style.",
+      "stat": "24",
+      "statLabel": "CONFIGURATIONS"
+    },
+    "honeycombDesign": {
+      "title": "Honeycomb Design",
+      "description": "Advanced internal pattern distributes lubricant evenly for lasting performance.",
+      "stat": "3X",
+      "statLabel": "LONGER LUBE LIFE"
+    }
+  },
+  "collections": {
+    "eyebrow": "BROWSE BY CATEGORY",
+    "title": "Collections"
+  },
+  "categories": {
+    "3x3Cubes": "3x3 Cubes",
+    "3x3CubesDesc": "Classic speedcubes for beginners to pros",
+    "bigCubes": "Big Cubes",
+    "bigCubesDesc": "4x4, 5x5, 6x6, 7x7 and beyond",
+    "smartCubes": "Smart Cubes",
+    "smartCubesDesc": "Bluetooth-enabled cubes with app connectivity",
+    "accessories": "Accessories",
+    "accessoriesDesc": "Lubes, timers, mats, and more",
+    "bundles": "Bundles",
+    "bundlesDesc": "Value packs and gift sets",
+    "2x2Cubes": "2x2 Cubes",
+    "2x2CubesDesc": "Pocket cubes for quick solves",
+    "special-puzzles": "Special Puzzles",
+    "special-puzzlesDesc": "Unique and special puzzle designs"
+  },
+  "wholesale": {
+    "solutionsTitle": "Wholesale Solutions",
+    "solutionsDescription": "We offer competitive wholesale pricing for stores and clubs around the world. Partner with us for the best speedcubing products.",
+    "philosophyTitle": "The SpeedCubeHub Way",
+    "philosophyDescription": "Our goal is to provide the best speedcubing experience to everyone. We believe in quality over quantity. Innovation in magnetic systems and plastic molding techniques sets us apart.",
+    "ourPhilosophy": "Our Philosophy"
+  },
+  "featured": {
+    "eyebrow": "ENGINEERED FOR VICTORY",
+    "description": "Outstanding performance with the latest magnetic positioning system. Enhanced durability and ultra-smooth turning mechanism for speedcubing enthusiasts of all levels."
+  },
+  "testimonials": {
+    "eyebrow": "VOICE OF THE EXPERTS",
+    "title": "Testimonials",
+    "inspirational": "INSPIRATIONAL",
+    "readAllReviews": "Read All Reviews",
+    "quote": "\"Speedcubing frees the mind. Concentrate on the next move. It's a new sport that brings people together.\"",
+    "roles": {
+      "professionalCuber": "Professional Cuber",
+      "speedcubeEnthusiast": "Speedcube Enthusiast",
+      "collector": "Collector",
+      "beginnerCuber": "Beginner Cuber",
+      "competitionCuber": "Competition Cuber",
+      "techEnthusiast": "Tech Enthusiast"
+    }
+  },
+  "instagram": {
+    "eyebrow": "JOIN OUR COMMUNITY",
+    "title": "On Instagram",
+    "follow": "Follow @SpeedCubeHub"
+  },
+  "newsletter": {
+    "eyebrow": "JOIN THE COMMUNITY",
+    "title": "Get {percent}% Off Your First Order",
+    "description": "Subscribe for exclusive deals, new releases, and cubing tips.",
+    "placeholder": "Enter your email",
+    "subscribe": "Subscribe",
+    "subscribing": "Subscribing...",
+    "thankYou": "Thanks for subscribing!",
+    "checkEmail": "Check your email for your {percent}% discount code.",
+    "noSpam": "No spam, ever. Unsubscribe anytime."
+  },
+  "product": {
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "hoverToZoom": "Hover to zoom",
+    "selectImage": "Select image {number}",
+    "writeReview": "Write a Review",
+    "savePercent": "Save {percent}%",
+    "buyNow": "Buy Now",
+    "share": "Share",
+    "askOnWhatsApp": "Ask on WhatsApp",
+    "freeShipping": "Free Shipping",
+    "freeShippingDesc": "Orders over AED 150",
+    "warranty": "7-Day Returns",
+    "warrantyDesc": "Hassle-free returns",
+    "decreaseQuantity": "Decrease quantity",
+    "increaseQuantity": "Increase quantity",
+    "breadcrumb": {
+      "home": "Home",
+      "shop": "Shop"
+    },
+    "trust": {
+      "freeDelivery": "Free UAE Delivery",
+      "freeDeliveryDesc": "On orders over AED 150",
+      "genuineProducts": "Genuine Products",
+      "genuineProductsDesc": "100% authentic cubes",
+      "officialDealer": "Official Dealer",
+      "officialDealerDesc": "Authorized GAN & MoYu",
+      "support": "WhatsApp Support",
+      "supportDesc": "Quick responses"
+    },
+    "tabs": {
+      "description": "Description",
+      "specifications": "Specifications",
+      "shipping": "Shipping",
+      "reviews": "Reviews ({count})",
+      "aboutProduct": "About This Product",
+      "keyFeatures": "Key Features",
+      "technicalSpecs": "Technical Specifications",
+      "specs": {
+        "brand": "Brand",
+        "category": "Category",
+        "skillLevel": "Skill Level",
+        "inBox": "In the Box",
+        "inBoxValue": "Cube, Manual, Adjustment Tools"
+      },
+      "shipping": {
+        "sameDayTitle": "Same-Day Dubai Dispatch",
+        "sameDayDesc": "Orders placed before 2PM are dispatched the same day for Dubai delivery.",
+        "freeTitle": "Free UAE Delivery",
+        "freeDesc": "Enjoy free shipping on all orders over AED 150 within UAE.",
+        "internationalTitle": "International Shipping",
+        "internationalDesc": "We ship worldwide. Contact us for international rates."
+      },
+      "shippingAndReturns": "Shipping & Returns",
+      "returns": {
+        "title": "Easy Returns",
+        "description": "Not satisfied? Return within 7 days for a full refund. Items must be unused and in original packaging."
+      },
+      "basedOn": "Based on {count} reviews",
+      "verified": "Verified Purchase",
+      "loadMoreReviews": "Load More Reviews"
+    },
+    "related": {
+      "eyebrow": "YOU MAY ALSO LIKE",
+      "title": "Related Products",
+      "description": "Discover more cubes from the same category"
+    }
+  },
+  "shop": {
+    "title": "Shop All Products",
+    "description": "Browse our complete collection of speedcubes and accessories",
+    "breadcrumb": {
+      "home": "Home",
+      "shop": "Shop"
+    },
+    "filters": "Filters",
+    "clearFilters": "Clear Filters",
+    "clearAll": "Clear All",
+    "applyFilters": "Apply Filters",
+    "showFilters": "Show Filters",
+    "hideFilters": "Hide Filters",
+    "activeFilters": "Active Filters",
+    "noResults": "No products found",
+    "noResultsDescription": "Try adjusting your filters or browse our full collection",
+    "browseAll": "Browse All Products",
+    "resultsCount": "Showing {count} of {total} products",
+    "loadMore": "Load More Products",
+    "loading": "Loading...",
+    "sortBy": "Sort by",
+    "sortOptions": {
+      "bestselling": "Bestselling",
+      "priceAsc": "Price: Low to High",
+      "priceDesc": "Price: High to Low",
+      "rating": "Highest Rated",
+      "newest": "Newest"
+    },
+    "filterSections": {
+      "category": "Category",
+      "brand": "Brand",
+      "priceRange": "Price Range",
+      "skillLevel": "Skill Level",
+      "availability": "Availability"
+    },
+    "priceRange": {
+      "min": "Min",
+      "max": "Max",
+      "to": "to",
+      "currency": "AED"
+    },
+    "skillLevels": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "competition": "Competition"
+    },
+    "availability": {
+      "inStock": "In Stock Only"
+    },
+    "allCategories": "All Categories",
+    "allBrands": "All Brands",
+    "allSkillLevels": "All Skill Levels",
+    "products": "products",
+    "product": "product"
+  },
+  "category": {
+    "breadcrumb": {
+      "home": "Home",
+      "shop": "Shop"
+    },
+    "productsCount": "{count} products",
+    "productsCountSingular": "{count} product",
+    "noProducts": "No products in this category",
+    "noProductsDescription": "Try adjusting your filters or check back later",
+    "browseAll": "Browse All Products",
+    "filters": "Filters",
+    "clearFilters": "Clear Filters",
+    "clearAll": "Clear All",
+    "applyFilters": "Apply Filters",
+    "resultsCount": "Showing {count} of {total} products",
+    "loadMore": "Load More Products",
+    "loading": "Loading...",
+    "sortBy": "Sort by",
+    "filterSections": {
+      "brand": "Brand",
+      "priceRange": "Price Range",
+      "skillLevel": "Skill Level",
+      "availability": "Availability"
+    },
+    "pages": {
+      "3x3-cubes": {
+        "title": "3x3 Cubes",
+        "description": "Classic speedcubes for beginners to pros. Find the perfect 3x3 for your skill level.",
+        "metaTitle": "3x3 Speedcubes - GAN, MoYu, QiYi | SpeedCubeHub UAE",
+        "metaDescription": "Shop premium 3x3 speedcubes in UAE. Official dealer for GAN, MoYu, QiYi. Competition-grade magnetic cubes with same-day Dubai delivery."
+      },
+      "big-cubes": {
+        "title": "Big Cubes",
+        "description": "4x4, 5x5, 6x6, 7x7 and beyond. Master the challenge of larger puzzles.",
+        "metaTitle": "Big Cubes - 4x4, 5x5, 6x6, 7x7 | SpeedCubeHub UAE",
+        "metaDescription": "Shop big cubes (4x4 to 7x7+) in UAE. Premium magnetic speedcubes from top brands. Same-day Dubai delivery."
+      },
+      "smart-cubes": {
+        "title": "Smart Cubes",
+        "description": "Bluetooth-enabled cubes with app connectivity. Track your solves and compete globally.",
+        "metaTitle": "Smart Cubes - Bluetooth Speedcubes | SpeedCubeHub UAE",
+        "metaDescription": "Shop smart cubes with Bluetooth connectivity in UAE. GAN smart cubes, app integration, solve tracking. Same-day Dubai delivery."
+      },
+      "accessories": {
+        "title": "Accessories",
+        "description": "Lubes, timers, mats, bags and everything you need to enhance your cubing experience.",
+        "metaTitle": "Speedcube Accessories - Timers, Lubes, Mats | SpeedCubeHub UAE",
+        "metaDescription": "Shop speedcube accessories in UAE. Cube timers, lubes, mats, bags and cases. Official GAN accessories with same-day Dubai delivery."
+      },
+      "bundles": {
+        "title": "Bundles",
+        "description": "Value packs and gift sets. Save more when you buy together.",
+        "metaTitle": "Speedcube Bundles & Gift Sets | SpeedCubeHub UAE",
+        "metaDescription": "Shop speedcube bundles and gift sets in UAE. Value packs with cubes, accessories and more. Same-day Dubai delivery."
+      },
+      "2x2-cubes": {
+        "title": "2x2 Cubes",
+        "description": "Pocket cubes for quick solves. Perfect for beginners and speed challenges.",
+        "metaTitle": "2x2 Speedcubes - Pocket Cubes | SpeedCubeHub UAE",
+        "metaDescription": "Shop 2x2 pocket cubes in UAE. Magnetic and non-magnetic options from GAN, MoYu, QiYi. Same-day Dubai delivery."
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Product } from "@/types";
@@ -18,13 +19,16 @@ export function NewArrivalsSection({
   products,
   className,
 }: NewArrivalsSectionProps) {
+  const t = useTranslations("newArrivals");
+  const tCommon = useTranslations("common");
+
   return (
     <section className={cn("py-16 md:py-20 bg-white", className)}>
       <div className="container mx-auto px-4">
         <SectionHeader
-          eyebrow="JUST LANDED"
-          title="New Arrivals"
-          description="Fresh drops from top brands. Be the first to experience the latest in speedcubing technology."
+          eyebrow={t("eyebrow")}
+          title={t("title")}
+          description={t("description")}
           alignment="center"
         />
 
@@ -43,7 +47,7 @@ export function NewArrivalsSection({
         <div className="mt-10 text-center">
           <Button asChild variant="outline" size="lg" className="group">
             <Link href="/new-arrivals" className="flex items-center gap-2">
-              View All Products
+              {tCommon("viewAllProducts")}
               <HugeiconsIcon 
                 icon={ArrowRight01Icon} 
                 className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl-flip" 

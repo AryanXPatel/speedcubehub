@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import type { Product } from "@/types";
 import { cn } from "@/lib/utils";
 import { SectionHeader } from "@/components/shared/section-header";
@@ -15,13 +16,16 @@ export function BestSellersSection({
   products,
   className,
 }: BestSellersSectionProps) {
+  const t = useTranslations("bestSellers");
+  const tCommon = useTranslations("common");
+
   return (
     <section className={cn("py-16 md:py-20 bg-[var(--neutral-50)]", className)}>
       <div className="container mx-auto px-4">
         <SectionHeader
-          eyebrow="CUSTOMER FAVORITES"
-          title="Best Sellers"
-          action={{ label: "View All", href: "/best-sellers" }}
+          eyebrow={t("eyebrow")}
+          title={t("title")}
+          action={{ label: tCommon("viewAll"), href: "/best-sellers" }}
           alignment="left"
         />
 

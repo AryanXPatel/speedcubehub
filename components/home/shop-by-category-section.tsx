@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import {
   GridIcon,
   CubeIcon,
@@ -30,12 +31,16 @@ export function ShopByCategorySection({
   categories,
   className,
 }: ShopByCategorySectionProps) {
+  const t = useTranslations("collections");
+  const tCategories = useTranslations("categories");
+  const tCommon = useTranslations("common");
+
   return (
     <section className={cn("py-16 md:py-20 bg-[var(--neutral-50)]", className)}>
       <div className="container mx-auto px-4">
         <SectionHeader
-          eyebrow="CURATED CATEGORIES"
-          title="Collections"
+          eyebrow={t("eyebrow")}
+          title={t("title")}
           alignment="center"
         />
 
@@ -78,7 +83,7 @@ export function ShopByCategorySection({
 
                 {/* CTA */}
                 <p className="text-eyebrow text-[var(--neutral-400)] flex items-center justify-center gap-1 group-hover:text-[var(--brand-600)] transition-colors duration-200">
-                  Explore
+                  {tCommon("learnMore")}
                   <HugeiconsIcon 
                     icon={ArrowRight01Icon} 
                     className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5 rtl-flip" 

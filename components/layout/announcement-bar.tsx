@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { Cancel01Icon, TruckDeliveryIcon, CallIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ANNOUNCEMENTS, SITE_CONFIG } from "@/lib/constants";
+import { SITE_CONFIG } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 interface AnnouncementBarProps {
@@ -12,17 +13,7 @@ interface AnnouncementBarProps {
 
 export function AnnouncementBar({ className }: AnnouncementBarProps) {
   const [isVisible, setIsVisible] = useState(true);
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  useEffect(() => {
-    if (ANNOUNCEMENTS.length <= 1) return;
-
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % ANNOUNCEMENTS.length);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, []);
+  const t = useTranslations("announcement");
 
   if (!isVisible) return null;
 
@@ -43,7 +34,7 @@ export function AnnouncementBar({ className }: AnnouncementBarProps) {
 
           {/* Announcement text */}
           <p className="text-center font-medium tracking-wide text-white/90">
-            {ANNOUNCEMENTS[currentIndex]}
+            {t("freeDelivery")}
           </p>
 
           {/* Divider */}
@@ -55,7 +46,7 @@ export function AnnouncementBar({ className }: AnnouncementBarProps) {
             className="hidden md:flex items-center gap-1.5 text-white/60 hover:text-white transition-colors duration-200"
           >
             <HugeiconsIcon icon={CallIcon} className="w-3.5 h-3.5" />
-            <span className="text-xs">{SITE_CONFIG.phone}</span>
+            <span className="text-xs" dir="ltr">{SITE_CONFIG.phone}</span>
           </a>
         </div>
       </div>
@@ -64,7 +55,7 @@ export function AnnouncementBar({ className }: AnnouncementBarProps) {
       <button
         onClick={() => setIsVisible(false)}
         className="absolute end-2 top-1/2 -translate-y-1/2 p-1.5 text-white/40 hover:text-white transition-colors duration-200 rounded-full hover:bg-white/10"
-        aria-label="Close announcement"
+        aria-label={t("closeAnnouncement")}
       >
         <HugeiconsIcon icon={Cancel01Icon} className="w-3.5 h-3.5" />
       </button>
