@@ -3,7 +3,7 @@
 import { Link } from "@/i18n/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowDown01Icon, Cancel01Icon, LanguageCircleIcon } from "@hugeicons/core-free-icons";
+import { ArrowDown01Icon, Cancel01Icon, LanguageCircleIcon, UserIcon, FavouriteIcon, Logout01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
 import { mainNavigation } from "@/data/navigation";
@@ -14,6 +14,8 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import { useAuthStore } from "@/lib/stores/auth-store";
+import { useWishlistStore } from "@/lib/stores/wishlist-store";
 
 interface MobileNavProps {
   open: boolean;
@@ -24,6 +26,10 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
   const t = useTranslations("header");
   const tNav = useTranslations("navigation");
+
+  // Auth and wishlist stores
+  const { customer, isAuthenticated, openAuthModal, logout } = useAuthStore();
+  const wishlistCount = useWishlistStore((state) => state.items.length);
 
   // Map navigation labels to translation keys
   const navLabelKeys: Record<string, string> = {
@@ -161,6 +167,83 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
             </div>
           ))}
         </nav>
+
+        {/* Account Section */}
+        <div className="px-4 py-3 border-t border-[var(--neutral-100)] dark:border-white/10">
+          {isAuthenticated ? (
+            <div className="space-y-2">
+              {/* User Info */}
+              <div className="flex items-center gap-3 py-2">
+                <div className="w-10 h-10 rounded-full bg-[var(--burgundy-100)] dark:bg-[var(--burgundy-900)] flex items-center justify-center">
+                  <span className="text-sm font-semibold text-[var(--burgundy-600)] dark:text-[var(--burgundy-400)]">
+                    {customer?.firstName?.[0] || customer?.email?.[0]?.toUpperCase() || "U"}
+                  </span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium text-[var(--neutral-900)] dark:text-white truncate">
+                    {customer?.firstName || "User"}
+                  </p>
+                  <p className="text-xs text-[var(--neutral-500)] truncate">
+                    {customer?.email}
+                  </p>
+                </div>
+              </div>
+
+              {/* Wishlist Link */}
+              <Link
+                href="/wishlist"
+                className={cn(
+                  "flex items-center gap-3 py-2.5 px-3 rounded-lg",
+                  "text-[var(--neutral-600)] dark:text-[var(--neutral-400)]",
+                  "hover:bg-[var(--neutral-100)] dark:hover:bg-white/10",
+                  "transition-all duration-200"
+                )}
+                onClick={() => onOpenChange(false)}
+              >
+                <HugeiconsIcon icon={FavouriteIcon} className="w-5 h-5" />
+                <span className="text-sm font-medium">{t("wishlist")}</span>
+                {wishlistCount > 0 && (
+                  <span className="ms-auto px-2 py-0.5 text-xs font-medium bg-[var(--burgundy-100)] text-[var(--burgundy-600)] dark:bg-[var(--burgundy-900)] dark:text-[var(--burgundy-400)] rounded-full">
+                    {wishlistCount}
+                  </span>
+                )}
+              </Link>
+
+              {/* Logout */}
+              <button
+                onClick={() => {
+                  logout();
+                  onOpenChange(false);
+                }}
+                className={cn(
+                  "flex items-center gap-3 w-full py-2.5 px-3 rounded-lg",
+                  "text-[var(--neutral-600)] dark:text-[var(--neutral-400)]",
+                  "hover:bg-[var(--neutral-100)] dark:hover:bg-white/10",
+                  "transition-all duration-200"
+                )}
+              >
+                <HugeiconsIcon icon={Logout01Icon} className="w-5 h-5" />
+                <span className="text-sm font-medium">{t("logout")}</span>
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => {
+                openAuthModal("login");
+                onOpenChange(false);
+              }}
+              className={cn(
+                "flex items-center gap-3 w-full py-2.5 px-3 rounded-lg",
+                "text-[var(--neutral-700)] dark:text-[var(--neutral-300)]",
+                "hover:bg-[var(--neutral-100)] dark:hover:bg-white/10",
+                "transition-all duration-200"
+              )}
+            >
+              <HugeiconsIcon icon={UserIcon} className="w-5 h-5" />
+              <span className="text-sm font-medium">{t("signIn")}</span>
+            </button>
+          )}
+        </div>
 
         {/* Bottom section */}
         <div className="absolute bottom-0 start-0 end-0 p-4 border-t border-[var(--neutral-100)] dark:border-white/10 bg-[var(--neutral-50)] dark:bg-[var(--neutral-900)]">

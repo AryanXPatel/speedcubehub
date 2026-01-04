@@ -51,7 +51,7 @@ export function AuthModal() {
 
   return (
     <Dialog open={authModalOpen} onOpenChange={(open) => !open && closeAuthModal()}>
-        <DialogContent className="sm:max-w-[440px] p-0 gap-0 overflow-hidden">
+        <DialogContent className="sm:max-w-[440px] p-0 gap-0 overflow-hidden" showCloseButton={false}>
         {/* Header with gradient accent */}
         <div className="relative">
           {/* Decorative gradient bar */}

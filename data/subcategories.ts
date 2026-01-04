@@ -16,6 +16,8 @@ export interface Subcategory {
   name: string;
   description?: string;
   filters: SubcategoryFilters;
+  /** Optional Shopify collection handle for direct collection queries */
+  collectionHandle?: string;
 }
 
 export const subcategories: Subcategory[] = [
@@ -26,6 +28,7 @@ export const subcategories: Subcategory[] = [
     name: "Magnetic 3x3",
     description: "3x3 speedcubes with magnetic positioning system",
     filters: { tags: ["Magnetic"] },
+    collectionHandle: "3x3-magnetic",
   },
   {
     slug: "non-magnetic",
@@ -33,6 +36,7 @@ export const subcategories: Subcategory[] = [
     name: "Non-Magnetic 3x3",
     description: "Classic 3x3 speedcubes without magnets",
     filters: { tags: ["Non Magnetic"] },
+    collectionHandle: "3x3-non-magnetic",
   },
   {
     slug: "budget",
@@ -40,6 +44,7 @@ export const subcategories: Subcategory[] = [
     name: "Budget 3x3",
     description: "Affordable entry-level 3x3 cubes",
     filters: { tags: ["Budget"] },
+    collectionHandle: "3x3-budget",
   },
   {
     slug: "competition",
@@ -47,6 +52,7 @@ export const subcategories: Subcategory[] = [
     name: "Competition 3x3",
     description: "High-performance cubes for competitive speedcubing",
     filters: { tags: ["Competition", "Flagship", "Pro"] },
+    collectionHandle: "3x3-competition",
   },
 
   // ===== Big Cubes Subcategories =====
@@ -55,28 +61,32 @@ export const subcategories: Subcategory[] = [
     parentCategory: "big-cubes",
     name: "4x4 Cubes",
     description: "4x4 Rubik's style speedcubes",
-    filters: { sizePattern: "4x4" },
+    filters: { sizePattern: "4x4", tags: ["4x4"] },
+    collectionHandle: "4x4-cubes",
   },
   {
     slug: "5x5",
     parentCategory: "big-cubes",
     name: "5x5 Cubes",
     description: "5x5 Rubik's style speedcubes",
-    filters: { sizePattern: "5x5" },
+    filters: { sizePattern: "5x5", tags: ["5x5"] },
+    collectionHandle: "5x5-cubes",
   },
   {
     slug: "6x6",
     parentCategory: "big-cubes",
     name: "6x6 Cubes",
     description: "6x6 Rubik's style speedcubes",
-    filters: { sizePattern: "6x6" },
+    filters: { sizePattern: "6x6", tags: ["6x6"] },
+    collectionHandle: "6x6-cubes",
   },
   {
     slug: "7x7-plus",
     parentCategory: "big-cubes",
     name: "7x7+ Cubes",
     description: "7x7 and larger puzzles for advanced solvers",
-    filters: { sizePattern: "7x7|8x8|9x9|10x10|11x11|12x12|13x13" },
+    filters: { sizePattern: "7x7|8x8|9x9|10x10|11x11|12x12|13x13", tags: ["7x7", "8x8", "9x9", "10x10", "11x11", "12x12", "13x13"] },
+    collectionHandle: "7x7-plus-cubes",
   },
 
   // ===== Smart Cubes Subcategories =====
@@ -86,6 +96,7 @@ export const subcategories: Subcategory[] = [
     name: "GAN Smart Cubes",
     description: "GAN bluetooth-enabled smart cubes with app connectivity",
     filters: { vendor: "GAN", tags: ["Smart Cube", "Bluetooth", "Smart"] },
+    collectionHandle: "smart-cubes-gan",
   },
   {
     slug: "moyu",
@@ -93,13 +104,15 @@ export const subcategories: Subcategory[] = [
     name: "MoYu Smart Cubes",
     description: "MoYu AI and bluetooth smart cubes",
     filters: { vendor: "MoYu", tags: ["Smart Cube", "Bluetooth", "Smart", "AI"] },
+    collectionHandle: "smart-cubes-moyu",
   },
   {
     slug: "timers",
     parentCategory: "smart-cubes",
     name: "Smart Timers",
     description: "Bluetooth-enabled cube timers with app connectivity",
-    filters: { tags: ["Cube Timer", "Smart Timer"] },
+    filters: { tags: ["Cube Timer", "Smart Timer", "Smart Cube"] },
+    collectionHandle: "smart-timers",
   },
 
   // ===== Accessories Subcategories =====
@@ -109,6 +122,7 @@ export const subcategories: Subcategory[] = [
     name: "Timers",
     description: "Competition and practice timers",
     filters: { productType: "Cube Timer", tags: ["Timer", "Cube Timer"] },
+    collectionHandle: "accessories-timers",
   },
   {
     slug: "lubes",
@@ -116,6 +130,7 @@ export const subcategories: Subcategory[] = [
     name: "Lubes",
     description: "Cube lubricants for smooth turning",
     filters: { productType: "Lube", tags: ["Lube"] },
+    collectionHandle: "accessories-lubes",
   },
   {
     slug: "mats",
@@ -123,6 +138,7 @@ export const subcategories: Subcategory[] = [
     name: "Mats",
     description: "Cube mats for competitions and practice",
     filters: { productType: "Mat", tags: ["Mat"] },
+    collectionHandle: "accessories-mats",
   },
   {
     slug: "bags",
@@ -130,6 +146,7 @@ export const subcategories: Subcategory[] = [
     name: "Bags & Cases",
     description: "Storage bags and cases for your cubes",
     filters: { productType: "Cube Bag", tags: ["Bag", "Case", "Cube Bag"] },
+    collectionHandle: "accessories-bags",
   },
 ];
 

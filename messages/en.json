@@ -44,7 +44,9 @@
     "cart": "Cart",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "menu": "Menu"
+    "menu": "Menu",
+    "signIn": "Sign In",
+    "logout": "Log Out"
   },
   "navigation": {
     "shopAll": "Shop All",

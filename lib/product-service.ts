@@ -237,6 +237,7 @@ export function shopifyToProduct(shopifyProduct: ShopifyProduct): Product {
     description: shopifyProduct.description?.substring(0, 200) || undefined,
     // Store Shopify-specific fields for later use
     shopifyId: shopifyProduct.id,
+    shopifyTags: shopifyProduct.tags, // Preserve raw Shopify tags for subcategory filtering
     variantId: variant?.id,
     // Include variants only if there are meaningful options
     variants: hasMultipleVariants ? variants : undefined,

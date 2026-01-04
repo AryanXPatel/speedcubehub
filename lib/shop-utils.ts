@@ -107,10 +107,14 @@ export function filterProducts(
     // ===== SUBCATEGORY FILTERS =====
 
     // Tag filter (check if product has ANY of the specified tags)
+    // Checks both ProductTags (display tags) and raw Shopify tags (for filtering)
     if (filters.tags?.length) {
       const productTagLabels = product.tags.map((t) => t.label.toLowerCase());
+      const shopifyTags = (product.shopifyTags || []).map((t) => t.toLowerCase());
+      const allTags = [...productTagLabels, ...shopifyTags];
+
       const hasMatchingTag = filters.tags.some((tag) =>
-        productTagLabels.includes(tag.toLowerCase())
+        allTags.includes(tag.toLowerCase())
       );
       if (!hasMatchingTag) return false;
     }

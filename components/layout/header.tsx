@@ -197,11 +197,11 @@ export function Header({ className }: HeaderProps) {
 
           {/* Actions */}
           <div className="flex items-center gap-1">
-            {/* Search Button */}
+            {/* Search Button - Mobile only */}
             <Button
               variant="ghost"
               size="icon"
-              className="hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200"
+              className="md:hidden hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200"
               onClick={() => setSearchOpen(true)}
               aria-label={tCommon("search")}
             >

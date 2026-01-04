@@ -51,6 +51,7 @@ export interface Product {
   // Shopify integration fields
   variantId?: string; // Default/selected variant GID for cart operations
   shopifyId?: string; // Shopify product GID
+  shopifyTags?: string[]; // Raw Shopify tags for filtering (e.g., "Magnetic", "Budget", "4x4")
   variants?: ProductVariant[]; // All available variants
   options?: { name: string; values: string[] }[]; // Product options (Color, Size, etc.)
 }
