@@ -8,6 +8,12 @@ import type {
   ShopSearchParams,
 } from "@/types/shop";
 
+// Normalize Unicode multiplication sign (×) to ASCII "x" for tag comparison
+// Shopify collections may use "7×7" while CSV/filters use "7x7"
+function normalizeMultiplicationSign(str: string): string {
+  return str.replace(/×/g, "x");
+}
+
 /**
  * Default filter state
  */
@@ -108,13 +114,18 @@ export function filterProducts(
 
     // Tag filter (check if product has ANY of the specified tags)
     // Checks both ProductTags (display tags) and raw Shopify tags (for filtering)
+    // Normalizes Unicode multiplication sign (×) to ASCII "x" for consistent matching
     if (filters.tags?.length) {
-      const productTagLabels = product.tags.map((t) => t.label.toLowerCase());
-      const shopifyTags = (product.shopifyTags || []).map((t) => t.toLowerCase());
+      const productTagLabels = product.tags.map((t) =>
+        normalizeMultiplicationSign(t.label.toLowerCase())
+      );
+      const shopifyTags = (product.shopifyTags || []).map((t) =>
+        normalizeMultiplicationSign(t.toLowerCase())
+      );
       const allTags = [...productTagLabels, ...shopifyTags];
 
       const hasMatchingTag = filters.tags.some((tag) =>
-        allTags.includes(tag.toLowerCase())
+        allTags.includes(normalizeMultiplicationSign(tag.toLowerCase()))
       );
       if (!hasMatchingTag) return false;
     }
@@ -138,10 +149,12 @@ export function filterProducts(
     }
 
     // Size pattern filter (regex match on product name for cubes like 4x4, 5x5)
+    // Normalizes Unicode multiplication sign (×) to ASCII "x" for consistent matching
     if (filters.sizePattern) {
       try {
         const regex = new RegExp(filters.sizePattern, "i");
-        if (!regex.test(product.name)) {
+        const normalizedName = normalizeMultiplicationSign(product.name);
+        if (!regex.test(normalizedName)) {
           return false;
         }
       } catch {

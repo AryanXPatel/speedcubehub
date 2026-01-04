@@ -13,6 +13,11 @@ import {
 } from "./shopify";
 import { products as staticProducts } from "@/data/products";
 
+// Normalize Unicode multiplication sign (×) to ASCII "x" for tag comparison
+function normalizeMultiplicationSign(str: string): string {
+  return str.replace(/×/g, "x");
+}
+
 // Brand mapping from Shopify vendor to internal brand slug
 const vendorToBrand: Record<string, string> = {
   GAN: "gan",
@@ -33,6 +38,14 @@ const productTypeToCategory: Record<string, string> = {
   "5x5": "big-cubes",
   "6x6": "big-cubes",
   "7x7": "big-cubes",
+  "8x8": "big-cubes",
+  "9x9": "big-cubes",
+  "10x10": "big-cubes",
+  "11x11": "big-cubes",
+  "12x12": "big-cubes",
+  "13x13": "big-cubes",
+  "15x15": "big-cubes",
+  "21x21": "big-cubes",
   Pyraminx: "special-puzzles",
   Megaminx: "special-puzzles",
   Skewb: "special-puzzles",
@@ -41,29 +54,41 @@ const productTypeToCategory: Record<string, string> = {
   Accessories: "accessories",
   "Smart Cube": "smart-cubes",
   Lube: "accessories",
+  // Bundles category mappings
+  "Combo Sets": "bundles",
+  "Combo Set": "bundles",
+  Bundle: "bundles",
+  // Bags & Cases category mappings
+  "Cube Bag": "accessories",
+  Bag: "accessories",
+  Case: "accessories",
 };
+
+// Big cube size tags for category detection
+const bigCubeSizes = ["4x4", "5x5", "6x6", "7x7", "8x8", "9x9", "10x10", "11x11", "12x12", "13x13", "15x15", "21x21"];
 
 // Determine category from product type or tags
 function determineCategory(shopifyProduct: ShopifyProduct): string {
-  // Check product type first
-  const productType = shopifyProduct.productType?.toLowerCase() || "";
-  
+  // Check product type first (normalize Unicode)
+  const productType = normalizeMultiplicationSign(shopifyProduct.productType?.toLowerCase() || "");
+
   for (const [key, value] of Object.entries(productTypeToCategory)) {
     if (productType.includes(key.toLowerCase())) {
       return value;
     }
   }
-  
-  // Check tags for category hints
-  const tags = shopifyProduct.tags.map((t) => t.toLowerCase());
-  
+
+  // Check tags for category hints (normalize Unicode)
+  const tags = shopifyProduct.tags.map((t) => normalizeMultiplicationSign(t.toLowerCase()));
+
   if (tags.includes("3x3") || tags.includes("3x3 cube")) return "3x3-cubes";
   if (tags.includes("2x2") || tags.includes("2x2 cube")) return "2x2-cubes";
-  if (tags.some((t) => ["4x4", "5x5", "6x6", "7x7"].includes(t))) return "big-cubes";
+  if (tags.some((t) => bigCubeSizes.includes(t))) return "big-cubes";
   if (tags.includes("smart cube") || tags.includes("bluetooth")) return "smart-cubes";
-  if (tags.includes("timer") || tags.includes("accessory") || tags.includes("accessories")) return "accessories";
+  if (tags.includes("timer") || tags.includes("accessory") || tags.includes("accessories") || tags.includes("bag") || tags.includes("case") || tags.includes("cube bag")) return "accessories";
   if (tags.some((t) => ["pyraminx", "megaminx", "skewb", "square-1"].includes(t))) return "special-puzzles";
-  
+  if (tags.includes("combo set") || tags.includes("bundle") || tags.includes("combo sets")) return "bundles";
+
   return "3x3-cubes"; // Default category
 }
 

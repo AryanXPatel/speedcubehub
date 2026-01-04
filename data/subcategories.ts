@@ -85,7 +85,7 @@ export const subcategories: Subcategory[] = [
     parentCategory: "big-cubes",
     name: "7x7+ Cubes",
     description: "7x7 and larger puzzles for advanced solvers",
-    filters: { sizePattern: "7x7|8x8|9x9|10x10|11x11|12x12|13x13", tags: ["7x7", "8x8", "9x9", "10x10", "11x11", "12x12", "13x13"] },
+    filters: { sizePattern: "7x7|8x8|9x9|10x10|11x11|12x12|13x13|15x15|21x21", tags: ["7x7", "8x8", "9x9", "10x10", "11x11", "12x12", "13x13", "15x15", "21x21"] },
     collectionHandle: "7x7-plus-cubes",
   },
 
@@ -145,7 +145,7 @@ export const subcategories: Subcategory[] = [
     parentCategory: "accessories",
     name: "Bags & Cases",
     description: "Storage bags and cases for your cubes",
-    filters: { productType: "Cube Bag", tags: ["Bag", "Case", "Cube Bag"] },
+    filters: { tags: ["Bag", "Case", "Cube Bag", "Storage Bag", "Cube Storage"] },
     collectionHandle: "accessories-bags",
   },
 ];
