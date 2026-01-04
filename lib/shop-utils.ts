@@ -104,6 +104,48 @@ export function filterProducts(
       return false;
     }
 
+    // ===== SUBCATEGORY FILTERS =====
+
+    // Tag filter (check if product has ANY of the specified tags)
+    if (filters.tags?.length) {
+      const productTagLabels = product.tags.map((t) => t.label.toLowerCase());
+      const hasMatchingTag = filters.tags.some((tag) =>
+        productTagLabels.includes(tag.toLowerCase())
+      );
+      if (!hasMatchingTag) return false;
+    }
+
+    // Vendor/brand filter (exact match on brand field)
+    if (filters.vendor) {
+      const vendorLower = filters.vendor.toLowerCase();
+      if (product.brand.toLowerCase() !== vendorLower) {
+        return false;
+      }
+    }
+
+    // Product type filter (check in product name or tags)
+    if (filters.productType) {
+      const typeLower = filters.productType.toLowerCase();
+      const nameMatch = product.name.toLowerCase().includes(typeLower);
+      const tagMatch = product.tags.some((t) =>
+        t.label.toLowerCase().includes(typeLower)
+      );
+      if (!nameMatch && !tagMatch) return false;
+    }
+
+    // Size pattern filter (regex match on product name for cubes like 4x4, 5x5)
+    if (filters.sizePattern) {
+      try {
+        const regex = new RegExp(filters.sizePattern, "i");
+        if (!regex.test(product.name)) {
+          return false;
+        }
+      } catch {
+        // Invalid regex, skip this filter
+        console.warn("Invalid sizePattern regex:", filters.sizePattern);
+      }
+    }
+
     return true;
   });
 }

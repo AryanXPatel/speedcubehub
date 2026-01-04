@@ -3,13 +3,25 @@
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { InstagramIcon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { InstagramIcon, ArrowRight01Icon, FavouriteIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
+// Placeholder Instagram-style images (speedcube/puzzle themed from Unsplash)
+const placeholderPosts = [
+  { id: "1", image: "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=400&h=400&fit=crop", likes: 234 },
+  { id: "2", image: "https://images.unsplash.com/photo-1591991731833-b4807cf7ef94?w=400&h=400&fit=crop", likes: 189 },
+  { id: "3", image: "https://images.unsplash.com/photo-1562572159-4efc207f5aff?w=400&h=400&fit=crop", likes: 312 },
+  { id: "4", image: "https://images.unsplash.com/photo-1611329532992-0b7ba27d85fb?w=400&h=400&fit=crop", likes: 156 },
+  { id: "5", image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=400&h=400&fit=crop", likes: 278 },
+  { id: "6", image: "https://images.unsplash.com/photo-1608889476561-6242cfdbf622?w=400&h=400&fit=crop", likes: 198 },
+  { id: "7", image: "https://images.unsplash.com/photo-1494059980473-813e73ee784b?w=400&h=400&fit=crop", likes: 445 },
+  { id: "8", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&h=400&fit=crop", likes: 267 },
+];
+
 interface InstagramFeedSectionProps {
-  images: { id: string; image: string; link: string }[];
+  images?: { id: string; image: string; link: string }[];
   handle: string;
   className?: string;
 }
@@ -20,6 +32,11 @@ export function InstagramFeedSection({
   className,
 }: InstagramFeedSectionProps) {
   const t = useTranslations("instagram");
+
+  // Use provided images or fallback to placeholders
+  const displayPosts = images && images.length > 0
+    ? images.slice(0, 8)
+    : placeholderPosts;
 
   return (
     <section className={cn("py-16 md:py-20 bg-[var(--neutral-50)]", className)}>
@@ -46,9 +63,9 @@ export function InstagramFeedSection({
             >
               <HugeiconsIcon icon={InstagramIcon} className="w-4 h-4" />
               {t("follow")}
-              <HugeiconsIcon 
-                icon={ArrowRight01Icon} 
-                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl-flip" 
+              <HugeiconsIcon
+                icon={ArrowRight01Icon}
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl-flip"
               />
             </a>
           </Button>
@@ -56,10 +73,10 @@ export function InstagramFeedSection({
 
         {/* Grid */}
         <div className="grid grid-cols-4 md:grid-cols-8 gap-2 md:gap-3">
-          {images.slice(0, 8).map((post, index) => (
+          {displayPosts.map((post, index) => (
             <a
               key={post.id}
-              href={post.link}
+              href={`https://instagram.com/${handle.replace("@", "")}`}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
@@ -71,22 +88,27 @@ export function InstagramFeedSection({
               )}
               style={{ animationDelay: `${index * 40}ms` }}
             >
-              {/* Placeholder */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
-                  <HugeiconsIcon
-                    icon={InstagramIcon}
-                    className="w-5 h-5 text-[var(--neutral-400)]"
-                  />
-                </div>
-              </div>
+              {/* Image */}
+              <Image
+                src={post.image}
+                alt={`Instagram post ${index + 1}`}
+                fill
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                sizes="(max-width: 768px) 25vw, 12.5vw"
+              />
 
-              {/* Hover Overlay */}
-              <div className="absolute inset-0 bg-[var(--brand-600)]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <HugeiconsIcon
-                  icon={InstagramIcon}
-                  className="w-6 h-6 text-white"
-                />
+              {/* Hover Overlay with likes */}
+              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <div className="flex items-center gap-1.5 text-white">
+                  <HugeiconsIcon
+                    icon={FavouriteIcon}
+                    className="w-5 h-5"
+                    fill="currentColor"
+                  />
+                  <span className="text-sm font-semibold">
+                    {'likes' in post ? post.likes : ''}
+                  </span>
+                </div>
               </div>
             </a>
           ))}

@@ -92,9 +92,10 @@ export const SITE_CONFIG = {
   tagline: "UAE's Premier Cube Store",
   description:
     "UAE's premier destination for competition-grade speedcubes. Same-day Dubai delivery.",
-  phone: "+971 50 XXX XXXX",
+  phone: "+971 56 910 0882",
   email: "support@speedcubehub.ae",
-  whatsapp: "+971 50 XXX XXXX",
+  whatsapp: "+971569100882", // WhatsApp number without spaces for wa.me links
+  whatsappDisplay: "+971 56 910 0882", // Display format
   address: "Dubai, UAE",
   social: {
     instagram: "@SpeedCubeHub",

@@ -1,14 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
-import type { Product } from "@/types";
+import type { Product, ProductVariant } from "@/types";
 import { cn } from "@/lib/utils";
 import { formatPrice, calculateDiscount } from "@/lib/format";
+import { SITE_CONFIG } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { ProductBadge } from "@/components/products/product-badge";
 import { ProductRating } from "@/components/products/product-rating";
 import { ProductTags } from "@/components/products/product-tags";
+import { VariantSelector } from "@/components/product/variant-selector";
+import { useCartStore, useIsAddingToCart, useCartCheckoutUrl } from "@/lib/stores/cart-store";
+import { useWishlistStore } from "@/lib/stores/wishlist-store";
+import { toast } from "sonner";
 import {
   ShoppingCart01Icon,
   FavouriteIcon,
@@ -19,6 +24,7 @@ import {
   MinusSignIcon,
   PlusSignIcon,
   WhatsappIcon,
+  Loading03Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
@@ -31,28 +37,78 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
   const t = useTranslations("product");
   const tCommon = useTranslations("common");
   const [quantity, setQuantity] = useState(1);
-  const [isWishlisted, setIsWishlisted] = useState(false);
 
-  const discount = product.originalPrice
-    ? calculateDiscount(product.price, product.originalPrice)
+  // Track selected variant for products with options
+  const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(
+    product.variants?.[0] || null
+  );
+
+  // Get the active variant ID (selected or default)
+  const activeVariantId = selectedVariant?.id || product.variantId;
+  const activePrice = selectedVariant?.price || product.price;
+  const activeCompareAtPrice = selectedVariant?.compareAtPrice || product.originalPrice;
+  const isAvailable = selectedVariant ? selectedVariant.available : product.inStock;
+
+  // Cart store
+  const addItem = useCartStore((state) => state.addItem);
+  const isAddingToCart = useIsAddingToCart(activeVariantId);
+  const checkoutUrl = useCartCheckoutUrl();
+
+  // Handle variant selection
+  const handleVariantChange = useCallback((variant: ProductVariant) => {
+    setSelectedVariant(variant);
+  }, []);
+
+  // Wishlist store
+  const { items: wishlistItems, addItem: addToWishlist, removeItem: removeFromWishlist } = useWishlistStore();
+  const isWishlisted = wishlistItems.some((item) => item.productId === product.id);
+
+  const discount = activeCompareAtPrice && activeCompareAtPrice > activePrice
+    ? calculateDiscount(activePrice, activeCompareAtPrice)
     : 0;
 
   const handleQuantityChange = (delta: number) => {
     setQuantity((prev) => Math.max(1, Math.min(10, prev + delta)));
   };
 
-  const handleAddToCart = () => {
-    // TODO: Implement add to cart functionality
-    console.log("Add to cart:", product.id, quantity);
+  const handleAddToCart = async () => {
+    if (!activeVariantId) {
+      toast.error("Please select product options");
+      return;
+    }
+
+    const result = await addItem(activeVariantId, quantity);
+
+    if (result.success) {
+      toast.success(`Added ${quantity} ${quantity > 1 ? 'items' : 'item'} to cart`);
+    } else {
+      toast.error(result.error || "Failed to add to cart");
+    }
   };
 
-  const handleBuyNow = () => {
-    // TODO: Implement buy now functionality
-    console.log("Buy now:", product.id, quantity);
+  const handleBuyNow = async () => {
+    if (!activeVariantId) {
+      toast.error("Please select product options");
+      return;
+    }
+
+    const result = await addItem(activeVariantId, quantity);
+
+    if (result.success && checkoutUrl) {
+      window.location.href = checkoutUrl;
+    } else if (!result.success) {
+      toast.error(result.error || "Failed to add to cart");
+    }
   };
 
   const handleWishlist = () => {
-    setIsWishlisted(!isWishlisted);
+    if (isWishlisted) {
+      removeFromWishlist(product.id);
+      toast.success("Removed from wishlist");
+    } else {
+      addToWishlist(product);
+      toast.success("Added to wishlist");
+    }
   };
 
   const handleShare = () => {
@@ -69,7 +125,7 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
     const message = encodeURIComponent(
       `Hi! I'm interested in ${product.name} (${formatPrice(product.price, product.currency)})`
     );
-    window.open(`https://wa.me/971501234567?text=${message}`, "_blank");
+    window.open(`https://wa.me/${SITE_CONFIG.whatsapp.replace(/\+/g, '')}?text=${message}`, "_blank");
   };
 
   return (
@@ -108,12 +164,12 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
       {/* Price */}
       <div className="flex items-baseline gap-3 flex-wrap">
         <span className="text-3xl md:text-4xl font-bold text-[var(--neutral-900)]">
-          {formatPrice(product.price, product.currency)}
+          {formatPrice(activePrice, product.currency)}
         </span>
-        {product.originalPrice && discount > 0 && (
+        {activeCompareAtPrice && discount > 0 && (
           <>
             <span className="text-lg text-[var(--neutral-400)] line-through">
-              {formatPrice(product.originalPrice, product.currency)}
+              {formatPrice(activeCompareAtPrice, product.currency)}
             </span>
             <span className="text-sm font-semibold text-white bg-emerald-600 px-2 py-1 rounded">
               {t("savePercent", { percent: discount })}
@@ -132,6 +188,14 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
         <p className="text-[var(--neutral-600)] text-base leading-relaxed">
           {product.description}
         </p>
+      )}
+
+      {/* Variant Selector */}
+      {product.options && product.options.length > 0 && (
+        <VariantSelector
+          product={product}
+          onVariantChange={handleVariantChange}
+        />
       )}
 
       {/* Divider */}
@@ -166,18 +230,18 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
           icon={CheckmarkCircle01Icon}
           className={cn(
             "w-5 h-5",
-            product.inStock ? "text-emerald-600" : "text-[var(--neutral-400)]"
+            isAvailable ? "text-emerald-600" : "text-[var(--neutral-400)]"
           )}
         />
         <span
           className={cn(
             "text-sm font-medium",
-            product.inStock
+            isAvailable
               ? "text-emerald-600"
               : "text-[var(--neutral-500)]"
           )}
         >
-          {product.inStock ? tCommon("inStock") : tCommon("outOfStock")}
+          {isAvailable ? tCommon("inStock") : tCommon("outOfStock")}
         </span>
       </div>
 
@@ -219,7 +283,7 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
         {/* Add to Cart Button */}
         <Button
           onClick={handleAddToCart}
-          disabled={!product.inStock}
+          disabled={!isAvailable || !activeVariantId || isAddingToCart}
           size="lg"
           className={cn(
             "flex-1 h-12 rounded-xl font-semibold",
@@ -231,8 +295,12 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
             "transition-all duration-200"
           )}
         >
-          <HugeiconsIcon icon={ShoppingCart01Icon} className="w-5 h-5 me-2" />
-          {tCommon("addToCart")}
+          {isAddingToCart ? (
+            <HugeiconsIcon icon={Loading03Icon} className="w-5 h-5 me-2 animate-spin" />
+          ) : (
+            <HugeiconsIcon icon={ShoppingCart01Icon} className="w-5 h-5 me-2" />
+          )}
+          {isAddingToCart ? "Adding..." : tCommon("addToCart")}
         </Button>
       </div>
 
@@ -243,7 +311,7 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
           onClick={handleBuyNow}
           variant="outline"
           size="lg"
-          disabled={!product.inStock}
+          disabled={!isAvailable || !activeVariantId || isAddingToCart}
           className={cn(
             "flex-1 h-12 rounded-xl font-semibold",
             "border-[var(--neutral-900)] text-[var(--neutral-900)]",

@@ -13,6 +13,7 @@
     "subscribing": "Subscribing...",
     "reviews": "reviews",
     "search": "Search...",
+    "searchPlaceholder": "Search products...",
     "menu": "Menu",
     "close": "Close",
     "from": "FROM",
@@ -21,6 +22,7 @@
     "verified": "Verified",
     "quickView": "Quick View",
     "addToWishlist": "Add to wishlist",
+    "removeFromWishlist": "Remove from wishlist",
     "inStock": "In Stock",
     "limitedStock": "Limited Stock",
     "outOfStock": "Out of Stock",
@@ -302,7 +304,6 @@
     "tabs": {
       "description": "Description",
       "specifications": "Specifications",
-      "shipping": "Shipping",
       "reviews": "Reviews ({count})",
       "aboutProduct": "About This Product",
       "keyFeatures": "Key Features",
@@ -315,6 +316,7 @@
         "inBoxValue": "Cube, Manual, Adjustment Tools"
       },
       "shipping": {
+        "label": "Shipping",
         "sameDayTitle": "Same-Day Dubai Dispatch",
         "sameDayDesc": "Orders placed before 2PM are dispatched the same day for Dubai delivery.",
         "freeTitle": "Free UAE Delivery",
@@ -329,7 +331,10 @@
       },
       "basedOn": "Based on {count} reviews",
       "verified": "Verified Purchase",
-      "loadMoreReviews": "Load More Reviews"
+      "loadMoreReviews": "Load More Reviews",
+      "noReviews": "No reviews yet for this product.",
+      "beFirstToReview": "Be the first to write a review",
+      "writeReview": "Write a Review"
     },
     "related": {
       "eyebrow": "YOU MAY ALSO LIKE",
@@ -452,7 +457,165 @@
         "description": "Pocket cubes for quick solves. Perfect for beginners and speed challenges.",
         "metaTitle": "2x2 Speedcubes - Pocket Cubes | SpeedCubeHub UAE",
         "metaDescription": "Shop 2x2 pocket cubes in UAE. Magnetic and non-magnetic options from GAN, MoYu, QiYi. Same-day Dubai delivery."
+      },
+      "magnetic": {
+        "title": "Magnetic 3x3",
+        "description": "Premium magnetic 3x3 cubes with enhanced stability and precise positioning.",
+        "metaTitle": "Magnetic 3x3 Speedcubes | SpeedCubeHub UAE",
+        "metaDescription": "Shop magnetic 3x3 speedcubes in UAE. Competition-grade cubes with magnets from GAN, MoYu, QiYi. Same-day Dubai delivery."
+      },
+      "non-magnetic": {
+        "title": "Non-Magnetic 3x3",
+        "description": "Classic non-magnetic 3x3 cubes. Great for beginners and budget-conscious cubers.",
+        "metaTitle": "Non-Magnetic 3x3 Speedcubes | SpeedCubeHub UAE",
+        "metaDescription": "Shop non-magnetic 3x3 speedcubes in UAE. Budget-friendly options for beginners. Same-day Dubai delivery."
+      },
+      "budget": {
+        "title": "Budget 3x3",
+        "description": "Affordable 3x3 cubes with great performance. Perfect for getting started.",
+        "metaTitle": "Budget 3x3 Speedcubes | SpeedCubeHub UAE",
+        "metaDescription": "Shop affordable 3x3 speedcubes in UAE. Quality cubes at budget prices. Same-day Dubai delivery."
+      },
+      "competition": {
+        "title": "Competition 3x3",
+        "description": "Pro-level 3x3 cubes for serious speedcubers. Built for world-record attempts.",
+        "metaTitle": "Competition 3x3 Speedcubes | SpeedCubeHub UAE",
+        "metaDescription": "Shop competition-grade 3x3 speedcubes in UAE. Pro cubes from GAN, MoYu. Same-day Dubai delivery."
+      },
+      "4x4": {
+        "title": "4x4 Cubes",
+        "description": "Take on the challenge of the 4x4 Rubik's Revenge. More pieces, more fun.",
+        "metaTitle": "4x4 Speedcubes | SpeedCubeHub UAE",
+        "metaDescription": "Shop 4x4 speedcubes in UAE. Magnetic and non-magnetic options. Same-day Dubai delivery."
+      },
+      "5x5": {
+        "title": "5x5 Cubes",
+        "description": "Master the Professor's Cube. The ultimate big cube challenge.",
+        "metaTitle": "5x5 Speedcubes | SpeedCubeHub UAE",
+        "metaDescription": "Shop 5x5 speedcubes in UAE. Premium magnetic cubes. Same-day Dubai delivery."
+      },
+      "6x6": {
+        "title": "6x6 Cubes",
+        "description": "V-Cube territory. For those who crave the extra complexity.",
+        "metaTitle": "6x6 Speedcubes | SpeedCubeHub UAE",
+        "metaDescription": "Shop 6x6 speedcubes in UAE. Big cube specialists. Same-day Dubai delivery."
+      },
+      "7x7-plus": {
+        "title": "7x7+ Cubes",
+        "description": "7x7 and beyond. For the ultimate big cube enthusiasts.",
+        "metaTitle": "7x7+ Speedcubes | SpeedCubeHub UAE",
+        "metaDescription": "Shop 7x7 and larger speedcubes in UAE. Extreme big cubes. Same-day Dubai delivery."
+      },
+      "gan": {
+        "title": "GAN Smart Cubes",
+        "description": "GAN's Bluetooth-enabled smart cubes. Track solves with the CubeStation app.",
+        "metaTitle": "GAN Smart Cubes | SpeedCubeHub UAE",
+        "metaDescription": "Shop GAN smart cubes in UAE. Bluetooth connectivity, solve tracking, app integration. Same-day Dubai delivery."
+      },
+      "moyu": {
+        "title": "MoYu Smart Cubes",
+        "description": "MoYu's smart cube lineup. Connect and compete globally.",
+        "metaTitle": "MoYu Smart Cubes | SpeedCubeHub UAE",
+        "metaDescription": "Shop MoYu smart cubes in UAE. Bluetooth enabled, app connectivity. Same-day Dubai delivery."
+      },
+      "timers": {
+        "title": "Cube Timers",
+        "description": "Professional stackmat timers and smart timing solutions for accurate solve tracking.",
+        "metaTitle": "Speedcube Timers | SpeedCubeHub UAE",
+        "metaDescription": "Shop cube timers in UAE. Stackmat timers, smart timers, timing mats. Same-day Dubai delivery."
+      },
+      "lubes": {
+        "title": "Cube Lubes",
+        "description": "Premium lubricants for optimal cube performance. Silicone and specialty lubes.",
+        "metaTitle": "Cube Lubricants | SpeedCubeHub UAE",
+        "metaDescription": "Shop cube lubes in UAE. GAN, Traxxas, SpeedCubeShop lubricants. Same-day Dubai delivery."
+      },
+      "mats": {
+        "title": "Cube Mats",
+        "description": "Competition mats and display mats for your cubing setup.",
+        "metaTitle": "Cube Mats | SpeedCubeHub UAE",
+        "metaDescription": "Shop cube mats in UAE. Competition mats, display mats, timing mats. Same-day Dubai delivery."
+      },
+      "bags": {
+        "title": "Bags & Cases",
+        "description": "Protect and carry your cube collection. Bags, cases, and storage solutions.",
+        "metaTitle": "Cube Bags & Cases | SpeedCubeHub UAE",
+        "metaDescription": "Shop cube bags and cases in UAE. Storage solutions for your collection. Same-day Dubai delivery."
       }
     }
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "subtitle": "{count, plural, =1 {# item} other {# items}} saved",
+    "emptySubtitle": "Your wishlist is empty",
+    "emptyTitle": "Your wishlist is empty",
+    "emptyDescription": "Save items you love by clicking the heart icon on any product.",
+    "browseCubes": "Browse Cubes",
+    "clearAll": "Clear All",
+    "remove": "Remove from wishlist",
+    "adding": "Adding...",
+    "continueShopping": "Continue Shopping"
+  },
+  "account": {
+    "profile": "Profile",
+    "orders": "Orders",
+    "addresses": "Addresses",
+    "wishlist": "Wishlist",
+    "signOut": "Sign Out",
+    "profileTitle": "My Profile",
+    "profileSubtitle": "Manage your personal information",
+    "personalInfo": "Personal Information",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "phone": "Phone",
+    "emailCannotChange": "Email address cannot be changed",
+    "edit": "Edit",
+    "saveChanges": "Save Changes",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "profileUpdated": "Profile updated successfully",
+    "accountInfo": "Account Information",
+    "memberSince": "Member Since",
+    "totalOrders": "Total Orders",
+    "savedAddresses": "Saved Addresses",
+    "ordersTitle": "Order History",
+    "ordersSubtitle": "View and track your orders",
+    "noOrders": "No orders yet",
+    "noOrdersDescription": "When you place your first order, it will appear here.",
+    "startShopping": "Start Shopping",
+    "orderNumber": "Order #{number}",
+    "delivered": "Delivered",
+    "inTransit": "In Transit",
+    "processing": "Processing",
+    "pending": "Pending",
+    "andMoreItems": "and {count} more items",
+    "addressesTitle": "Saved Addresses",
+    "addressesSubtitle": "Manage your delivery addresses",
+    "addAddress": "Add Address",
+    "addFirstAddress": "Add Your First Address",
+    "noAddresses": "No saved addresses",
+    "noAddressesDescription": "Add an address for faster checkout.",
+    "defaultAddress": "Default Address",
+    "setAsDefault": "Set as Default",
+    "delete": "Delete",
+    "editAddress": "Edit Address",
+    "saveAddress": "Save Address",
+    "updateAddress": "Update Address",
+    "addressAdded": "Address added successfully",
+    "addressUpdated": "Address updated successfully",
+    "addressDeleted": "Address deleted successfully",
+    "defaultAddressSet": "Default address updated",
+    "confirmDeleteAddress": "Are you sure you want to delete this address?",
+    "company": "Company",
+    "address1": "Address Line 1",
+    "address1Placeholder": "Street address, P.O. box",
+    "address2": "Address Line 2",
+    "address2Placeholder": "Apartment, suite, building, floor, etc.",
+    "city": "City",
+    "province": "State/Province",
+    "provincePlaceholder": "Dubai, Abu Dhabi, etc.",
+    "country": "Country",
+    "postalCode": "Postal Code"
   }
 }

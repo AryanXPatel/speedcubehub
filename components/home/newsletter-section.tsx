@@ -61,11 +61,11 @@ export function NewsletterSection({
 
           {/* Form */}
           {isSubmitted ? (
-            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6">
-              <p className="font-semibold text-emerald-900 mb-1">
+            <div className="bg-[var(--brand-50)] border border-[var(--brand-200)] rounded-xl p-6">
+              <p className="font-semibold text-[var(--brand-900)] mb-1">
                 {t("thankYou")}
               </p>
-              <p className="text-sm text-emerald-700">
+              <p className="text-sm text-[var(--brand-700)]">
                 {t("checkEmail", { percent: discountPercent })}
               </p>
             </div>

@@ -12,6 +12,22 @@ export interface ProductSpec {
   value: string;
 }
 
+export interface ProductVariantOption {
+  name: string;
+  value: string;
+}
+
+export interface ProductVariant {
+  id: string;
+  title: string;
+  price: number;
+  compareAtPrice?: number;
+  available: boolean;
+  image?: string;
+  options: ProductVariantOption[];
+  sku?: string;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -32,6 +48,11 @@ export interface Product {
   isFlagship?: boolean;
   specs?: ProductSpec[];
   description?: string;
+  // Shopify integration fields
+  variantId?: string; // Default/selected variant GID for cart operations
+  shopifyId?: string; // Shopify product GID
+  variants?: ProductVariant[]; // All available variants
+  options?: { name: string; values: string[] }[]; // Product options (Color, Size, etc.)
 }
 
 // Category Types

@@ -6,7 +6,13 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Home01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { cn } from "@/lib/utils";
 
-export function ShopHeader() {
+interface ShopHeaderProps {
+  title?: string;
+  description?: string;
+  breadcrumbLabel?: string;
+}
+
+export function ShopHeader({ title, description, breadcrumbLabel }: ShopHeaderProps) {
   const t = useTranslations("shop");
 
   return (
@@ -41,7 +47,7 @@ export function ShopHeader() {
           </li>
           <li>
             <span className="text-[var(--neutral-900)] font-medium">
-              {t("breadcrumb.shop")}
+              {breadcrumbLabel || t("breadcrumb.shop")}
             </span>
           </li>
         </ol>
@@ -57,10 +63,10 @@ export function ShopHeader() {
             "mb-2 md:mb-3"
           )}
         >
-          {t("title")}
+          {title || t("title")}
         </h1>
         <p className="text-[var(--neutral-600)] text-sm md:text-base max-w-2xl">
-          {t("description")}
+          {description || t("description")}
         </p>
       </div>
     </div>

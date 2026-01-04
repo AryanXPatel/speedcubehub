@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import {
@@ -61,19 +62,17 @@ export function Footer({ className }: FooterProps) {
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 lg:gap-10">
           {/* Brand */}
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-2.5 mb-5 group">
-              <div
-                className={cn(
-                  "w-9 h-9 rounded-lg flex items-center justify-center",
-                  "bg-[var(--brand-600)] group-hover:bg-[var(--brand-500)]",
-                  "transition-colors duration-200"
-                )}
-              >
-                <span className="text-white font-bold text-xs">SCH</span>
+            <Link href="/" className="inline-flex items-center gap-2 mb-5 group">
+              {/* Logo - Inverted for dark background */}
+              <div className="relative h-9 w-auto">
+                <Image
+                  src="/logo.png"
+                  alt="SpeedCubeHub"
+                  width={120}
+                  height={36}
+                  className="h-9 w-auto object-contain brightness-0 invert transition-opacity duration-300 group-hover:opacity-80"
+                />
               </div>
-              <span className="text-display font-bold text-base tracking-tight">
-                SpeedCubeHub
-              </span>
             </Link>
             <p className="text-sm text-[var(--neutral-400)] mb-5 leading-relaxed max-w-xs">
               {SITE_CONFIG.description}
@@ -200,11 +199,12 @@ export function Footer({ className }: FooterProps) {
                 <a
                   href={`https://wa.me/${SITE_CONFIG.whatsapp?.replace(/\s/g, "")}`}
                   className={cn(
-                    "inline-flex items-center gap-2 px-4 py-2",
-                    "bg-emerald-600 hover:bg-emerald-500",
+                    "inline-flex items-center gap-2 px-4 py-2.5",
+                    "bg-[#25D366] hover:bg-[#20bd5a]",
                     "text-white rounded-lg",
                     "transition-all duration-200",
-                    "text-sm font-medium"
+                    "text-sm font-medium",
+                    "hover:shadow-lg hover:shadow-[#25D366]/20"
                   )}
                 >
                   <HugeiconsIcon icon={WhatsappIcon} className="w-4 h-4" />

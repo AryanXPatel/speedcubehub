@@ -1,22 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import {
   Search01Icon,
-  UserIcon,
   FavouriteIcon,
   ShoppingCart01Icon,
   Menu01Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
-import { SITE_CONFIG } from "@/lib/constants";
 import { mainNavigation } from "@/data/navigation";
 import { Button } from "@/components/ui/button";
 import { MobileNav } from "./mobile-nav";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
+import { UserMenu } from "@/components/auth/user-menu";
+import { useCartStore, useCartTotalQuantity } from "@/lib/stores/cart-store";
+import { useWishlistStore } from "@/lib/stores/wishlist-store";
+import { SearchDialog } from "@/components/shared/search-dialog";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -24,7 +27,6 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 
 interface HeaderProps {
@@ -33,10 +35,28 @@ interface HeaderProps {
 
 export function Header({ className }: HeaderProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [searchFocused, setSearchFocused] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const t = useTranslations("header");
   const tCommon = useTranslations("common");
   const tNav = useTranslations("navigation");
+
+  // Store hooks
+  const openCart = useCartStore((state) => state.openCart);
+  const cartTotalQuantity = useCartTotalQuantity();
+  const wishlistCount = useWishlistStore((state) => state.items.length);
+
+  // Keyboard shortcut for search (Cmd/Ctrl + K)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   // Map navigation labels to translation keys
   const navLabelKeys: Record<string, string> = {
@@ -96,27 +116,18 @@ export function Header({ className }: HeaderProps) {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 group"
+            className="flex items-center gap-2 group"
           >
-            <div className="flex items-center gap-2">
-              {/* Logo mark */}
-              <div className="relative w-9 h-9 bg-[var(--neutral-900)] dark:bg-white rounded-lg flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform duration-300">
-                <span className="text-white dark:text-[var(--neutral-900)] font-bold text-sm tracking-tight">
-                  SCH
-                </span>
-                {/* Hover glow */}
-                <div className="absolute inset-0 bg-[var(--burgundy-500)] opacity-0 group-hover:opacity-20 transition-opacity duration-300" />
-              </div>
-
-              {/* Logo text */}
-              <div className="hidden sm:block">
-                <h1 className="font-bold text-lg text-[var(--neutral-900)] dark:text-white tracking-tight leading-none">
-                  SPEEDCUBEHUB
-                </h1>
-                <p className="text-[10px] text-[var(--neutral-500)] dark:text-[var(--neutral-400)] tracking-[0.15em] mt-0.5">
-                  {SITE_CONFIG.tagline.toUpperCase()}
-                </p>
-              </div>
+            {/* Logo Image */}
+            <div className="relative h-9 w-auto">
+              <Image
+                src="/logo.png"
+                alt="SpeedCubeHub"
+                width={120}
+                height={36}
+                className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                priority
+              />
             </div>
           </Link>
 
@@ -186,61 +197,61 @@ export function Header({ className }: HeaderProps) {
 
           {/* Actions */}
           <div className="flex items-center gap-1">
-            {/* Search */}
-            <div
+            {/* Search Button */}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200"
+              onClick={() => setSearchOpen(true)}
+              aria-label={tCommon("search")}
+            >
+              <HugeiconsIcon icon={Search01Icon} className="w-5 h-5 text-[var(--neutral-500)]" />
+            </Button>
+
+            {/* Desktop Search with shortcut hint */}
+            <button
+              onClick={() => setSearchOpen(true)}
               className={cn(
-                "hidden sm:flex items-center",
-                "transition-all duration-300 ease-out",
-                searchFocused ? "w-48" : "w-10"
+                "hidden md:flex items-center gap-2 px-3 py-2 rounded-lg",
+                "bg-[var(--neutral-100)] dark:bg-white/10",
+                "text-sm text-[var(--neutral-400)]",
+                "hover:bg-[var(--neutral-200)] dark:hover:bg-white/15",
+                "transition-colors duration-200"
               )}
             >
-              <div className="relative w-full">
-                <input
-                  type="text"
-                  placeholder={tCommon("search")}
-                  className={cn(
-                    "w-full h-10 ps-10 pe-3 rounded-lg",
-                    "bg-transparent",
-                    "border border-transparent",
-                    "focus:bg-[var(--neutral-100)] dark:focus:bg-white/10",
-                    "focus:border-[var(--neutral-200)] dark:focus:border-white/20",
-                    "text-sm placeholder:text-[var(--neutral-400)]",
-                    "outline-none transition-all duration-200",
-                    !searchFocused && "cursor-pointer"
-                  )}
-                  onFocus={() => setSearchFocused(true)}
-                  onBlur={() => setSearchFocused(false)}
-                />
-                <HugeiconsIcon
-                  icon={Search01Icon}
-                  className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--neutral-400)]"
-                />
-              </div>
-            </div>
+              <HugeiconsIcon icon={Search01Icon} className="w-4 h-4" />
+              <span>{tCommon("search")}</span>
+              <kbd className="hidden lg:inline-flex ml-2 px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-white/10 rounded border border-[var(--neutral-200)] dark:border-white/20">
+                ⌘K
+              </kbd>
+            </button>
 
             {/* Language Switcher */}
             <div className="hidden lg:block">
               <LanguageSwitcher variant="icon" />
             </div>
 
-            {/* Account */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="hidden sm:flex hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200"
-              aria-label={t("account")}
-            >
-              <HugeiconsIcon icon={UserIcon} className="w-5 h-5 text-[var(--neutral-500)]" />
-            </Button>
+            {/* Account / User Menu */}
+            <div className="hidden sm:block">
+              <UserMenu />
+            </div>
 
             {/* Wishlist */}
             <Button
               variant="ghost"
               size="icon"
-              className="hidden sm:flex hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200"
+              className="hidden sm:flex hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200 relative"
               aria-label={t("wishlist")}
+              asChild
             >
-              <HugeiconsIcon icon={FavouriteIcon} className="w-5 h-5 text-[var(--neutral-500)]" />
+              <Link href="/wishlist">
+                <HugeiconsIcon icon={FavouriteIcon} className="w-5 h-5 text-[var(--neutral-500)]" />
+                {wishlistCount > 0 && (
+                  <span className="absolute -top-0.5 -end-0.5 min-w-[18px] h-[18px] px-1 bg-[var(--burgundy-600)] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+                    {wishlistCount > 99 ? "99+" : wishlistCount}
+                  </span>
+                )}
+              </Link>
             </Button>
 
             {/* Cart */}
@@ -249,11 +260,14 @@ export function Header({ className }: HeaderProps) {
               size="icon"
               className="relative hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200"
               aria-label={t("cart")}
+              onClick={openCart}
             >
               <HugeiconsIcon icon={ShoppingCart01Icon} className="w-5 h-5 text-[var(--neutral-500)]" />
-              <span className="absolute -top-0.5 -end-0.5 min-w-[18px] h-[18px] px-1 bg-[var(--burgundy-600)] text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse-badge">
-                0
-              </span>
+              {cartTotalQuantity > 0 && (
+                <span className="absolute -top-0.5 -end-0.5 min-w-[18px] h-[18px] px-1 bg-[var(--burgundy-600)] text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse-badge">
+                  {cartTotalQuantity > 99 ? "99+" : cartTotalQuantity}
+                </span>
+              )}
             </Button>
           </div>
         </div>
@@ -261,6 +275,9 @@ export function Header({ className }: HeaderProps) {
 
       {/* Mobile Navigation */}
       <MobileNav open={mobileNavOpen} onOpenChange={setMobileNavOpen} />
+
+      {/* Search Dialog */}
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
     </header>
   );
 }

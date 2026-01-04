@@ -49,7 +49,7 @@ export function CountdownTimer({
   if (variant === "compact") {
     return (
       <div className={cn("flex items-center gap-1 text-sm font-mono", className)}>
-        <span className="text-red-600 font-semibold">
+        <span className="text-[var(--brand-600)] font-semibold tabular-nums">
           {padNumber(hours)}:{padNumber(minutes)}:{padNumber(seconds)}
         </span>
       </div>
@@ -71,12 +71,17 @@ export function CountdownTimer({
 function TimeUnit({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <div className="bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 rounded-md px-2 py-1 md:px-3 md:py-2 min-w-[40px] md:min-w-[50px] text-center">
-        <span className="text-lg md:text-xl font-bold font-mono">
+      <div className={cn(
+        "bg-[var(--neutral-900)] text-white rounded-lg",
+        "px-2.5 py-1.5 md:px-3 md:py-2",
+        "min-w-[42px] md:min-w-[52px] text-center",
+        "shadow-sm"
+      )}>
+        <span className="text-lg md:text-xl font-bold font-mono tracking-tight">
           {padNumber(value)}
         </span>
       </div>
-      <span className="text-[10px] md:text-xs text-neutral-500 mt-1 uppercase">
+      <span className="text-[10px] md:text-xs text-[var(--neutral-500)] mt-1.5 font-medium tracking-wider">
         {label}
       </span>
     </div>

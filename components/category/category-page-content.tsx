@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import type { Product, Category, Brand } from "@/types";
 import type { PriceRange, ShopSearchParams } from "@/types/shop";
+import type { Subcategory } from "@/data/subcategories";
 import { useCategoryFilters } from "@/hooks/use-category-filters";
 import {
   getCategoryProducts,
@@ -22,6 +23,7 @@ import { ShopEmptyState } from "@/components/shop/shop-empty-state";
 
 interface CategoryPageContentProps {
   category: Category;
+  subcategory?: Subcategory; // Optional subcategory for nested routes
   initialProducts: Product[];
   brands: Brand[];
   priceRange: PriceRange;
@@ -30,6 +32,7 @@ interface CategoryPageContentProps {
 
 export function CategoryPageContent({
   category,
+  subcategory,
   initialProducts,
   brands,
   priceRange,
@@ -65,7 +68,7 @@ export function CategoryPageContent({
     <div className="py-8 md:py-12">
       <div className="container mx-auto px-4">
         {/* Page Header */}
-        <CategoryHeader category={category} productCount={total} />
+        <CategoryHeader category={category} subcategory={subcategory} productCount={total} />
 
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Desktop Filters Sidebar */}

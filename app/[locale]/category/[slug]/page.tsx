@@ -12,6 +12,9 @@ import { brands } from "@/data/brands";
 import type { ShopSearchParams } from "@/types/shop";
 import { getPriceRange, filterProducts } from "@/lib/shop-utils";
 
+// Force dynamic rendering to avoid prerendering issues with client components
+export const dynamic = "force-dynamic";
+
 // Revalidate the page every 60 seconds for ISR
 export const revalidate = 60;
 

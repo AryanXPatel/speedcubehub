@@ -25,6 +25,9 @@ interface ShopPageContentProps {
   brands: Brand[];
   priceRange: PriceRange;
   initialParams: ShopSearchParams;
+  pageTitle?: string;
+  pageDescription?: string;
+  breadcrumbLabel?: string;
 }
 
 export function ShopPageContent({
@@ -33,6 +36,9 @@ export function ShopPageContent({
   brands,
   priceRange,
   initialParams,
+  pageTitle,
+  pageDescription,
+  breadcrumbLabel,
 }: ShopPageContentProps) {
   const t = useTranslations("shop");
   const {
@@ -62,7 +68,11 @@ export function ShopPageContent({
     <div className="py-8 md:py-12">
       <div className="container mx-auto px-4">
         {/* Page Header */}
-        <ShopHeader />
+        <ShopHeader
+          title={pageTitle}
+          description={pageDescription}
+          breadcrumbLabel={breadcrumbLabel}
+        />
 
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Desktop Filters Sidebar */}

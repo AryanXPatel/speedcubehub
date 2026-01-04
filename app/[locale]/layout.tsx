@@ -4,7 +4,14 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { Plus_Jakarta_Sans, Inter, Noto_Sans_Arabic, Geist_Mono } from "next/font/google";
 import { locales, localeDirection, type Locale } from "@/i18n/config";
+import { StoreProvider } from "@/components/providers/store-provider";
+import { ToastProvider } from "@/components/providers/toast-provider";
+import { AuthModal } from "@/components/auth/auth-modal";
+import { CartDrawer } from "@/components/cart/cart-drawer";
 import "../globals.css";
+
+// Force dynamic rendering to avoid client component serialization issues during static generation
+export const dynamic = "force-dynamic";
 
 // Display font - Modern, clean geometric sans for headings
 const plusJakarta = Plus_Jakarta_Sans({
@@ -132,7 +139,12 @@ export default async function LocaleLayout({
       </head>
       <body className="antialiased min-h-screen bg-background text-foreground">
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <StoreProvider>
+            {children}
+            <AuthModal />
+            <CartDrawer />
+            <ToastProvider />
+          </StoreProvider>
         </NextIntlClientProvider>
       </body>
     </html>

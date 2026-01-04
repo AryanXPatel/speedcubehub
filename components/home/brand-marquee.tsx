@@ -28,33 +28,31 @@ export function BrandMarquee({
   const duplicatedBrands = [...brands, ...brands];
 
   return (
-    <section className={cn("py-6 md:py-8 bg-neutral-50 dark:bg-neutral-900/50 overflow-hidden", className)}>
+    <section className={cn(
+      "py-6 md:py-8 bg-[var(--neutral-50)] overflow-hidden",
+      "border-y border-[var(--neutral-100)]",
+      className
+    )}>
       <div
         className={cn(
-          "flex items-center",
+          "flex items-center animate-marquee",
           pauseOnHover && "hover:[animation-play-state:paused]"
         )}
-        style={{
-          animation: `marquee ${speedMap[speed]} linear infinite`,
-        }}
       >
         {duplicatedBrands.map((brand, index) => (
           <Link
             key={`${brand.id}-${index}`}
             href={`/brand/${brand.slug}`}
-            className="flex-shrink-0 px-6 md:px-10 transition-all duration-300 grayscale hover:grayscale-0 opacity-60 hover:opacity-100"
+            className={cn(
+              "flex-shrink-0 px-6 md:px-10",
+              "transition-all duration-300",
+              "grayscale hover:grayscale-0",
+              "opacity-50 hover:opacity-100"
+            )}
           >
             <div className="relative w-20 h-8 md:w-28 md:h-10">
-              {/* If you have actual logos, use Image component */}
-              {/* <Image
-                src={brand.logo}
-                alt={brand.name}
-                fill
-                className="object-contain"
-              /> */}
-              {/* Placeholder text logo */}
               <div className="w-full h-full flex items-center justify-center">
-                <span className="text-lg md:text-xl font-bold text-neutral-700 dark:text-neutral-300 tracking-tight">
+                <span className="text-lg md:text-xl font-bold text-[var(--neutral-700)] tracking-tight">
                   {brand.name}
                 </span>
               </div>
@@ -62,17 +60,6 @@ export function BrandMarquee({
           </Link>
         ))}
       </div>
-
-      <style jsx>{`
-        @keyframes marquee {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
-        }
-      `}</style>
     </section>
   );
 }

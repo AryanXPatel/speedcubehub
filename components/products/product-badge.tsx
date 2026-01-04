@@ -28,8 +28,8 @@ const badgeStyles: Record<ProductBadgeType, { className: string; flagshipClassNa
     labelKey: "popular",
   },
   SALE: {
-    className: "bg-emerald-600 hover:bg-emerald-600 text-white border-emerald-600",
-    flagshipClassName: "bg-emerald-500 hover:bg-emerald-500 text-white border-emerald-500",
+    className: "bg-[var(--brand-600)] hover:bg-[var(--brand-600)] text-white border-[var(--brand-600)]",
+    flagshipClassName: "bg-[var(--brand-500)] hover:bg-[var(--brand-500)] text-white border-[var(--brand-500)]",
     labelKey: "sale",
   },
   FLAGSHIP: {
@@ -38,8 +38,8 @@ const badgeStyles: Record<ProductBadgeType, { className: string; flagshipClassNa
     labelKey: "flagship",
   },
   SMART_TECH: {
-    className: "bg-blue-600 hover:bg-blue-600 text-white border-blue-600",
-    flagshipClassName: "bg-blue-500 hover:bg-blue-500 text-white border-blue-500",
+    className: "bg-[var(--neutral-800)] hover:bg-[var(--neutral-800)] text-white border-[var(--neutral-800)]",
+    flagshipClassName: "bg-[var(--neutral-700)] hover:bg-[var(--neutral-700)] text-white border-[var(--neutral-700)]",
     labelKey: "smartTech",
   },
 };

@@ -1,4 +1,6 @@
 // Shop Filter Types
+export type SkillLevel = "beginner" | "intermediate" | "competition";
+
 export interface ShopFilters {
   category?: string;
   brands?: string[];
@@ -6,6 +8,11 @@ export interface ShopFilters {
   minPrice?: number;
   maxPrice?: number;
   inStock?: boolean;
+  // Subcategory filters
+  tags?: string[];        // Filter by product tags (e.g., "Magnetic", "Smart Cube")
+  vendor?: string;        // Filter by Shopify vendor/brand
+  productType?: string;   // Filter by Shopify product type
+  sizePattern?: string;   // Regex pattern to match in product name (e.g., "4x4|5x5")
 }
 
 // Sort Options

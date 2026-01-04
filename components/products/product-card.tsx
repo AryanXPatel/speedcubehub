@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
@@ -12,6 +13,9 @@ import { ProductPrice } from "./product-price";
 import { Button } from "@/components/ui/button";
 import { FavouriteIcon, ShoppingCart01Icon, ViewIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { useCartStore } from "@/lib/stores/cart-store";
+import { useIsWishlisted } from "@/lib/stores/wishlist-store";
+import { useWishlistWithToast, useCartWithToast } from "@/lib/hooks/use-toast-actions";
 
 interface ProductCardProps {
   product: Product;
@@ -31,6 +35,33 @@ export function ProductCard({
   const t = useTranslations("common");
   const isCompact = variant === "compact";
   const isFlagship = variant === "flagship";
+
+  // Store hooks
+  const { isAddingItem } = useCartStore();
+  const { addToCart } = useCartWithToast();
+  const { toggleWishlist } = useWishlistWithToast();
+  const isWishlisted = useIsWishlisted(product.id);
+  const isAddingToCart = isAddingItem === product.variantId;
+
+  // Handle add to cart
+  const handleAddToCart = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (!product.variantId) {
+      console.warn("Product has no variantId - cannot add to cart");
+      return;
+    }
+
+    await addToCart(product.variantId, product.name);
+  };
+
+  // Handle wishlist toggle
+  const handleWishlistToggle = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleWishlist(product, product.name);
+  };
 
   return (
     <div
@@ -77,20 +108,28 @@ export function ProductCard({
         {/* Wishlist Button - Top end */}
         {showWishlist && (
           <button
+            onClick={handleWishlistToggle}
             className={cn(
               "absolute top-2.5 end-2.5 p-2 rounded-full z-20",
               "bg-white/90 backdrop-blur-sm",
               "border border-[var(--neutral-200)]",
               "opacity-0 group-hover:opacity-100",
+              isWishlisted && "opacity-100 bg-[var(--brand-50)] border-[var(--brand-500)]",
               "transition-all duration-200",
               "hover:bg-white hover:border-[var(--brand-500)]",
               "hover:scale-105"
             )}
-            aria-label={t("addToWishlist")}
+            aria-label={isWishlisted ? t("removeFromWishlist") : t("addToWishlist")}
           >
             <HugeiconsIcon
               icon={FavouriteIcon}
-              className="w-4 h-4 text-[var(--neutral-500)] transition-colors duration-200 group-hover:text-[var(--brand-500)]"
+              className={cn(
+                "w-4 h-4 transition-colors duration-200",
+                isWishlisted
+                  ? "text-[var(--brand-500)] fill-[var(--brand-500)]"
+                  : "text-[var(--neutral-500)] group-hover:text-[var(--brand-500)]"
+              )}
+              fill={isWishlisted ? "currentColor" : "none"}
             />
           </button>
         )}
@@ -168,11 +207,21 @@ export function ProductCard({
               "bg-[var(--brand-600)] hover:bg-[var(--brand-500)]",
               "text-white",
               "transition-all duration-200",
-              "hover:shadow-md hover:shadow-[var(--brand-500)]/20"
+              "hover:shadow-md hover:shadow-[var(--brand-500)]/20",
+              "disabled:opacity-50 disabled:cursor-not-allowed"
             )}
             aria-label={t("addToCart")}
+            onClick={handleAddToCart}
+            disabled={isAddingToCart || !product.variantId || !product.inStock}
           >
-            <HugeiconsIcon icon={ShoppingCart01Icon} className="w-4 h-4" />
+            {isAddingToCart ? (
+              <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+              </svg>
+            ) : (
+              <HugeiconsIcon icon={ShoppingCart01Icon} className="w-4 h-4" />
+            )}
           </Button>
         </div>
       </div>

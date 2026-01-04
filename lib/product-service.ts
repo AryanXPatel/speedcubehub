@@ -161,23 +161,61 @@ export function shopifyToProduct(shopifyProduct: ShopifyProduct): Product {
   const variant = shopifyProduct.variants.edges[0]?.node;
   const images = shopifyProduct.images.edges.map((edge) => edge.node.url);
   const price = parseFloat(shopifyProduct.priceRange.minVariantPrice.amount) || 0;
-  
+
   // Handle compare at price
   const compareAtAmount = shopifyProduct.compareAtPriceRange?.minVariantPrice?.amount;
   const originalPrice =
     compareAtAmount && parseFloat(compareAtAmount) > price
       ? parseFloat(compareAtAmount)
       : undefined;
-  
+
   const brand = vendorToBrand[shopifyProduct.vendor] || shopifyProduct.vendor?.toLowerCase() || "other";
   const category = determineCategory(shopifyProduct);
   const tags = convertTags(shopifyProduct);
   const badges = determineBadges(shopifyProduct);
   const skillLevel = determineSkillLevel(shopifyProduct.tags);
-  const isFlagship = shopifyProduct.tags.some((t) => 
+  const isFlagship = shopifyProduct.tags.some((t) =>
     t.toLowerCase() === "flagship" || t.toLowerCase() === "pro"
   );
-  
+
+  // Convert all variants
+  const variants = shopifyProduct.variants.edges.map((edge) => {
+    const v = edge.node;
+    const variantPrice = parseFloat(v.price.amount);
+    const variantCompareAt = v.compareAtPrice ? parseFloat(v.compareAtPrice.amount) : undefined;
+
+    return {
+      id: v.id,
+      title: v.title,
+      price: variantPrice,
+      compareAtPrice: variantCompareAt && variantCompareAt > variantPrice ? variantCompareAt : undefined,
+      available: v.availableForSale,
+      image: v.image?.url,
+      options: v.selectedOptions || [],
+      sku: v.sku || undefined,
+    };
+  });
+
+  // Extract unique options from variants
+  const optionsMap = new Map<string, Set<string>>();
+  variants.forEach((v) => {
+    v.options.forEach((opt) => {
+      if (!optionsMap.has(opt.name)) {
+        optionsMap.set(opt.name, new Set());
+      }
+      optionsMap.get(opt.name)!.add(opt.value);
+    });
+  });
+
+  const options = Array.from(optionsMap.entries()).map(([name, values]) => ({
+    name,
+    values: Array.from(values),
+  }));
+
+  // Only include options if there are meaningful choices (not just "Default Title")
+  const hasMultipleVariants = variants.length > 1 ||
+    (variants.length === 1 && variants[0].title !== "Default Title");
+
   return {
     id: shopifyProduct.id.split("/").pop() || shopifyProduct.id,
     name: shopifyProduct.title,
@@ -200,6 +238,9 @@ export function shopifyToProduct(shopifyProduct: ShopifyProduct): Product {
     // Store Shopify-specific fields for later use
     shopifyId: shopifyProduct.id,
     variantId: variant?.id,
+    // Include variants only if there are meaningful options
+    variants: hasMultipleVariants ? variants : undefined,
+    options: hasMultipleVariants ? options : undefined,
   } as Product & { shopifyId?: string; variantId?: string };
 }
 
