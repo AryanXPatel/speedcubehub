@@ -6,11 +6,12 @@ import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CategoryPageContent } from "@/components/category/category-page-content";
-import { fetchProducts } from "@/data/products";
+import { fetchProducts, fetchProductsByCollectionHandle } from "@/data/products";
 import { getCategoryBySlug, getAllCategorySlugs } from "@/data/categories";
 import { getSubcategory, getAllSubcategorySlugs, type Subcategory } from "@/data/subcategories";
 import { brands } from "@/data/brands";
 import type { ShopSearchParams, ShopFilters } from "@/types/shop";
+import type { Product } from "@/types";
 import { getPriceRange, filterProducts } from "@/lib/shop-utils";
 
 // Force dynamic rendering to avoid prerendering issues with client components
@@ -119,17 +120,22 @@ export default async function SubcategoryPage({
     notFound();
   }
 
-  // Fetch all products
-  const allProducts = await fetchProducts();
+  // Attempt to fetch products from Shopify collection first
+  let categoryProducts: Product[] = [];
 
-  // Build subcategory filters
-  const subcategoryFilters = buildFiltersFromSubcategory(subcategory);
+  if (subcategory.collectionHandle) {
+    categoryProducts = await fetchProductsByCollectionHandle(subcategory.collectionHandle);
+  }
 
-  // Filter products by category AND subcategory filters
-  const categoryProducts = filterProducts(allProducts, {
-    category: slug,
-    ...subcategoryFilters,
-  });
+  // Fallback: If no collection handle or collection returned empty
+  if (categoryProducts.length === 0) {
+    const allProducts = await fetchProducts();
+    const subcategoryFilters = buildFiltersFromSubcategory(subcategory);
+    categoryProducts = filterProducts(allProducts, {
+      category: slug,
+      ...subcategoryFilters,
+    });
+  }
 
   // Get price range from filtered products for the filter slider
   const priceRange = getPriceRange(categoryProducts);

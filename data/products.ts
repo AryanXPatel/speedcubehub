@@ -399,3 +399,10 @@ export async function fetchProductBySlug(slug: string): Promise<Product | null> 
 export async function fetchSearchProducts(query: string): Promise<Product[]> {
   return productService.searchProductsQuery(query);
 }
+
+// Get products by Shopify collection handle (for subcategory pages)
+export async function fetchProductsByCollectionHandle(
+  collectionHandle: string
+): Promise<Product[]> {
+  return productService.getProductsByCollectionHandle(collectionHandle);
+}

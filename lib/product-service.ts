@@ -365,6 +365,23 @@ export async function getProductsByCategory(categorySlug: string): Promise<Produ
   return staticProducts.filter((p) => p.category === categorySlug);
 }
 
+// Get products by collection handle (for subcategory pages)
+export async function getProductsByCollectionHandle(
+  collectionHandle: string
+): Promise<Product[]> {
+  if (isShopifyEnabled()) {
+    try {
+      const shopifyProducts = await shopifyGetProductsByCollection(collectionHandle, 100);
+      if (shopifyProducts.length > 0) {
+        return shopifyProducts.map(shopifyToProduct);
+      }
+    } catch (error) {
+      console.error(`Failed to fetch collection "${collectionHandle}" from Shopify:`, error);
+    }
+  }
+  return []; // Return empty to trigger fallback in calling code
+}
+
 // Get products by brand
 export async function getProductsByBrand(brandSlug: string): Promise<Product[]> {
   if (isShopifyEnabled()) {

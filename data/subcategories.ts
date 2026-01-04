@@ -86,7 +86,7 @@ export const subcategories: Subcategory[] = [
     name: "7x7+ Cubes",
     description: "7x7 and larger puzzles for advanced solvers",
     filters: { sizePattern: "7x7|8x8|9x9|10x10|11x11|12x12|13x13|15x15|21x21", tags: ["7x7", "8x8", "9x9", "10x10", "11x11", "12x12", "13x13", "15x15", "21x21"] },
-    collectionHandle: "7x7-plus-cubes",
+    collectionHandle: "7x7-cubes",
   },
 
   // ===== Smart Cubes Subcategories =====
@@ -122,7 +122,7 @@ export const subcategories: Subcategory[] = [
     name: "Timers",
     description: "Competition and practice timers",
     filters: { productType: "Cube Timer", tags: ["Timer", "Cube Timer"] },
-    collectionHandle: "accessories-timers",
+    collectionHandle: "timers",
   },
   {
     slug: "lubes",

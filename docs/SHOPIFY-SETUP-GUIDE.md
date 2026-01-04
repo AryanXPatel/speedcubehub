@@ -267,6 +267,8 @@ For each collection below:
 - **Handle**: `flagship`
 - **Conditions**: Product tag **is equal to** `Flagship`
 
+https://speed-cube-hub.myshopify.com/collections/flagship
+
 ---
 
 ## Part 3: Verify Collections
@@ -315,10 +317,58 @@ const products = await getProductsByCollection("brand-gan");
 3. Check the original CSV has the Tags column populated
 
 
+THE URLS
+URLs:
 
+3x3 Cubes:
 
-###### TODO
-7x7+ Cubes
-Bags & Cases
-HAVE NO PRODUCT EVEN
-http://localhost:3002/en/category/bundles
+    https://speed-cube-hub.myshopify.com/collections/3x3-cubes
+    https://speed-cube-hub.myshopify.com/collections/3x3-magnetic
+    https://speed-cube-hub.myshopify.com/collections/3x3-non-magnetic
+    https://speed-cube-hub.myshopify.com/collections/3x3-budget
+    https://speed-cube-hub.myshopify.com/collections/3x3-competition
+
+Other Cube Sizes:
+
+    https://speed-cube-hub.myshopify.com/collections/2x2-cubes
+    https://speed-cube-hub.myshopify.com/collections/4x4-cubes
+    https://speed-cube-hub.myshopify.com/collections/5x5-cubes
+    https://speed-cube-hub.myshopify.com/collections/6x6-cubes
+    https://speed-cube-hub.myshopify.com/collections/7x7-cubes
+    https://speed-cube-hub.myshopify.com/collections/big-cubes
+
+Puzzle Types:
+
+    https://speed-cube-hub.myshopify.com/collections/pyraminx
+    https://speed-cube-hub.myshopify.com/collections/megaminx
+    https://speed-cube-hub.myshopify.com/collections/skewb
+    https://speed-cube-hub.myshopify.com/collections/mirror-cubes
+
+Smart Cubes:
+
+    https://speed-cube-hub.myshopify.com/collections/smart-cubes
+    https://speed-cube-hub.myshopify.com/collections/smart-cubes-gan
+    https://speed-cube-hub.myshopify.com/collections/smart-cubes-moyu
+
+Accessories:
+
+    https://speed-cube-hub.myshopify.com/collections/accessories
+    https://speed-cube-hub.myshopify.com/collections/smart-timers
+    https://speed-cube-hub.myshopify.com/collections/timers
+    https://speed-cube-hub.myshopify.com/collections/accessories-lubes
+    https://speed-cube-hub.myshopify.com/collections/accessories-mats
+    https://speed-cube-hub.myshopify.com/collections/accessories-bags
+
+Brands:
+
+    https://speed-cube-hub.myshopify.com/collections/brand-gan
+    https://speed-cube-hub.myshopify.com/collections/brand-moyu
+    https://speed-cube-hub.myshopify.com/collections/brand-qiyi
+    https://speed-cube-hub.myshopify.com/collections/brand-yj
+
+Other:
+
+    https://speed-cube-hub.myshopify.com/collections/flagship
+    https://speed-cube-hub.myshopify.com/collections/bundles
+    https://speed-cube-hub.myshopify.com/collections/frontpage 
+
