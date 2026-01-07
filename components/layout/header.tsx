@@ -82,6 +82,11 @@ export function Header({ className }: HeaderProps) {
     "Bags & Cases": "bagsCases",
     "Bundles": "bundles",
     "2x2 Cubes": "2x2Cubes",
+    "Puzzles": "puzzles",
+    "Mirror Cubes": "mirrorCubes",
+    "Skewb": "skewb",
+    "Megaminx": "megaminx",
+    "Pyraminx": "pyraminx",
   };
 
   const getNavLabel = (label: string) => {

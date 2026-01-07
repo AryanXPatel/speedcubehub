@@ -70,7 +70,12 @@
     "mats": "Mats",
     "bagsCases": "Bags & Cases",
     "bundles": "Bundles",
-    "2x2Cubes": "2x2 Cubes"
+    "2x2Cubes": "2x2 Cubes",
+    "puzzles": "Puzzles",
+    "mirrorCubes": "Mirror Cubes",
+    "skewb": "Skewb",
+    "megaminx": "Megaminx",
+    "pyraminx": "Pyraminx"
   },
   "footer": {
     "shop": "SHOP",
@@ -228,8 +233,8 @@
     "bundlesDesc": "Value packs and gift sets",
     "2x2Cubes": "2x2 Cubes",
     "2x2CubesDesc": "Pocket cubes for quick solves",
-    "special-puzzles": "Special Puzzles",
-    "special-puzzlesDesc": "Unique and special puzzle designs"
+    "puzzles": "Puzzles",
+    "puzzlesDesc": "Non-cube twisty puzzles"
   },
   "wholesale": {
     "solutionsTitle": "Wholesale Solutions",
@@ -459,6 +464,12 @@
         "description": "Pocket cubes for quick solves. Perfect for beginners and speed challenges.",
         "metaTitle": "2x2 Speedcubes - Pocket Cubes | SpeedCubeHub UAE",
         "metaDescription": "Shop 2x2 pocket cubes in UAE. Magnetic and non-magnetic options from GAN, MoYu, QiYi. Same-day Dubai delivery."
+      },
+      "puzzles": {
+        "title": "Puzzles",
+        "description": "Non-cube twisty puzzles including Mirror Cubes, Skewb, Megaminx, and Pyraminx.",
+        "metaTitle": "Twisty Puzzles - Mirror, Skewb, Megaminx, Pyraminx | SpeedCubeHub UAE",
+        "metaDescription": "Shop non-cube twisty puzzles in UAE. Mirror cubes, Skewb, Megaminx, Pyraminx from GAN, MoYu, QiYi. Same-day Dubai delivery."
       },
       "magnetic": {
         "title": "Magnetic 3x3",

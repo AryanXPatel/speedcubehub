@@ -49,6 +49,16 @@ export const mainNavigation: NavItem[] = [
     label: "Bundles",
     href: "/category/bundles",
   },
+  {
+    label: "Puzzles",
+    href: "/category/puzzles",
+    children: [
+      { label: "Mirror Cubes", href: "/category/puzzles/mirror-cubes" },
+      { label: "Skewb", href: "/category/puzzles/skewb" },
+      { label: "Megaminx", href: "/category/puzzles/megaminx" },
+      { label: "Pyraminx", href: "/category/puzzles/pyraminx" },
+    ],
+  },
 ];
 
 export const footerNavigation = {
@@ -59,6 +69,7 @@ export const footerNavigation = {
     { label: "Smart Cubes", href: "/category/smart-cubes" },
     { label: "Accessories", href: "/category/accessories" },
     { label: "Bundles", href: "/category/bundles" },
+    { label: "Puzzles", href: "/category/puzzles" },
   ],
   support: [
     { label: "Contact Us", href: "/contact" },

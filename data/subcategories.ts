@@ -148,6 +148,40 @@ export const subcategories: Subcategory[] = [
     filters: { tags: ["Bag", "Case", "Cube Bag", "Storage Bag", "Cube Storage"] },
     collectionHandle: "accessories-bags",
   },
+
+  // ===== Puzzles Subcategories =====
+  {
+    slug: "mirror-cubes",
+    parentCategory: "puzzles",
+    name: "Mirror Cubes",
+    description: "Shape-shifting mirror puzzles",
+    filters: { tags: ["Mirror Cube"] },
+    collectionHandle: "mirror-cubes",
+  },
+  {
+    slug: "skewb",
+    parentCategory: "puzzles",
+    name: "Skewb",
+    description: "Corner-turning twisty puzzles",
+    filters: { tags: ["Skewb"] },
+    collectionHandle: "skewb",
+  },
+  {
+    slug: "megaminx",
+    parentCategory: "puzzles",
+    name: "Megaminx",
+    description: "Dodecahedron-shaped puzzles",
+    filters: { tags: ["Megaminx"] },
+    collectionHandle: "megaminx",
+  },
+  {
+    slug: "pyraminx",
+    parentCategory: "puzzles",
+    name: "Pyraminx",
+    description: "Pyramid-shaped puzzles",
+    filters: { tags: ["Pyraminx"] },
+    collectionHandle: "pyraminx",
+  },
 ];
 
 /**

@@ -60,6 +60,15 @@ export const categories: Category[] = [
     productCount: 18,
     description: "Pocket cubes for quick solves",
   },
+  {
+    id: "puzzles",
+    name: "Puzzles",
+    slug: "puzzles",
+    icon: "PuzzleIcon",
+    image: cubeImg1,
+    productCount: 59,
+    description: "Non-cube twisty puzzles",
+  },
 ];
 
 /**
