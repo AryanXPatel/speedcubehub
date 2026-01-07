@@ -29,7 +29,7 @@ export function BestSellersSection({
           alignment="left"
         />
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 md:gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
           {products.slice(0, 6).map((product, index) => (
             <div 
               key={product.id} 

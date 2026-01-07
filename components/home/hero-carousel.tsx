@@ -194,7 +194,7 @@ export function HeroCarousel({
               isTransitioning ? "opacity-0 scale-97" : "opacity-100 scale-100"
             )}
           >
-            <div className="relative aspect-square max-w-[340px] md:max-w-[420px] mx-auto">
+            <div className="relative aspect-square max-w-[90%] sm:max-w-[340px] md:max-w-[420px] mx-auto">
               {/* Soft glow behind product */}
               <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand-200)]/40 via-[var(--brand-100)]/30 to-transparent rounded-full blur-3xl scale-90" />
               

@@ -275,7 +275,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                 <p className="px-3 py-2 text-xs font-medium text-[var(--neutral-400)] uppercase tracking-wide">
                   Quick Links
                 </p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {quickLinks.map((link, index) => (
                     <button
                       key={link.href}
@@ -297,8 +297,8 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
             )}
           </div>
 
-          {/* Footer */}
-          <div className="border-t border-[var(--neutral-200)] dark:border-white/10 px-4 py-3 flex items-center justify-between text-xs text-[var(--neutral-400)]">
+          {/* Footer - hidden on mobile (touch devices don't use keyboard shortcuts) */}
+          <div className="border-t border-[var(--neutral-200)] dark:border-white/10 px-4 py-3 hidden sm:flex items-center justify-between text-xs text-[var(--neutral-400)]">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
                 <kbd className="px-1.5 py-0.5 bg-[var(--neutral-100)] dark:bg-white/10 rounded text-[10px] font-mono">↑</kbd>

@@ -28,7 +28,6 @@ interface ShopFiltersMobileProps {
   activeFilterCount: number;
   onCategoryChange: (category: string | null) => void;
   onBrandToggle: (brand: string) => void;
-  onSkillChange: (skill: FilterState["skill"]) => void;
   onPriceChange: (min: number | null, max: number | null) => void;
   onInStockToggle: () => void;
   onClearFilters: () => void;
@@ -42,20 +41,12 @@ export function ShopFiltersMobile({
   activeFilterCount,
   onCategoryChange,
   onBrandToggle,
-  onSkillChange,
   onPriceChange,
   onInStockToggle,
   onClearFilters,
 }: ShopFiltersMobileProps) {
   const t = useTranslations("shop");
-  const tSkill = useTranslations("shop.skillLevels");
   const [open, setOpen] = useState(false);
-
-  const skillLevels: FilterState["skill"][] = [
-    "beginner",
-    "intermediate",
-    "competition",
-  ];
 
   const showClearButton = hasActiveFilters(filterState);
 
@@ -153,25 +144,6 @@ export function ShopFiltersMobile({
               maxValue={filterState.maxPrice}
               onChange={onPriceChange}
             />
-          </FilterSection>
-
-          {/* Skill Level */}
-          <FilterSection title={t("filterSections.skillLevel")}>
-            <div className="space-y-1">
-              <FilterOption
-                label={t("allSkillLevels")}
-                checked={!filterState.skill}
-                onChange={() => onSkillChange(null)}
-              />
-              {skillLevels.map((skill) => (
-                <FilterOption
-                  key={skill}
-                  label={tSkill(skill!)}
-                  checked={filterState.skill === skill}
-                  onChange={() => onSkillChange(skill)}
-                />
-              ))}
-            </div>
           </FilterSection>
 
           {/* Availability */}

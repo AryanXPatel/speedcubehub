@@ -169,7 +169,7 @@ export default function AddressesPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-[var(--neutral-900)]">
             {t("addressesTitle")}
@@ -178,7 +178,7 @@ export default function AddressesPage() {
             {t("addressesSubtitle")}
           </p>
         </div>
-        <Button onClick={handleOpenAdd}>
+        <Button onClick={handleOpenAdd} className="w-full sm:w-auto">
           <HugeiconsIcon icon={Add01Icon} className="size-4 mr-2" />
           {t("addAddress")}
         </Button>
@@ -201,7 +201,7 @@ export default function AddressesPage() {
 
       {addresses.length === 0 ? (
         // Empty State
-        <div className="bg-white rounded-2xl border border-[var(--neutral-200)] p-12 text-center">
+        <div className="bg-white rounded-2xl border border-[var(--neutral-200)] p-8 sm:p-12 text-center">
           <div className="w-16 h-16 rounded-full bg-[var(--neutral-100)] flex items-center justify-center mx-auto mb-4">
             <HugeiconsIcon icon={Location01Icon} className="size-8 text-[var(--neutral-400)]" />
           </div>
@@ -211,7 +211,7 @@ export default function AddressesPage() {
           <p className="text-[var(--neutral-600)] mb-6 max-w-sm mx-auto">
             {t("noAddressesDescription")}
           </p>
-          <Button onClick={handleOpenAdd}>
+          <Button onClick={handleOpenAdd} className="w-full sm:w-auto">
             <HugeiconsIcon icon={Add01Icon} className="size-4 mr-2" />
             {t("addFirstAddress")}
           </Button>

@@ -27,7 +27,6 @@ export function CategoryActiveFilters({
   onClearAll,
 }: CategoryActiveFiltersProps) {
   const t = useTranslations("shop");
-  const tSkill = useTranslations("shop.skillLevels");
 
   // Build list of active filter chips (excluding category)
   const chips: Array<{
@@ -47,14 +46,6 @@ export function CategoryActiveFilters({
       });
     }
   });
-
-  // Skill level
-  if (filterState.skill) {
-    chips.push({
-      key: "skill",
-      label: tSkill(filterState.skill),
-    });
-  }
 
   // Price range
   if (filterState.minPrice !== null || filterState.maxPrice !== null) {

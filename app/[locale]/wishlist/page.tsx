@@ -66,7 +66,7 @@ export default function WishlistPage() {
         <div className="container mx-auto px-4 py-8">
           {items.length === 0 ? (
             // Empty State
-            <div className="bg-white rounded-2xl border border-[var(--neutral-200)] p-12 text-center">
+            <div className="bg-white rounded-2xl border border-[var(--neutral-200)] p-8 sm:p-12 text-center">
               <div className="w-20 h-20 rounded-full bg-[var(--neutral-100)] flex items-center justify-center mx-auto mb-6">
                 <HugeiconsIcon icon={FavouriteIcon} className="size-10 text-[var(--neutral-400)]" />
               </div>
@@ -76,7 +76,7 @@ export default function WishlistPage() {
               <p className="text-[var(--neutral-600)] mb-6 max-w-md mx-auto">
                 {t("emptyDescription")}
               </p>
-              <Button asChild size="lg">
+              <Button asChild size="lg" className="w-full sm:w-auto">
                 <Link href="/shop">
                   <HugeiconsIcon icon={ShoppingBag01Icon} className="size-5 mr-2" />
                   {t("browseCubes")}

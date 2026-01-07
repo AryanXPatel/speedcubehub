@@ -3,7 +3,7 @@
 import { Link } from "@/i18n/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowDown01Icon, Cancel01Icon, LanguageCircleIcon, UserIcon, FavouriteIcon, Logout01Icon } from "@hugeicons/core-free-icons";
+import { ArrowDown01Icon, LanguageCircleIcon, UserIcon, FavouriteIcon, Logout01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
 import { mainNavigation } from "@/data/navigation";
@@ -75,22 +75,12 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
         className="w-[300px] sm:w-[350px] p-0 bg-white dark:bg-[var(--neutral-950)] border-e border-[var(--neutral-200)] dark:border-white/10"
       >
         <SheetHeader className="p-4 border-b border-[var(--neutral-100)] dark:border-white/10">
-          <div className="flex items-center justify-between">
-            <SheetTitle className="text-lg font-bold text-[var(--neutral-900)] dark:text-white">
-              {t("menu")}
-            </SheetTitle>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => onOpenChange?.(false)}
-              className="hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200"
-            >
-              <HugeiconsIcon icon={Cancel01Icon} className="w-5 h-5" />
-            </Button>
-          </div>
+          <SheetTitle className="text-lg font-bold text-[var(--neutral-900)] dark:text-white">
+            {t("menu")}
+          </SheetTitle>
         </SheetHeader>
 
-        <nav className="flex flex-col p-4">
+        <nav className="flex flex-col p-4 overflow-y-auto pb-24">
           {mainNavigation.map((item, index) => (
             <div
               key={item.href}
@@ -246,7 +236,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
         </div>
 
         {/* Bottom section */}
-        <div className="absolute bottom-0 start-0 end-0 p-4 border-t border-[var(--neutral-100)] dark:border-white/10 bg-[var(--neutral-50)] dark:bg-[var(--neutral-900)]">
+        <div className="fixed bottom-0 start-0 end-0 p-4 border-t border-[var(--neutral-100)] dark:border-white/10 bg-[var(--neutral-50)] dark:bg-[var(--neutral-900)] w-[300px] sm:w-[350px]">
           <Button
             className={cn(
               "w-full",

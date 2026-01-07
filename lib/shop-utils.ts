@@ -54,7 +54,6 @@ export function filterStateToSearchParams(
 
   if (state.category) params.set("category", state.category);
   if (state.brands?.length) params.set("brand", state.brands.join(","));
-  if (state.skill) params.set("skill", state.skill);
   if (state.minPrice !== null && state.minPrice !== undefined)
     params.set("minPrice", state.minPrice.toString());
   if (state.maxPrice !== null && state.maxPrice !== undefined)
@@ -81,11 +80,6 @@ export function filterProducts(
 
     // Brand filter (multi-select)
     if (filters.brands?.length && !filters.brands.includes(product.brand)) {
-      return false;
-    }
-
-    // Skill level filter
-    if (filters.skill && product.skillLevel !== filters.skill) {
       return false;
     }
 
@@ -237,7 +231,6 @@ export function hasActiveFilters(state: FilterState): boolean {
   return (
     !!state.category ||
     state.brands.length > 0 ||
-    !!state.skill ||
     state.minPrice !== null ||
     state.maxPrice !== null ||
     state.inStock
@@ -251,7 +244,6 @@ export function countActiveFilters(state: FilterState): number {
   let count = 0;
   if (state.category) count++;
   count += state.brands.length;
-  if (state.skill) count++;
   if (state.minPrice !== null || state.maxPrice !== null) count++;
   if (state.inStock) count++;
   return count;
@@ -268,7 +260,6 @@ export function getShopProducts(
   const filters: ShopFilters = {
     category: filterState.category || undefined,
     brands: filterState.brands.length > 0 ? filterState.brands : undefined,
-    skill: filterState.skill || undefined,
     minPrice: filterState.minPrice ?? undefined,
     maxPrice: filterState.maxPrice ?? undefined,
     inStock: filterState.inStock || undefined,
@@ -302,13 +293,28 @@ export function getCategoryProducts(
 }
 
 /**
+ * Get products from a collection with filtering, sorting, and pagination applied
+ * Does NOT force category filter - the collection IS the filter
+ */
+export function getCollectionProducts(
+  products: Product[],
+  filterState: FilterState
+): PaginatedProducts<Product> {
+  // Don't force category - the collection already defines which products belong
+  const stateWithoutCategory: FilterState = {
+    ...filterState,
+    category: null,
+  };
+  return getShopProducts(products, stateWithoutCategory);
+}
+
+/**
  * Check if any filters are active for category page
  * (excludes category since it's fixed)
  */
 export function hasActiveCategoryFilters(state: FilterState): boolean {
   return (
     state.brands.length > 0 ||
-    !!state.skill ||
     state.minPrice !== null ||
     state.maxPrice !== null ||
     state.inStock
@@ -322,7 +328,6 @@ export function hasActiveCategoryFilters(state: FilterState): boolean {
 export function countActiveCategoryFilters(state: FilterState): number {
   let count = 0;
   count += state.brands.length;
-  if (state.skill) count++;
   if (state.minPrice !== null || state.maxPrice !== null) count++;
   if (state.inStock) count++;
   return count;

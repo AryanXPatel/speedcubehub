@@ -196,7 +196,7 @@ export function Header({ className }: HeaderProps) {
           </NavigationMenu>
 
           {/* Actions */}
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5 sm:gap-1">
             {/* Search Button - Mobile only */}
             <Button
               variant="ghost"

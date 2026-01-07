@@ -26,7 +26,7 @@ export function ProductTags({
         <span
           key={index}
           className={cn(
-            "inline-flex items-center px-2 py-0.5 text-[10px] font-medium rounded",
+            "inline-flex items-center px-2 py-0.5 text-xs sm:text-[10px] font-medium rounded",
             isFlagship
               ? "bg-white/10 text-[var(--neutral-300)]"
               : "bg-[var(--neutral-100)] dark:bg-white/10 text-[var(--neutral-600)] dark:text-[var(--neutral-400)]"
@@ -38,7 +38,7 @@ export function ProductTags({
       {remainingCount > 0 && (
         <span
           className={cn(
-            "inline-flex items-center px-2 py-0.5 text-[10px] font-medium rounded",
+            "inline-flex items-center px-2 py-0.5 text-xs sm:text-[10px] font-medium rounded",
             isFlagship
               ? "bg-white/5 text-[var(--neutral-500)]"
               : "bg-[var(--neutral-100)] dark:bg-white/5 text-[var(--neutral-500)]"

@@ -124,7 +124,7 @@ export function ProductCard({
             <HugeiconsIcon
               icon={FavouriteIcon}
               className={cn(
-                "w-4 h-4 transition-colors duration-200",
+                "w-5 h-5 sm:w-4 sm:h-4 transition-colors duration-200",
                 isWishlisted
                   ? "text-[var(--brand-500)] fill-[var(--brand-500)]"
                   : "text-[var(--neutral-500)] group-hover:text-[var(--brand-500)]"
@@ -203,7 +203,7 @@ export function ProductCard({
           <Button
             size="icon"
             className={cn(
-              "shrink-0 h-9 w-9 rounded-full",
+              "shrink-0 h-11 w-11 sm:h-9 sm:w-9 rounded-full",
               "bg-[var(--brand-600)] hover:bg-[var(--brand-500)]",
               "text-white",
               "transition-all duration-200",

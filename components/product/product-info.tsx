@@ -203,7 +203,7 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
 
       {/* Specs Preview */}
       {product.specs && product.specs.length > 0 && (
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {product.specs.slice(0, 3).map((spec, index) => (
             <div
               key={index}
@@ -286,7 +286,7 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
           disabled={!isAvailable || !activeVariantId || isAddingToCart}
           size="lg"
           className={cn(
-            "flex-1 h-12 rounded-xl font-semibold",
+            "w-full sm:flex-1 h-12 rounded-xl font-semibold",
             "bg-[var(--brand-600)] hover:bg-[var(--brand-500)]",
             "text-white",
             "shadow-lg shadow-[var(--brand-600)]/20",
@@ -305,7 +305,7 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
       </div>
 
       {/* Secondary Actions */}
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         {/* Buy Now */}
         <Button
           onClick={handleBuyNow}
@@ -378,7 +378,7 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
       </button>
 
       {/* Shipping & Returns Info */}
-      <div className="grid grid-cols-2 gap-4 p-4 bg-[var(--neutral-50)] rounded-xl border border-[var(--neutral-100)]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-[var(--neutral-50)] rounded-xl border border-[var(--neutral-100)]">
         <div className="flex items-start gap-3">
           <div className="p-2 rounded-lg bg-white border border-[var(--neutral-100)]">
             <HugeiconsIcon icon={TruckDeliveryIcon} className="w-4 h-4 text-[var(--neutral-600)]" />

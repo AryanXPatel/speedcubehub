@@ -52,7 +52,7 @@ export function TrustBadgesSection({
       )}
     >
       <div className="container mx-auto px-4">
-        <div className="flex flex-wrap items-center justify-center md:justify-between gap-x-6 gap-y-3">
+        <div className="flex flex-wrap items-center justify-center md:justify-between gap-x-6 gap-y-3 overflow-x-auto">
           {badges.map((badge, index) => {
             const IconComponent = iconMap[badge.icon] || Award01Icon;
             const isLast = index === badges.length - 1;

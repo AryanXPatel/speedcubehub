@@ -122,9 +122,13 @@ export default async function SubcategoryPage({
 
   // Attempt to fetch products from Shopify collection first
   let categoryProducts: Product[] = [];
+  let fromCollection = false;
 
   if (subcategory.collectionHandle) {
     categoryProducts = await fetchProductsByCollectionHandle(subcategory.collectionHandle);
+    if (categoryProducts.length > 0) {
+      fromCollection = true;
+    }
   }
 
   // Fallback: If no collection handle or collection returned empty
@@ -158,6 +162,7 @@ export default async function SubcategoryPage({
             brands={brands}
             priceRange={priceRange}
             initialParams={urlParams}
+            fromCollection={fromCollection}
           />
         </Suspense>
       </main>

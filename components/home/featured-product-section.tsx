@@ -40,7 +40,7 @@ export function FeaturedProductSection({
             <div className="absolute inset-8 border border-[var(--neutral-200)]/40 rounded-full" />
             <div className="absolute inset-16 border border-[var(--neutral-200)]/30 rounded-full" />
             
-            <div className="relative z-10 p-8 animate-float">
+            <div className="relative z-10 p-4 sm:p-8 animate-float">
               <Image
                 src={product.image}
                 alt={product.name}

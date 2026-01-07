@@ -8,10 +8,10 @@ import type { Subcategory } from "@/data/subcategories";
 import { useCategoryFilters } from "@/hooks/use-category-filters";
 import {
   getCategoryProducts,
+  getCollectionProducts,
   hasActiveCategoryFilters,
   countActiveCategoryFilters,
 } from "@/lib/shop-utils";
-import { categoryHasSkillLevels } from "@/data/categories";
 import { CategoryHeader } from "./category-header";
 import { CategoryFilters } from "./category-filters";
 import { CategoryFiltersMobile } from "./category-filters-mobile";
@@ -28,6 +28,7 @@ interface CategoryPageContentProps {
   brands: Brand[];
   priceRange: PriceRange;
   initialParams: ShopSearchParams;
+  fromCollection?: boolean; // Products came from a Shopify collection
 }
 
 export function CategoryPageContent({
@@ -37,6 +38,7 @@ export function CategoryPageContent({
   brands,
   priceRange,
   initialParams,
+  fromCollection = false,
 }: CategoryPageContentProps) {
   const t = useTranslations("category");
   const {
@@ -44,7 +46,6 @@ export function CategoryPageContent({
     isPending,
     updateFilters,
     clearFilters,
-    setSkillLevel,
     setPriceRange,
     toggleBrand,
     toggleInStock,
@@ -53,13 +54,14 @@ export function CategoryPageContent({
     removeFilter,
   } = useCategoryFilters(category.slug);
 
-  // Check if this category should show skill filter
-  const showSkillFilter = categoryHasSkillLevels(category.slug);
-
   // Apply filters, sort, and pagination
   const { products, total, hasMore } = useMemo(() => {
+    // If products came from a collection, don't re-filter by category
+    if (fromCollection) {
+      return getCollectionProducts(initialProducts, filterState);
+    }
     return getCategoryProducts(initialProducts, filterState, category.slug);
-  }, [initialProducts, filterState, category.slug]);
+  }, [initialProducts, filterState, category.slug, fromCollection]);
 
   const activeFilterCount = countActiveCategoryFilters(filterState);
   const showActiveFilters = hasActiveCategoryFilters(filterState);
@@ -77,9 +79,7 @@ export function CategoryPageContent({
               brands={brands}
               priceRange={priceRange}
               filterState={filterState}
-              showSkillFilter={showSkillFilter}
               onBrandToggle={toggleBrand}
-              onSkillChange={setSkillLevel}
               onPriceChange={setPriceRange}
               onInStockToggle={toggleInStock}
               onClearFilters={clearFilters}
@@ -97,9 +97,7 @@ export function CategoryPageContent({
                   priceRange={priceRange}
                   filterState={filterState}
                   activeFilterCount={activeFilterCount}
-                  showSkillFilter={showSkillFilter}
                   onBrandToggle={toggleBrand}
-                  onSkillChange={setSkillLevel}
                   onPriceChange={setPriceRange}
                   onInStockToggle={toggleInStock}
                   onClearFilters={clearFilters}

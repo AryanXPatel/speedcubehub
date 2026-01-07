@@ -119,7 +119,7 @@ export function CartItem({ item }: CartItemProps) {
               size="icon-sm"
               onClick={() => handleQuantityChange(item.quantity - 1)}
               disabled={isUpdating}
-              className="size-7"
+              className="size-10 sm:size-7"
             >
               <HugeiconsIcon icon={MinusSignIcon} className="size-3.5" />
             </Button>
@@ -131,14 +131,14 @@ export function CartItem({ item }: CartItemProps) {
                 onChange={(e) => setEditQuantity(e.target.value)}
                 onBlur={handleEditSubmit}
                 onKeyDown={(e) => e.key === "Enter" && handleEditSubmit()}
-                className="w-12 h-7 text-center text-sm px-1"
+                className="w-14 h-10 sm:w-12 sm:h-7 text-center text-sm px-1"
                 min="0"
                 autoFocus
               />
             ) : (
               <button
                 onClick={() => setIsEditing(true)}
-                className="w-8 h-7 text-sm font-medium text-center"
+                className="w-10 h-10 sm:w-8 sm:h-7 text-sm font-medium text-center"
                 disabled={isUpdating}
               >
                 {item.quantity}
@@ -150,7 +150,7 @@ export function CartItem({ item }: CartItemProps) {
               size="icon-sm"
               onClick={() => handleQuantityChange(item.quantity + 1)}
               disabled={isUpdating}
-              className="size-7"
+              className="size-10 sm:size-7"
             >
               <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
             </Button>

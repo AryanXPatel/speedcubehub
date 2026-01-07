@@ -68,14 +68,6 @@ export function useCategoryFilters(categorySlug: string) {
     [filterState.brands, updateFilters]
   );
 
-  // Set skill level
-  const setSkillLevel = useCallback(
-    (skill: FilterState["skill"]) => {
-      updateFilters({ skill });
-    },
-    [updateFilters]
-  );
-
   // Set price range
   const setPriceRange = useCallback(
     (minPrice: number | null, maxPrice: number | null) => {
@@ -140,7 +132,6 @@ export function useCategoryFilters(categorySlug: string) {
     clearFilters,
 
     // Individual filter setters (no setCategory!)
-    setSkillLevel,
     setPriceRange,
     toggleBrand,
     toggleInStock,

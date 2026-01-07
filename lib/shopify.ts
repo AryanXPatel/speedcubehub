@@ -168,6 +168,32 @@ async function shopifyFetch<T>({
   }
 }
 
+/**
+ * Fetch all pages of a paginated Shopify GraphQL connection using cursor-based pagination
+ */
+async function fetchAllPages<T>(
+  fetchPage: (cursor: string | null) => Promise<{
+    items: T[];
+    pageInfo: { hasNextPage: boolean; endCursor: string | null };
+  }>,
+  maxPages: number = 50
+): Promise<T[]> {
+  const allItems: T[] = [];
+  let cursor: string | null = null;
+  let hasNextPage = true;
+  let pageCount = 0;
+
+  while (hasNextPage && pageCount < maxPages) {
+    const { items, pageInfo } = await fetchPage(cursor);
+    allItems.push(...items);
+    hasNextPage = pageInfo.hasNextPage;
+    cursor = pageInfo.endCursor;
+    pageCount++;
+  }
+
+  return allItems;
+}
+
 // Product Fragment for reusable queries
 const PRODUCT_FRAGMENT = `
   fragment ProductFragment on Product {
@@ -324,28 +350,44 @@ const CART_FRAGMENT = `
 
 // ===== PRODUCT QUERIES =====
 
-export async function getAllProducts(first: number = 100): Promise<ShopifyProduct[]> {
-  const query = `
-    ${PRODUCT_FRAGMENT}
-    query GetAllProducts($first: Int!) {
-      products(first: $first) {
-        edges {
-          node {
-            ...ProductFragment
+export async function getAllProducts(): Promise<ShopifyProduct[]> {
+  const PRODUCTS_PER_PAGE = 50;
+
+  const fetchPage = async (cursor: string | null) => {
+    const query = `
+      ${PRODUCT_FRAGMENT}
+      query GetAllProducts($first: Int!, $after: String) {
+        products(first: $first, after: $after) {
+          edges {
+            node {
+              ...ProductFragment
+            }
+          }
+          pageInfo {
+            hasNextPage
+            endCursor
           }
         }
       }
-    }
-  `;
+    `;
 
-  const data = await shopifyFetch<{
-    products: { edges: { node: ShopifyProduct }[] };
-  }>({
-    query,
-    variables: { first },
-  });
+    const data = await shopifyFetch<{
+      products: {
+        edges: { node: ShopifyProduct }[];
+        pageInfo: { hasNextPage: boolean; endCursor: string | null };
+      };
+    }>({
+      query,
+      variables: { first: PRODUCTS_PER_PAGE, after: cursor },
+    });
 
-  return data.products.edges.map((edge) => edge.node);
+    return {
+      items: data.products.edges.map((edge) => edge.node),
+      pageInfo: data.products.pageInfo,
+    };
+  };
+
+  return fetchAllPages(fetchPage);
 }
 
 export async function getProductByHandle(handle: string): Promise<ShopifyProduct | null> {
@@ -367,56 +409,93 @@ export async function getProductByHandle(handle: string): Promise<ShopifyProduct
 }
 
 export async function getProductsByCollection(
-  collectionHandle: string,
-  first: number = 50
+  collectionHandle: string
 ): Promise<ShopifyProduct[]> {
-  const query = `
-    ${PRODUCT_FRAGMENT}
-    query GetProductsByCollection($handle: String!, $first: Int!) {
-      collection(handle: $handle) {
-        products(first: $first) {
+  const PRODUCTS_PER_PAGE = 50;
+
+  const fetchPage = async (cursor: string | null) => {
+    const query = `
+      ${PRODUCT_FRAGMENT}
+      query GetProductsByCollection($handle: String!, $first: Int!, $after: String) {
+        collection(handle: $handle) {
+          products(first: $first, after: $after) {
+            edges {
+              node {
+                ...ProductFragment
+              }
+            }
+            pageInfo {
+              hasNextPage
+              endCursor
+            }
+          }
+        }
+      }
+    `;
+
+    const data = await shopifyFetch<{
+      collection: {
+        products: {
+          edges: { node: ShopifyProduct }[];
+          pageInfo: { hasNextPage: boolean; endCursor: string | null };
+        };
+      } | null;
+    }>({
+      query,
+      variables: { handle: collectionHandle, first: PRODUCTS_PER_PAGE, after: cursor },
+    });
+
+    if (!data.collection) {
+      return { items: [], pageInfo: { hasNextPage: false, endCursor: null } };
+    }
+
+    return {
+      items: data.collection.products.edges.map((edge) => edge.node),
+      pageInfo: data.collection.products.pageInfo,
+    };
+  };
+
+  return fetchAllPages(fetchPage);
+}
+
+export async function getProductsByTag(tag: string): Promise<ShopifyProduct[]> {
+  const PRODUCTS_PER_PAGE = 50;
+
+  const fetchPage = async (cursor: string | null) => {
+    const query = `
+      ${PRODUCT_FRAGMENT}
+      query GetProductsByTag($query: String!, $first: Int!, $after: String) {
+        products(first: $first, query: $query, after: $after) {
           edges {
             node {
               ...ProductFragment
             }
           }
-        }
-      }
-    }
-  `;
-
-  const data = await shopifyFetch<{
-    collection: { products: { edges: { node: ShopifyProduct }[] } } | null;
-  }>({
-    query,
-    variables: { handle: collectionHandle, first },
-  });
-
-  return data.collection?.products.edges.map((edge) => edge.node) || [];
-}
-
-export async function getProductsByTag(tag: string, first: number = 50): Promise<ShopifyProduct[]> {
-  const query = `
-    ${PRODUCT_FRAGMENT}
-    query GetProductsByTag($query: String!, $first: Int!) {
-      products(first: $first, query: $query) {
-        edges {
-          node {
-            ...ProductFragment
+          pageInfo {
+            hasNextPage
+            endCursor
           }
         }
       }
-    }
-  `;
+    `;
 
-  const data = await shopifyFetch<{
-    products: { edges: { node: ShopifyProduct }[] };
-  }>({
-    query,
-    variables: { query: `tag:${tag}`, first },
-  });
+    const data = await shopifyFetch<{
+      products: {
+        edges: { node: ShopifyProduct }[];
+        pageInfo: { hasNextPage: boolean; endCursor: string | null };
+      };
+    }>({
+      query,
+      variables: { query: `tag:${tag}`, first: PRODUCTS_PER_PAGE, after: cursor },
+    });
 
-  return data.products.edges.map((edge) => edge.node);
+    return {
+      items: data.products.edges.map((edge) => edge.node),
+      pageInfo: data.products.pageInfo,
+    };
+  };
+
+  return fetchAllPages(fetchPage);
 }
 
 export async function searchProducts(

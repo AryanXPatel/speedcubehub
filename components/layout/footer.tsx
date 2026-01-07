@@ -59,7 +59,7 @@ export function Footer({ className }: FooterProps) {
     >
       {/* Main Footer Content */}
       <div className="container mx-auto px-4 py-12 md:py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 lg:gap-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 sm:gap-8 lg:gap-10">
           {/* Brand */}
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-2 mb-5 group">
@@ -159,7 +159,7 @@ export function Footer({ className }: FooterProps) {
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h3 className="text-eyebrow text-[var(--neutral-500)] mb-4">
               {t("contact")}
             </h3>

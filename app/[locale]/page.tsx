@@ -10,7 +10,6 @@ import { BrandMarquee } from "@/components/home/brand-marquee";
 import { HotDealsSection } from "@/components/home/hot-deals-section";
 import { NewArrivalsSection } from "@/components/home/new-arrivals-section";
 import { BestSellersSection } from "@/components/home/best-sellers-section";
-import { ShopBySkillSection } from "@/components/home/shop-by-skill-section";
 import { FeaturedProductSection } from "@/components/home/featured-product-section";
 import { ShopByCategorySection } from "@/components/home/shop-by-category-section";
 import { TrustBadgesSection } from "@/components/home/trust-badges-section";
@@ -36,7 +35,6 @@ import {
   trustBadges,
   stats,
   ganFeatures,
-  skillLevels,
   instagramPosts,
   featuredProduct,
 } from "@/data/site-data";
@@ -77,9 +75,6 @@ export default async function HomePage({
 
         {/* Trust Badges */}
         <TrustBadgesSection badges={trustBadges} />
-
-        {/* Shop by Skill Level */}
-        <ShopBySkillSection levels={skillLevels} />
 
         {/* Featured Product Spotlight */}
         <FeaturedProductSection product={featuredProduct} />

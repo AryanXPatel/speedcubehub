@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -85,14 +86,16 @@ export function UserMenu() {
 
       <DropdownMenuContent align="end" sideOffset={8} className="w-56">
         {/* User Info Header */}
-        <DropdownMenuLabel className="font-normal">
-          <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">{customer?.displayName || getDisplayName()}</p>
-            <p className="text-xs leading-none text-muted-foreground truncate">
-              {customer?.email}
-            </p>
-          </div>
-        </DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="font-normal">
+            <div className="flex flex-col space-y-1">
+              <p className="text-sm font-medium leading-none">{customer?.displayName || getDisplayName()}</p>
+              <p className="text-xs leading-none text-muted-foreground truncate">
+                {customer?.email}
+              </p>
+            </div>
+          </DropdownMenuLabel>
+        </DropdownMenuGroup>
 
         <DropdownMenuSeparator />
 

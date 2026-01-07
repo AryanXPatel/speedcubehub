@@ -72,7 +72,7 @@ export function InstagramFeedSection({
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-4 md:grid-cols-8 gap-2 md:gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2 md:gap-3">
           {displayPosts.map((post, index) => (
             <a
               key={post.id}
@@ -94,7 +94,7 @@ export function InstagramFeedSection({
                 alt={`Instagram post ${index + 1}`}
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
-                sizes="(max-width: 768px) 25vw, 12.5vw"
+                sizes="(max-width: 640px) 50vw, (max-width: 768px) 25vw, 12.5vw"
               />
 
               {/* Hover Overlay with likes */}

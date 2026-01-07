@@ -17,7 +17,6 @@ interface ShopFiltersProps {
   filterState: FilterState;
   onCategoryChange: (category: string | null) => void;
   onBrandToggle: (brand: string) => void;
-  onSkillChange: (skill: FilterState["skill"]) => void;
   onPriceChange: (min: number | null, max: number | null) => void;
   onInStockToggle: () => void;
   onClearFilters: () => void;
@@ -30,19 +29,11 @@ export function ShopFilters({
   filterState,
   onCategoryChange,
   onBrandToggle,
-  onSkillChange,
   onPriceChange,
   onInStockToggle,
   onClearFilters,
 }: ShopFiltersProps) {
   const t = useTranslations("shop");
-  const tSkill = useTranslations("shop.skillLevels");
-
-  const skillLevels: FilterState["skill"][] = [
-    "beginner",
-    "intermediate",
-    "competition",
-  ];
 
   const showClearButton = hasActiveFilters(filterState);
 
@@ -115,25 +106,6 @@ export function ShopFilters({
           maxValue={filterState.maxPrice}
           onChange={onPriceChange}
         />
-      </FilterSection>
-
-      {/* Skill Level */}
-      <FilterSection title={t("filterSections.skillLevel")}>
-        <div className="space-y-1">
-          <FilterOption
-            label={t("allSkillLevels")}
-            checked={!filterState.skill}
-            onChange={() => onSkillChange(null)}
-          />
-          {skillLevels.map((skill) => (
-            <FilterOption
-              key={skill}
-              label={tSkill(skill!)}
-              checked={filterState.skill === skill}
-              onChange={() => onSkillChange(skill)}
-            />
-          ))}
-        </div>
       </FilterSection>
 
       {/* Availability */}

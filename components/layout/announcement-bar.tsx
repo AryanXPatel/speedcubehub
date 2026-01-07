@@ -20,7 +20,7 @@ export function AnnouncementBar({ className }: AnnouncementBarProps) {
   return (
     <div
       className={cn(
-        "relative bg-[var(--neutral-900)] text-white py-2 px-4 overflow-hidden",
+        "relative bg-[var(--neutral-900)] text-white py-2 px-4 pe-10 overflow-hidden",
         className
       )}
     >

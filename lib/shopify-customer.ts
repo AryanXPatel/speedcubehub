@@ -145,7 +145,6 @@ const CUSTOMER_FRAGMENT = `
       }
     }
   }
-  ${CUSTOMER_ADDRESS_FRAGMENT}
   ${CUSTOMER_ORDER_FRAGMENT}
 `;
 

@@ -47,7 +47,6 @@ export function ShopPageContent({
     updateFilters,
     clearFilters,
     setCategory,
-    setSkillLevel,
     setPriceRange,
     toggleBrand,
     toggleInStock,
@@ -84,7 +83,6 @@ export function ShopPageContent({
               filterState={filterState}
               onCategoryChange={setCategory}
               onBrandToggle={toggleBrand}
-              onSkillChange={setSkillLevel}
               onPriceChange={setPriceRange}
               onInStockToggle={toggleInStock}
               onClearFilters={clearFilters}
@@ -105,7 +103,6 @@ export function ShopPageContent({
                   activeFilterCount={activeFilterCount}
                   onCategoryChange={setCategory}
                   onBrandToggle={toggleBrand}
-                  onSkillChange={setSkillLevel}
                   onPriceChange={setPriceRange}
                   onInStockToggle={toggleInStock}
                   onClearFilters={clearFilters}

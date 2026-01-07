@@ -276,7 +276,7 @@ export function shopifyToProduct(shopifyProduct: ShopifyProduct): Product {
 export async function getProducts(): Promise<Product[]> {
   if (isShopifyEnabled()) {
     try {
-      const shopifyProducts = await shopifyGetAllProducts(100);
+      const shopifyProducts = await shopifyGetAllProducts();
       return shopifyProducts.map(shopifyToProduct);
     } catch (error) {
       console.error("Failed to fetch from Shopify, using static data:", error);
@@ -296,12 +296,12 @@ export async function getHotDeals(): Promise<Product[]> {
 export async function getNewArrivals(): Promise<Product[]> {
   if (isShopifyEnabled()) {
     try {
-      const shopifyProducts = await shopifyGetProductsByTag("new-arrival", 20);
+      const shopifyProducts = await shopifyGetProductsByTag("new-arrival");
       if (shopifyProducts.length > 0) {
         return shopifyProducts.map(shopifyToProduct);
       }
       // Fallback: try "new" tag
-      const altProducts = await shopifyGetProductsByTag("new", 20);
+      const altProducts = await shopifyGetProductsByTag("new");
       if (altProducts.length > 0) {
         return altProducts.map(shopifyToProduct);
       }
@@ -316,12 +316,12 @@ export async function getNewArrivals(): Promise<Product[]> {
 export async function getBestSellers(): Promise<Product[]> {
   if (isShopifyEnabled()) {
     try {
-      const shopifyProducts = await shopifyGetProductsByTag("bestseller", 20);
+      const shopifyProducts = await shopifyGetProductsByTag("bestseller");
       if (shopifyProducts.length > 0) {
         return shopifyProducts.map(shopifyToProduct);
       }
       // Fallback: try collection
-      const collectionProducts = await shopifyGetProductsByCollection("best-sellers", 20);
+      const collectionProducts = await shopifyGetProductsByCollection("best-sellers");
       if (collectionProducts.length > 0) {
         return collectionProducts.map(shopifyToProduct);
       }
@@ -338,7 +338,7 @@ export async function getBestSellers(): Promise<Product[]> {
 export async function getFlagshipProducts(): Promise<Product[]> {
   if (isShopifyEnabled()) {
     try {
-      const shopifyProducts = await shopifyGetProductsByTag("flagship", 10);
+      const shopifyProducts = await shopifyGetProductsByTag("flagship");
       if (shopifyProducts.length > 0) {
         return shopifyProducts.map(shopifyToProduct);
       }
@@ -354,7 +354,7 @@ export async function getProductsByCategory(categorySlug: string): Promise<Produ
   if (isShopifyEnabled()) {
     try {
       // Try to get products from a collection matching the category
-      const collectionProducts = await shopifyGetProductsByCollection(categorySlug, 50);
+      const collectionProducts = await shopifyGetProductsByCollection(categorySlug);
       if (collectionProducts.length > 0) {
         return collectionProducts.map(shopifyToProduct);
       }
@@ -371,7 +371,7 @@ export async function getProductsByCollectionHandle(
 ): Promise<Product[]> {
   if (isShopifyEnabled()) {
     try {
-      const shopifyProducts = await shopifyGetProductsByCollection(collectionHandle, 100);
+      const shopifyProducts = await shopifyGetProductsByCollection(collectionHandle);
       if (shopifyProducts.length > 0) {
         return shopifyProducts.map(shopifyToProduct);
       }
@@ -389,7 +389,7 @@ export async function getProductsByBrand(brandSlug: string): Promise<Product[]> 
       const brandName = Object.entries(vendorToBrand).find(
         ([, slug]) => slug === brandSlug
       )?.[0] || brandSlug;
-      const shopifyProducts = await shopifySearchProducts(`vendor:${brandName}`, 50);
+      const shopifyProducts = await shopifySearchProducts(`vendor:${brandName}`, 100);
       return shopifyProducts.map(shopifyToProduct);
     } catch (error) {
       console.error("Failed to fetch brand products from Shopify:", error);
@@ -404,7 +404,7 @@ export async function getProductsBySkillLevel(
 ): Promise<Product[]> {
   if (isShopifyEnabled()) {
     try {
-      const shopifyProducts = await shopifyGetProductsByTag(level, 20);
+      const shopifyProducts = await shopifyGetProductsByTag(level);
       if (shopifyProducts.length > 0) {
         return shopifyProducts.map(shopifyToProduct);
       }

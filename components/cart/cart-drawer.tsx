@@ -53,7 +53,7 @@ export function CartDrawer() {
             </SheetTitle>
             <button
               onClick={closeCart}
-              className="rounded-full p-1.5 hover:bg-muted transition-colors"
+              className="rounded-full p-2.5 sm:p-1.5 hover:bg-muted transition-colors"
             >
               <svg className="size-5 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M18 6L6 18M6 6l12 12" />
@@ -135,10 +135,10 @@ export function CartDrawer() {
                 </Button>
               )}
 
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <Button
                   variant="outline"
-                  className="flex-1"
+                  className="flex-1 h-11 sm:h-10"
                   onClick={closeCart}
                   asChild
                 >
@@ -150,7 +150,7 @@ export function CartDrawer() {
                   variant="ghost"
                   size="icon"
                   onClick={clearCart}
-                  className="text-muted-foreground hover:text-destructive"
+                  className="size-11 sm:size-10 text-muted-foreground hover:text-destructive"
                   title="Clear cart"
                 >
                   <HugeiconsIcon icon={Delete02Icon} className="size-4" />

@@ -6,10 +6,11 @@ import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CategoryPageContent } from "@/components/category/category-page-content";
-import { fetchProducts } from "@/data/products";
+import { fetchProducts, fetchProductsByCollectionHandle } from "@/data/products";
 import { getCategoryBySlug, getAllCategorySlugs } from "@/data/categories";
 import { brands } from "@/data/brands";
 import type { ShopSearchParams } from "@/types/shop";
+import type { Product } from "@/types";
 import { getPriceRange, filterProducts } from "@/lib/shop-utils";
 
 // Force dynamic rendering to avoid prerendering issues with client components
@@ -99,11 +100,21 @@ export default async function CategoryPage({
     notFound();
   }
 
-  // Fetch all products
-  const allProducts = await fetchProducts();
+  // Attempt to fetch from Shopify collection first
+  let categoryProducts: Product[] = [];
+  let fromCollection = false;
 
-  // Filter products by category
-  const categoryProducts = filterProducts(allProducts, { category: slug });
+  // Try to fetch from Shopify collection matching category slug
+  categoryProducts = await fetchProductsByCollectionHandle(slug);
+  if (categoryProducts.length > 0) {
+    fromCollection = true;
+  }
+
+  // Fallback: If collection doesn't exist or is empty, fetch all and filter locally
+  if (categoryProducts.length === 0) {
+    const allProducts = await fetchProducts();
+    categoryProducts = filterProducts(allProducts, { category: slug });
+  }
 
   // Get price range from category products for the filter
   const priceRange = getPriceRange(categoryProducts);
@@ -125,6 +136,7 @@ export default async function CategoryPage({
             brands={brands}
             priceRange={priceRange}
             initialParams={urlParams}
+            fromCollection={fromCollection}
           />
         </Suspense>
       </main>

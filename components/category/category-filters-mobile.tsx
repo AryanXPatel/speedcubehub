@@ -25,9 +25,7 @@ interface CategoryFiltersMobileProps {
   priceRange: PriceRange;
   filterState: FilterState;
   activeFilterCount: number;
-  showSkillFilter: boolean;
   onBrandToggle: (brand: string) => void;
-  onSkillChange: (skill: FilterState["skill"]) => void;
   onPriceChange: (min: number | null, max: number | null) => void;
   onInStockToggle: () => void;
   onClearFilters: () => void;
@@ -38,23 +36,14 @@ export function CategoryFiltersMobile({
   priceRange,
   filterState,
   activeFilterCount,
-  showSkillFilter,
   onBrandToggle,
-  onSkillChange,
   onPriceChange,
   onInStockToggle,
   onClearFilters,
 }: CategoryFiltersMobileProps) {
   const t = useTranslations("category");
   const tShop = useTranslations("shop");
-  const tSkill = useTranslations("shop.skillLevels");
   const [open, setOpen] = useState(false);
-
-  const skillLevels: FilterState["skill"][] = [
-    "beginner",
-    "intermediate",
-    "competition",
-  ];
 
   const showClearButton = hasActiveCategoryFilters(filterState);
 
@@ -133,27 +122,6 @@ export function CategoryFiltersMobile({
               onChange={onPriceChange}
             />
           </FilterSection>
-
-          {/* Skill Level - Only for cube categories */}
-          {showSkillFilter && (
-            <FilterSection title={t("filterSections.skillLevel")}>
-              <div className="space-y-1">
-                <FilterOption
-                  label={tShop("allSkillLevels")}
-                  checked={!filterState.skill}
-                  onChange={() => onSkillChange(null)}
-                />
-                {skillLevels.map((skill) => (
-                  <FilterOption
-                    key={skill}
-                    label={tSkill(skill!)}
-                    checked={filterState.skill === skill}
-                    onChange={() => onSkillChange(skill)}
-                  />
-                ))}
-              </div>
-            </FilterSection>
-          )}
 
           {/* Availability */}
           <FilterSection title={t("filterSections.availability")}>
