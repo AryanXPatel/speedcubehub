@@ -373,6 +373,11 @@ export async function fetchFlagshipProducts(): Promise<Product[]> {
   return productService.getFlagshipProducts();
 }
 
+// Get hero products for homepage carousel (with Shopify fallback)
+export async function fetchHeroProducts(): Promise<Product[]> {
+  return productService.getHeroProducts();
+}
+
 // Get products by category (with Shopify fallback)
 export async function fetchProductsByCategory(categorySlug: string): Promise<Product[]> {
   return productService.getProductsByCategory(categorySlug);

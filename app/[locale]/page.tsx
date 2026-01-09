@@ -28,6 +28,7 @@ import {
   fetchNewArrivals,
   fetchBestSellers,
   fetchProducts,
+  fetchHeroProducts,
 } from "@/data/products";
 import { testimonials } from "@/data/testimonials";
 import {
@@ -50,11 +51,12 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   // Fetch data from Shopify (or fallback to static data)
-  const [hotDeals, newArrivals, bestSellers, products] = await Promise.all([
+  const [hotDeals, newArrivals, bestSellers, products, heroProducts] = await Promise.all([
     fetchHotDeals(),
     fetchNewArrivals(),
     fetchBestSellers(),
     fetchProducts(),
+    fetchHeroProducts(),
   ]);
 
   return (
@@ -68,7 +70,7 @@ export default async function HomePage({
       {/* Main Content */}
       <main className="flex-1">
         {/* Hero Carousel */}
-        <HeroCarousel slides={heroSlides} />
+        <HeroCarousel slides={heroSlides} products={heroProducts} />
 
         {/* Brand Logos Marquee */}
         <BrandMarquee brands={brands} />

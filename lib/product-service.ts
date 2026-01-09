@@ -286,52 +286,70 @@ export async function getProducts(): Promise<Product[]> {
   return staticProducts;
 }
 
-// Get hot deals (products with compare at price)
+// Get hot deals from "hot-deals" collection
 export async function getHotDeals(): Promise<Product[]> {
-  const products = await getProducts();
-  return products.filter((p) => p.originalPrice && p.originalPrice > p.price);
-}
-
-// Get new arrivals
-export async function getNewArrivals(): Promise<Product[]> {
   if (isShopifyEnabled()) {
     try {
-      const shopifyProducts = await shopifyGetProductsByTag("new-arrival");
+      const shopifyProducts = await shopifyGetProductsByCollection("hot-deals");
       if (shopifyProducts.length > 0) {
         return shopifyProducts.map(shopifyToProduct);
       }
-      // Fallback: try "new" tag
-      const altProducts = await shopifyGetProductsByTag("new");
-      if (altProducts.length > 0) {
-        return altProducts.map(shopifyToProduct);
+    } catch (error) {
+      console.error("Failed to fetch hot deals from Shopify:", error);
+    }
+  }
+  // Fallback: products with compare at price from static data
+  return staticProducts.filter((p) => p.originalPrice && p.originalPrice > p.price);
+}
+
+// Get new arrivals from "new-arrivals" collection
+export async function getNewArrivals(): Promise<Product[]> {
+  if (isShopifyEnabled()) {
+    try {
+      const shopifyProducts = await shopifyGetProductsByCollection("new-arrivals");
+      if (shopifyProducts.length > 0) {
+        return shopifyProducts.map(shopifyToProduct);
       }
     } catch (error) {
       console.error("Failed to fetch new arrivals from Shopify:", error);
     }
   }
+  // Fallback: products with NEW badge from static data
   return staticProducts.filter((p) => p.badges.includes("NEW"));
 }
 
-// Get best sellers
+// Get best sellers from "best-sellers" collection
 export async function getBestSellers(): Promise<Product[]> {
   if (isShopifyEnabled()) {
     try {
-      const shopifyProducts = await shopifyGetProductsByTag("bestseller");
+      const shopifyProducts = await shopifyGetProductsByCollection("best-sellers");
       if (shopifyProducts.length > 0) {
         return shopifyProducts.map(shopifyToProduct);
-      }
-      // Fallback: try collection
-      const collectionProducts = await shopifyGetProductsByCollection("best-sellers");
-      if (collectionProducts.length > 0) {
-        return collectionProducts.map(shopifyToProduct);
       }
     } catch (error) {
       console.error("Failed to fetch best sellers from Shopify:", error);
     }
   }
+  // Fallback: products with high review count from static data
   return staticProducts
     .filter((p) => p.reviewsCount > 100)
     .sort((a, b) => b.reviewsCount - a.reviewsCount);
+}
+
+// Get hero products from "hero-featured" collection for homepage hero carousel
+export async function getHeroProducts(): Promise<Product[]> {
+  if (isShopifyEnabled()) {
+    try {
+      const shopifyProducts = await shopifyGetProductsByCollection("hero-featured");
+      if (shopifyProducts.length > 0) {
+        return shopifyProducts.map(shopifyToProduct);
+      }
+    } catch (error) {
+      console.error("Failed to fetch hero products from Shopify:", error);
+    }
+  }
+  // Fallback: flagship products from static data
+  return staticProducts.filter((p) => p.isFlagship).slice(0, 3);
 }
 
 // Get flagship products

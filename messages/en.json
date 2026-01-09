@@ -194,26 +194,26 @@
     }
   },
   "whyGan": {
-    "eyebrow": "ENGINEERING EXCELLENCE",
-    "title": "Why GAN Cubes",
-    "description": "The technology that powers world records. Every GAN cube is precision-engineered for competition-level performance.",
-    "maglevSystem": {
-      "title": "MagLev System",
-      "description": "Magnetic levitation replaces springs. Zero friction, infinite smoothness.",
-      "stat": "0%",
-      "statLabel": "SPRING FRICTION"
+    "eyebrow": "THE SPEEDCUBEHUB DIFFERENCE",
+    "title": "Why Speed Cube Hub",
+    "description": "UAE's trusted destination for speedcubes. Fast delivery, genuine products, and expert support from real cubers.",
+    "TruckIcon": {
+      "title": "Fast UAE Delivery",
+      "description": "Same-day dispatch for Dubai orders before 2PM. Free delivery on orders over AED 150.",
+      "stat": "24H",
+      "statLabel": "AVG. DELIVERY"
     },
-    "gesElasticity": {
-      "title": "GES+ Elasticity",
-      "description": "4 elasticity levels. Customize tension to match your turning style.",
-      "stat": "24",
-      "statLabel": "CONFIGURATIONS"
+    "CheckmarkCircle01Icon": {
+      "title": "100% Genuine Products",
+      "description": "Official authorized dealer for GAN, MoYu, QiYi and all major brands. No fakes, ever.",
+      "stat": "50+",
+      "statLabel": "BRANDS AVAILABLE"
     },
-    "honeycombDesign": {
-      "title": "Honeycomb Design",
-      "description": "Advanced internal pattern distributes lubricant evenly for lasting performance.",
-      "stat": "3X",
-      "statLabel": "LONGER LUBE LIFE"
+    "CustomerService01Icon": {
+      "title": "Expert WhatsApp Support",
+      "description": "Get cube recommendations, solve issues, and track orders via WhatsApp. Real cubers helping cubers.",
+      "stat": "5000+",
+      "statLabel": "CUBERS SERVED"
     }
   },
   "collections": {

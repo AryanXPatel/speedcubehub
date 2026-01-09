@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowLeft01Icon, ArrowRight01Icon, ShoppingCart01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import type { HeroSlide } from "@/types";
+import type { HeroSlide, Product } from "@/types";
 import { cn } from "@/lib/utils";
 import { formatPrice } from "@/lib/format";
 import { Button } from "@/components/ui/button";
@@ -14,13 +14,36 @@ import { Badge } from "@/components/ui/badge";
 
 interface HeroCarouselProps {
   slides: HeroSlide[];
+  products?: Product[];
   autoPlay?: boolean;
   interval?: number;
   className?: string;
 }
 
+// Convert Product to HeroSlide format
+function productToSlide(product: Product): HeroSlide {
+  // Generate badge from product badges or brand
+  const badge = product.badges?.[0] || (product.isFlagship ? "FLAGSHIP" : undefined);
+
+  return {
+    id: product.id,
+    badge: badge,
+    stockBadge: product.inStock ? "In Stock" : undefined,
+    title: product.name.split(" ").slice(0, 2).join(" ").toUpperCase(),
+    subtitle: product.name.split(" ").slice(2).join(" ") || product.brand?.toUpperCase() || "",
+    description: product.description || `Experience the exceptional quality of ${product.name}. Perfect for speedcubing enthusiasts.`,
+    image: product.image,
+    specs: product.specs,
+    price: product.price,
+    currency: product.currency || "AED",
+    ctaPrimary: { label: "Shop Now", href: `/products/${product.slug}` },
+    ctaSecondary: { label: "Learn More", href: `/products/${product.slug}` },
+  };
+}
+
 export function HeroCarousel({
   slides,
+  products,
   autoPlay = true,
   interval = 6000,
   className,
@@ -31,19 +54,27 @@ export function HeroCarousel({
   const t = useTranslations("hero");
   const tCommon = useTranslations("common");
 
+  // Use products if available, otherwise fall back to static slides
+  const displaySlides = useMemo(() => {
+    if (products && products.length > 0) {
+      return products.map(productToSlide);
+    }
+    return slides;
+  }, [products, slides]);
+
   const nextSlide = useCallback(() => {
     setIsTransitioning(true);
     setTimeout(() => {
-      setCurrentIndex((prev) => (prev + 1) % slides.length);
+      setCurrentIndex((prev) => (prev + 1) % displaySlides.length);
       setProgress(0);
       setIsTransitioning(false);
     }, 150);
-  }, [slides.length]);
+  }, [displaySlides.length]);
 
   const prevSlide = () => {
     setIsTransitioning(true);
     setTimeout(() => {
-      setCurrentIndex((prev) => (prev - 1 + slides.length) % slides.length);
+      setCurrentIndex((prev) => (prev - 1 + displaySlides.length) % displaySlides.length);
       setProgress(0);
       setIsTransitioning(false);
     }, 150);
@@ -75,7 +106,7 @@ export function HeroCarousel({
     return () => clearInterval(progressInterval);
   }, [autoPlay, interval, nextSlide]);
 
-  const currentSlide = slides[currentIndex];
+  const currentSlide = displaySlides[currentIndex];
 
   return (
     <section className={cn("relative overflow-hidden bg-white", className)}>
@@ -214,18 +245,6 @@ export function HeroCarousel({
                 />
               </div>
 
-              {/* Stats Card - Clean style */}
-              <div className="absolute top-6 end-0 bg-white rounded-xl shadow-lg shadow-black/5 p-3 hidden md:block border border-[var(--neutral-100)]">
-                <p className="text-eyebrow text-[var(--neutral-400)] mb-0.5">
-                  {t("precision")}
-                </p>
-                <p className="text-xl font-bold text-[var(--neutral-900)]">
-                  0.001s
-                </p>
-                <p className="text-[10px] text-[var(--neutral-500)]">
-                  {t("trackingAccuracy")}
-                </p>
-              </div>
             </div>
           </div>
         </div>
@@ -243,7 +262,7 @@ export function HeroCarousel({
 
           {/* Slide indicators */}
           <div className="flex items-center gap-2">
-            {slides.map((_, index) => (
+            {displaySlides.map((_, index) => (
               <button
                 key={index}
                 onClick={() => goToSlide(index)}

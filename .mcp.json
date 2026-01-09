@@ -1,16 +1,15 @@
 {
   "mcpServers": {
     "shadcn": {
-      "command": "cmd",
-      "args": [
-        "/c",
-        "npx",
-        "shadcn@latest",
-        "mcp"
-      ]
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"]
     },
     "serena": {
-      "command": "C:\\Users\\AP\\.local\\bin\\uvx.exe",
+      "command": "uvx",
       "args": [
         "--from",
         "git+https://github.com/oraios/serena",
@@ -19,8 +18,8 @@
       ]
     },
     "shopify-dev-mcp": {
-      "command": "cmd",
-      "args": ["/k", "npx", "-y", "@shopify/dev-mcp@latest"]
+      "command": "npx",
+      "args": ["-y", "@shopify/dev-mcp@latest"]
     }
   }
 }

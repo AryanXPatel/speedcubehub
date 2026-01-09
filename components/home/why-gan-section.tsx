@@ -2,9 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import {
-  Magnet01Icon,
-  Settings01Icon,
-  HexagonIcon,
+  TruckIcon,
+  CheckmarkCircle01Icon,
+  CustomerService01Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Feature } from "@/types";
@@ -16,40 +16,33 @@ interface WhyGanSectionProps {
   className?: string;
 }
 
-const iconMap: Record<string, typeof Magnet01Icon> = {
-  Magnet01Icon,
-  Settings01Icon,
-  Honeycomb01Icon: HexagonIcon,
+const iconMap: Record<string, typeof TruckIcon> = {
+  TruckIcon,
+  CheckmarkCircle01Icon,
+  CustomerService01Icon,
 };
 
 export function WhyGanSection({ features, className }: WhyGanSectionProps) {
   const t = useTranslations("whyGan");
 
-  // Feature translation keys mapped by icon name
-  const featureTranslations: Record<string, { title: string; description: string; stat: string; statLabel: string }> = {
-    Magnet01Icon: {
-      title: t("maglevSystem.title"),
-      description: t("maglevSystem.description"),
-      stat: t("maglevSystem.stat"),
-      statLabel: t("maglevSystem.statLabel"),
-    },
-    Settings01Icon: {
-      title: t("gesElasticity.title"),
-      description: t("gesElasticity.description"),
-      stat: t("gesElasticity.stat"),
-      statLabel: t("gesElasticity.statLabel"),
-    },
-    Honeycomb01Icon: {
-      title: t("honeycombDesign.title"),
-      description: t("honeycombDesign.description"),
-      stat: t("honeycombDesign.stat"),
-      statLabel: t("honeycombDesign.statLabel"),
-    },
-  };
-
   const getTranslatedFeature = (feature: Feature) => {
-    const translations = featureTranslations[feature.icon];
-    return translations || { title: feature.title, description: feature.description, stat: feature.stat, statLabel: feature.statLabel };
+    // Use icon name as translation key
+    const iconKey = feature.icon;
+    try {
+      return {
+        title: t(`${iconKey}.title`),
+        description: t(`${iconKey}.description`),
+        stat: t(`${iconKey}.stat`),
+        statLabel: t(`${iconKey}.statLabel`),
+      };
+    } catch {
+      return {
+        title: feature.title,
+        description: feature.description,
+        stat: feature.stat,
+        statLabel: feature.statLabel,
+      };
+    }
   };
 
   return (
@@ -64,7 +57,7 @@ export function WhyGanSection({ features, className }: WhyGanSectionProps) {
 
         <div className="grid md:grid-cols-3 gap-5 md:gap-6 max-w-5xl mx-auto">
           {features.map((feature, index) => {
-            const IconComponent = iconMap[feature.icon] || Settings01Icon;
+            const IconComponent = iconMap[feature.icon] || TruckIcon;
             const translated = getTranslatedFeature(feature);
 
             return (

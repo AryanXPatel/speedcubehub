@@ -13,66 +13,37 @@ npm run lint     # Run ESLint
 
 ## Architecture
 
-Next.js 16 e-commerce site for SpeedCubeHub, a UAE-based speedcube retailer. Uses App Router with React 19, Tailwind CSS 4, and headless Shopify.
+This is a Next.js 16 e-commerce homepage for SpeedCubeHub, a UAE-based speedcube retailer. Uses the App Router with React 19 and Tailwind CSS 4.
 
 ### Project Structure
 
-- **app/[locale]/** - App Router pages with i18n (en, ar)
-- **components/** - React components by feature:
-  - `ui/` - shadcn/ui components (base-nova style, hugeicons)
-  - `home/` - Homepage sections
-  - `products/` - Product cards and display
-  - `cart/` - Shopping cart drawer
+- **app/** - Next.js App Router pages and layouts
+- **components/** - React components organized by feature:
+  - `ui/` - shadcn/ui base components (base-nova style with hugeicons)
+  - `home/` - Homepage sections (hero, deals, testimonials, etc.)
+  - `products/` - Product card and related components
   - `layout/` - Header, footer, navigation
-  - `shared/` - Reusable components
-- **data/** - Static data (products, brands, categories, testimonials)
-- **types/** - TypeScript interfaces (Product, Category, Brand, etc.)
-- **lib/** - Utilities and business logic:
-  - `utils.ts` - `cn()` for classnames
-  - `constants.ts` - Design system colors
-  - `shopify.ts` - Storefront API client
-  - `shopify-customer.ts` - Customer account API
-  - `product-service.ts` - Product filtering/sorting
-  - `stores/` - Zustand state (cart, auth, wishlist)
-  - `hooks/` - Custom React hooks
-- **messages/** - Translation files (en.json, ar.json)
+  - `shared/` - Reusable components (ratings, timers, section headers)
+- **data/** - Static data files (products, brands, categories, testimonials, site-data)
+- **types/** - TypeScript interfaces for Product, Category, Brand, Testimonial, etc.
+- **lib/** - Utilities (`cn` for classnames), formatting helpers, constants (colors, config)
 
 ### Key Patterns
 
-- shadcn/ui with base-nova style and hugeicons
-- CSS variables for theming (oklch colors) in `app/globals.css`
-- Type imports from `@/types` for domain models
+- shadcn/ui with base-nova style and hugeicons icon library
+- CSS variables for theming (oklch colors) defined in `app/globals.css`
+- Type imports from `@/types` for all domain models
+- Data fetching functions in `data/products.ts` (getHotDeals, getNewArrivals, etc.)
 - Path aliases: `@/*` maps to root directory
-- Server Components by default; client components marked with "use client"
 
 ### Styling
 
-Tailwind CSS 4 with:
-- CSS custom properties (--primary, --secondary, etc.)
-- Custom animations in globals.css (marquee, fade-in-up, pulse-badge)
+Uses Tailwind CSS 4 with:
+- CSS custom properties for colors (--primary, --secondary, etc.)
+- Custom animations defined in globals.css (marquee, fade-in-up, pulse-badge)
 - Dark mode via `.dark` class variant
-
-### Internationalization
-
-- **Locales**: English (en) and Arabic (ar with RTL)
-- **Framework**: next-intl
-- **Currency**: AED (en-AE, ar-AE locales)
-- **Usage**: `useTranslations()` hook, messages in `messages/` folder
-
-### State Management
-
-Zustand stores in `lib/stores/`:
-- `cart-store.ts` - Shopping cart with Shopify sync (cookies persist cart ID)
-- `auth-store.ts` - User authentication state
-- `wishlist-store.ts` - Product wishlist
-
-### Shopify Integration
-
-Headless Shopify setup:
-- `lib/shopify.ts` - Storefront API: `createCart()`, `addToCart()`, `updateCartLines()`, `removeFromCart()`
-- Products have `variantId` and `shopifyId` fields for cart operations
-- Remote images allowed from `cdn.shopify.com` and `images.unsplash.com`
 
 ## Reference Directories
 
 The `v1/` and `v2/` folders contain design mockup images for reference.
+

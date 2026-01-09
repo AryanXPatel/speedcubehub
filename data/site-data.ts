@@ -53,25 +53,25 @@ export const stats: Stat[] = [
 
 export const ganFeatures: Feature[] = [
   {
-    icon: "Magnet01Icon",
-    title: "MagLev System",
-    description: "Magnetic levitation replaces springs. Zero friction, infinite smoothness.",
-    stat: "0%",
-    statLabel: "SPRING FRICTION",
+    icon: "TruckIcon",
+    title: "Fast UAE Delivery",
+    description: "Same-day dispatch for Dubai orders before 2PM. Free delivery on orders over AED 150.",
+    stat: "24H",
+    statLabel: "AVG. DELIVERY",
   },
   {
-    icon: "Settings01Icon",
-    title: "GES+ Elasticity",
-    description: "4 elasticity levels. Customize tension to match your turning style.",
-    stat: "24",
-    statLabel: "CONFIGURATIONS",
+    icon: "CheckmarkCircle01Icon",
+    title: "100% Genuine Products",
+    description: "Official authorized dealer for GAN, MoYu, QiYi and all major brands. No fakes, ever.",
+    stat: "50+",
+    statLabel: "BRANDS AVAILABLE",
   },
   {
-    icon: "Honeycomb01Icon",
-    title: "Honeycomb Design",
-    description: "Advanced internal pattern distributes lubricant evenly for lasting performance.",
-    stat: "3X",
-    statLabel: "LONGER LUBE LIFE",
+    icon: "CustomerService01Icon",
+    title: "Expert WhatsApp Support",
+    description: "Get cube recommendations, solve issues, and track orders via WhatsApp. Real cubers helping cubers.",
+    stat: "5000+",
+    statLabel: "CUBERS SERVED",
   },
 ];
 

@@ -9,6 +9,8 @@ import {
   WifiIcon,
   RepairIcon,
   ArrowRight01Icon,
+  PackageIcon,
+  PuzzleIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Category } from "@/types";
@@ -25,6 +27,8 @@ const iconMap: Record<string, typeof GridIcon> = {
   CubeIcon,
   WifiIcon,
   RepairIcon,
+  PackageIcon,
+  PuzzleIcon,
 };
 
 export function ShopByCategorySection({
@@ -45,7 +49,7 @@ export function ShopByCategorySection({
         />
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
-          {categories.slice(0, 4).map((category, index) => {
+          {categories.map((category, index) => {
             const IconComponent = iconMap[category.icon] || GridIcon;
 
             return (
