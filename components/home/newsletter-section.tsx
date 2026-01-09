@@ -7,6 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
 
 interface NewsletterSectionProps {
   discountPercent?: number;
@@ -20,6 +21,7 @@ export function NewsletterSection({
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const t = useTranslations("newsletter");
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -27,10 +29,33 @@ export function NewsletterSection({
     if (!email) return;
 
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    setEmail("");
+    setError(null);
+
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to subscribe");
+      }
+
+      setIsSubmitted(true);
+      setEmail("");
+      toast.success("Successfully subscribed!");
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : "Failed to subscribe";
+      setError(errorMessage);
+      toast.error(errorMessage);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -108,6 +133,11 @@ export function NewsletterSection({
                 {isSubmitting ? t("subscribing") : t("subscribe")}
               </Button>
             </form>
+          )}
+
+          {/* Error message */}
+          {error && !isSubmitted && (
+            <p className="text-sm text-red-600 mt-3">{error}</p>
           )}
 
           {/* Disclaimer */}

@@ -108,6 +108,7 @@ export const useCartStore = create<CartState>()(
             const existingCart = await getCart(storedCartId);
 
             if (existingCart) {
+              // Cart is valid and has items
               set({
                 cart: existingCart,
                 cartId: existingCart.id,
@@ -127,13 +128,20 @@ export const useCartStore = create<CartState>()(
               }
 
               return;
+            } else {
+              // Cart no longer exists on Shopify (expired or deleted)
+              console.log("[Cart] Stored cart no longer exists, clearing...");
+              clearCartIdCookie();
+              set({ isLoading: false, isInitialized: true, cart: null, cartId: null });
+              return;
             }
           } catch (error) {
+            // Network or API error - clear the invalid cart ID to prevent repeated failures
             console.error("Failed to load existing cart:", error);
+            clearCartIdCookie();
+            set({ isLoading: false, isInitialized: true, cart: null, cartId: null });
+            return;
           }
-
-          // Clear invalid cart ID
-          clearCartIdCookie();
         }
 
         set({ isLoading: false, isInitialized: true, cart: null, cartId: null });
@@ -160,18 +168,50 @@ export const useCartStore = create<CartState>()(
             set({ cartId, cart });
           }
 
-          // Add item to cart
-          const updatedCart = await addToCart(cartId, [
-            { merchandiseId: variantId, quantity },
-          ]);
+          // Try to add item to cart
+          try {
+            const updatedCart = await addToCart(cartId, [
+              { merchandiseId: variantId, quantity },
+            ]);
 
-          set({
-            cart: updatedCart,
-            isAddingItem: null,
-            isOpen: true, // Open cart drawer on add
-          });
+            set({
+              cart: updatedCart,
+              isAddingItem: null,
+              isOpen: true, // Open cart drawer on add
+            });
 
-          return { success: true };
+            return { success: true };
+          } catch (addError) {
+            // If add fails, cart might be invalid - try to create a new one
+            const errorMessage = addError instanceof Error ? addError.message : "";
+
+            // Check if it's a cart-not-found type error
+            if (errorMessage.includes("Cart") || errorMessage.includes("cart") || errorMessage.includes("not found")) {
+              console.log("[Cart] Cart may be invalid, creating new cart...");
+              clearCartIdCookie();
+
+              // Create new cart and try again
+              const newCart = await createCart();
+              cartId = newCart.id;
+              saveCartIdToCookies(cartId);
+
+              const updatedCart = await addToCart(cartId, [
+                { merchandiseId: variantId, quantity },
+              ]);
+
+              set({
+                cart: updatedCart,
+                cartId,
+                isAddingItem: null,
+                isOpen: true,
+              });
+
+              return { success: true };
+            }
+
+            // Re-throw other errors
+            throw addError;
+          }
         } catch (error) {
           const errorMessage = error instanceof Error ? error.message : "Failed to add item";
           set({ isAddingItem: null, error: errorMessage });
