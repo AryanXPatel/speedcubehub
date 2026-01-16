@@ -38,7 +38,7 @@ export function LanguageSwitcher({
         <DropdownMenuTrigger
           className={cn(
             "inline-flex items-center justify-center rounded-lg w-11 h-11 sm:w-10 sm:h-10",
-            "hover:bg-[var(--neutral-100)] dark:hover:bg-white/10",
+            "hover:bg-primary/20",
             "transition-colors duration-200",
             "outline-none focus-visible:ring-2 focus-visible:ring-[var(--burgundy-500)]",
             className
@@ -75,7 +75,7 @@ export function LanguageSwitcher({
       <DropdownMenuTrigger
         className={cn(
           "inline-flex items-center gap-1.5 px-3 py-2 rounded-lg",
-          "hover:bg-[var(--neutral-100)] dark:hover:bg-white/10",
+          "hover:bg-primary/20",
           "transition-colors duration-200",
           "outline-none focus-visible:ring-2 focus-visible:ring-[var(--burgundy-500)]",
           className

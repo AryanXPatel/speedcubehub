@@ -149,11 +149,11 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
       {/* Dialog */}
       <div className="fixed left-1/2 top-[15%] z-50 w-full max-w-2xl -translate-x-1/2 px-4">
         <div
-          className="bg-white dark:bg-[var(--neutral-900)] rounded-2xl shadow-2xl border border-[var(--neutral-200)] dark:border-white/10 overflow-hidden"
+          className="bg-card rounded-2xl shadow-2xl border border-primary/20 overflow-hidden"
           onKeyDown={handleKeyDown}
         >
           {/* Search Input */}
-          <div className="relative border-b border-[var(--neutral-200)] dark:border-white/10">
+          <div className="relative border-b border-primary/20">
             <HugeiconsIcon
               icon={Search01Icon}
               className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--neutral-400)]"
@@ -169,7 +169,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
             {query && (
               <button
                 onClick={() => setQuery("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 p-1 hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 rounded-full transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 p-1 hover:bg-primary/20 rounded-full transition-colors"
               >
                 <HugeiconsIcon icon={Cancel01Icon} className="w-4 h-4 text-[var(--neutral-400)]" />
               </button>
@@ -201,12 +201,12 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                       className={cn(
                         "w-full flex items-center gap-4 p-3 rounded-xl transition-colors text-left",
                         selectedIndex === index
-                          ? "bg-[var(--burgundy-50)] dark:bg-[var(--burgundy-900)]/20"
-                          : "hover:bg-[var(--neutral-50)] dark:hover:bg-white/5"
+                          ? "bg-[var(--burgundy-900)]/20"
+                          : "hover:bg-primary/10"
                       )}
                     >
                       {/* Product Image */}
-                      <div className="w-14 h-14 rounded-lg bg-[var(--neutral-100)] dark:bg-white/10 overflow-hidden shrink-0">
+                      <div className="w-14 h-14 rounded-lg bg-primary/20 overflow-hidden shrink-0">
                         <Image
                           src={product.image}
                           alt={product.name}
@@ -218,7 +218,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
 
                       {/* Product Info */}
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-medium text-[var(--neutral-900)] dark:text-white truncate">
+                        <h4 className="font-medium text-white truncate">
                           {product.name}
                         </h4>
                         <div className="flex items-center gap-2 mt-1">
@@ -250,7 +250,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                   <Link
                     href={`/shop?search=${encodeURIComponent(query)}`}
                     onClick={() => onOpenChange(false)}
-                    className="flex items-center justify-center gap-2 p-3 mt-2 text-sm font-medium text-[var(--burgundy-600)] hover:bg-[var(--burgundy-50)] dark:hover:bg-[var(--burgundy-900)]/20 rounded-xl transition-colors"
+                    className="flex items-center justify-center gap-2 p-3 mt-2 text-sm font-medium text-[var(--burgundy-600)] hover:bg-[var(--burgundy-900)]/20 rounded-xl transition-colors"
                   >
                     View all results for &quot;{query}&quot;
                     <HugeiconsIcon icon={ArrowRight01Icon} className="w-4 h-4" />
@@ -283,11 +283,11 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                       className={cn(
                         "flex items-center gap-2 p-3 rounded-xl transition-colors text-left",
                         selectedIndex === index
-                          ? "bg-[var(--burgundy-50)] dark:bg-[var(--burgundy-900)]/20"
-                          : "hover:bg-[var(--neutral-50)] dark:hover:bg-white/5"
+                          ? "bg-[var(--burgundy-900)]/20"
+                          : "hover:bg-primary/10"
                       )}
                     >
-                      <span className="text-sm font-medium text-[var(--neutral-700)] dark:text-[var(--neutral-300)]">
+                      <span className="text-sm font-medium text-[var(--neutral-300)]">
                         {link.label}
                       </span>
                     </button>
@@ -298,19 +298,19 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
           </div>
 
           {/* Footer - hidden on mobile (touch devices don't use keyboard shortcuts) */}
-          <div className="border-t border-[var(--neutral-200)] dark:border-white/10 px-4 py-3 hidden sm:flex items-center justify-between text-xs text-[var(--neutral-400)]">
+          <div className="border-t border-primary/20 px-4 py-3 hidden sm:flex items-center justify-between text-xs text-[var(--neutral-400)]">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 py-0.5 bg-[var(--neutral-100)] dark:bg-white/10 rounded text-[10px] font-mono">↑</kbd>
-                <kbd className="px-1.5 py-0.5 bg-[var(--neutral-100)] dark:bg-white/10 rounded text-[10px] font-mono">↓</kbd>
+                <kbd className="px-1.5 py-0.5 bg-primary/20 rounded text-[10px] font-mono">↑</kbd>
+                <kbd className="px-1.5 py-0.5 bg-primary/20 rounded text-[10px] font-mono">↓</kbd>
                 to navigate
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 py-0.5 bg-[var(--neutral-100)] dark:bg-white/10 rounded text-[10px] font-mono">↵</kbd>
+                <kbd className="px-1.5 py-0.5 bg-primary/20 rounded text-[10px] font-mono">↵</kbd>
                 to select
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 py-0.5 bg-[var(--neutral-100)] dark:bg-white/10 rounded text-[10px] font-mono">esc</kbd>
+                <kbd className="px-1.5 py-0.5 bg-primary/20 rounded text-[10px] font-mono">esc</kbd>
                 to close
               </span>
             </div>
