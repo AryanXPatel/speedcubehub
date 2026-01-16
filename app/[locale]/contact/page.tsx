@@ -91,7 +91,7 @@ export default function ContactPage() {
 
                   <div className="space-y-5">
                     <a
-                      href="https://wa.me/+97150XXXXXXX"
+                      href="https://wa.me/+971569100882"
                       className="flex items-start gap-4 group"
                     >
                       <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center shrink-0">
@@ -101,7 +101,7 @@ export default function ContactPage() {
                         <div className="font-medium text-[var(--neutral-900)] group-hover:text-[var(--burgundy-600)] transition-colors">
                           WhatsApp (Fastest)
                         </div>
-                        <div className="text-sm text-[var(--neutral-500)]">+971 50 XXX XXXX</div>
+                        <div className="text-sm text-[var(--neutral-500)]">+971 56 910 0882</div>
                       </div>
                     </a>
 
@@ -121,7 +121,7 @@ export default function ContactPage() {
                     </a>
 
                     <a
-                      href="tel:+97150XXXXXXX"
+                      href="tel:+971569100882"
                       className="flex items-start gap-4 group"
                     >
                       <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center shrink-0">
@@ -131,7 +131,7 @@ export default function ContactPage() {
                         <div className="font-medium text-[var(--neutral-900)] group-hover:text-[var(--burgundy-600)] transition-colors">
                           Phone
                         </div>
-                        <div className="text-sm text-[var(--neutral-500)]">+971 50 XXX XXXX</div>
+                        <div className="text-sm text-[var(--neutral-500)]">+971 56 910 0882</div>
                       </div>
                     </a>
 

@@ -43,7 +43,11 @@ Uses Tailwind CSS 4 with:
 - Custom animations defined in globals.css (marquee, fade-in-up, pulse-badge)
 - Dark mode via `.dark` class variant
 
-## Reference Directories
+## Never
+Never Give Attributioin to claude when commiting 
 
-The `v1/` and `v2/` folders contain design mockup images for reference.
+## Always Do these
+
+Always Use Claude Opus Subagents only.
+Invoke frontend design plugin whenever working with frontend.
 

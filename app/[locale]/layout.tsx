@@ -126,6 +126,7 @@ export default async function LocaleLayout({
       dir={dir}
       className={`${plusJakarta.variable} ${inter.variable} ${notoArabic.variable} ${geistMono.variable}`}
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
     >
       <head>
         {/* hreflang tags for SEO */}

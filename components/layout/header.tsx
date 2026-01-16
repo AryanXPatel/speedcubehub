@@ -130,7 +130,8 @@ export function Header({ className }: HeaderProps) {
                 alt="SpeedCubeHub"
                 width={120}
                 height={36}
-                className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                style={{ width: 'auto', height: 36 }}
                 priority
               />
             </div>

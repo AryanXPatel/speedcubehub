@@ -124,8 +124,8 @@ export const heroSlides: HeroSlide[] = [
     ],
     price: 225,
     currency: "AED",
-    ctaPrimary: { label: "ADD TO CART", href: "/product/gan-356-i3" },
-    ctaSecondary: { label: "LEARN MORE", href: "/product/gan-356-i3" },
+    ctaPrimary: { label: "ADD TO CART", href: "/product/gan-356-i3-bluetooth" },
+    ctaSecondary: { label: "LEARN MORE", href: "/product/gan-356-i3-bluetooth" },
   },
   {
     id: "gan-14-maglev",
@@ -185,5 +185,5 @@ export const featuredProduct: FeaturedProduct = {
   description: "Outstanding performance with the latest magnetic positioning system. Enhanced durability and ultra-smooth turning mechanism for speedcubing enthusiasts of all levels.",
   image: cubeImg1,
   ctaLabel: "ORDER NOW",
-  ctaHref: "/product/gan-356-m-e",
+  ctaHref: "/product/gan-356-m-standard",
 };

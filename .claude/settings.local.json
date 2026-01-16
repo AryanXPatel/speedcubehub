@@ -25,7 +25,8 @@
       "mcp__chrome-devtools__click",
       "mcp__chrome-devtools__press_key",
       "Skill(google-ai-mode)",
-      "Bash(python3 scripts/run.py:*)"
+      "Bash(python3 scripts/run.py:*)",
+      "mcp__chrome-devtools__evaluate_script"
     ]
   },
   "enabledMcpjsonServers": [

@@ -36,8 +36,8 @@ function productToSlide(product: Product): HeroSlide {
     specs: product.specs,
     price: product.price,
     currency: product.currency || "AED",
-    ctaPrimary: { label: "Shop Now", href: `/products/${product.slug}` },
-    ctaSecondary: { label: "Learn More", href: `/products/${product.slug}` },
+    ctaPrimary: { label: "Shop Now", href: `/product/${product.slug}` },
+    ctaSecondary: { label: "Learn More", href: `/product/${product.slug}` },
   };
 }
 
