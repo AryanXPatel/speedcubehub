@@ -77,10 +77,10 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="left"
-        className="w-[300px] sm:w-[350px] p-0 bg-white dark:bg-[var(--neutral-950)] border-e border-[var(--neutral-200)] dark:border-white/10"
+        className="w-[300px] sm:w-[350px] p-0 bg-card border-e border-primary/20"
       >
-        <SheetHeader className="p-4 border-b border-[var(--neutral-100)] dark:border-white/10">
-          <SheetTitle className="text-lg font-bold text-[var(--neutral-900)] dark:text-white">
+        <SheetHeader className="p-4 border-b border-primary/20">
+          <SheetTitle className="text-lg font-bold text-white">
             {t("menu")}
           </SheetTitle>
         </SheetHeader>
@@ -90,7 +90,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
             <div
               key={item.href}
               className={cn(
-                "border-b border-[var(--neutral-100)] dark:border-white/10",
+                "border-b border-primary/20",
                 "animate-fade-in-up",
               )}
               style={{ animationDelay: `${index * 50}ms` }}
@@ -101,10 +101,10 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                     onClick={() => toggleExpanded(item.href)}
                     className={cn(
                       "flex items-center justify-between w-full py-3.5 text-start font-medium",
-                      "text-[var(--neutral-700)] dark:text-[var(--neutral-300)]",
-                      "hover:text-[var(--neutral-900)] dark:hover:text-white",
+                      "text-[var(--neutral-300)]",
+                      "hover:text-white",
                       "transition-colors duration-200",
-                      item.featured && "text-[var(--burgundy-600)] dark:text-[var(--burgundy-400)]"
+                      item.featured && "text-[var(--burgundy-400)]"
                     )}
                   >
                     {getNavLabel(item.label)}
@@ -131,9 +131,9 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                           href={child.href}
                           className={cn(
                             "block py-2.5 px-3 text-sm rounded-lg",
-                            "text-[var(--neutral-500)] dark:text-[var(--neutral-400)]",
-                            "hover:text-[var(--neutral-900)] dark:hover:text-white",
-                            "hover:bg-[var(--neutral-100)] dark:hover:bg-white/10",
+                            "text-[var(--neutral-400)]",
+                            "hover:text-white",
+                            "hover:bg-primary/20",
                             "transition-all duration-200"
                           )}
                           onClick={() => onOpenChange(false)}
@@ -149,10 +149,10 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                   href={item.href}
                   className={cn(
                     "block py-3.5 font-medium",
-                    "text-[var(--neutral-700)] dark:text-[var(--neutral-300)]",
-                    "hover:text-[var(--neutral-900)] dark:hover:text-white",
+                    "text-[var(--neutral-300)]",
+                    "hover:text-white",
                     "transition-colors duration-200",
-                    item.featured && "text-[var(--burgundy-600)] dark:text-[var(--burgundy-400)]"
+                    item.featured && "text-[var(--burgundy-400)]"
                   )}
                   onClick={() => onOpenChange(false)}
                 >
@@ -164,18 +164,18 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
         </nav>
 
         {/* Account Section */}
-        <div className="px-4 py-3 border-t border-[var(--neutral-100)] dark:border-white/10">
+        <div className="px-4 py-3 border-t border-primary/20">
           {isAuthenticated ? (
             <div className="space-y-2">
               {/* User Info */}
               <div className="flex items-center gap-3 py-2">
-                <div className="w-10 h-10 rounded-full bg-[var(--burgundy-100)] dark:bg-[var(--burgundy-900)] flex items-center justify-center">
-                  <span className="text-sm font-semibold text-[var(--burgundy-600)] dark:text-[var(--burgundy-400)]">
+                <div className="w-10 h-10 rounded-full bg-[var(--burgundy-900)] flex items-center justify-center">
+                  <span className="text-sm font-semibold text-[var(--burgundy-400)]">
                     {customer?.firstName?.[0] || customer?.email?.[0]?.toUpperCase() || "U"}
                   </span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-[var(--neutral-900)] dark:text-white truncate">
+                  <p className="text-sm font-medium text-white truncate">
                     {customer?.firstName || "User"}
                   </p>
                   <p className="text-xs text-[var(--neutral-500)] truncate">
@@ -189,8 +189,8 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                 href="/wishlist"
                 className={cn(
                   "flex items-center gap-3 py-2.5 px-3 rounded-lg",
-                  "text-[var(--neutral-600)] dark:text-[var(--neutral-400)]",
-                  "hover:bg-[var(--neutral-100)] dark:hover:bg-white/10",
+                  "text-[var(--neutral-400)]",
+                  "hover:bg-primary/20",
                   "transition-all duration-200"
                 )}
                 onClick={() => onOpenChange(false)}
@@ -198,7 +198,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                 <HugeiconsIcon icon={FavouriteIcon} className="w-5 h-5" />
                 <span className="text-sm font-medium">{t("wishlist")}</span>
                 {wishlistCount > 0 && (
-                  <span className="ms-auto px-2 py-0.5 text-xs font-medium bg-[var(--burgundy-100)] text-[var(--burgundy-600)] dark:bg-[var(--burgundy-900)] dark:text-[var(--burgundy-400)] rounded-full">
+                  <span className="ms-auto px-2 py-0.5 text-xs font-medium bg-[var(--burgundy-900)] text-[var(--burgundy-400)] rounded-full">
                     {wishlistCount}
                   </span>
                 )}
@@ -212,8 +212,8 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                 }}
                 className={cn(
                   "flex items-center gap-3 w-full py-2.5 px-3 rounded-lg",
-                  "text-[var(--neutral-600)] dark:text-[var(--neutral-400)]",
-                  "hover:bg-[var(--neutral-100)] dark:hover:bg-white/10",
+                  "text-[var(--neutral-400)]",
+                  "hover:bg-primary/20",
                   "transition-all duration-200"
                 )}
               >
@@ -229,8 +229,8 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
               }}
               className={cn(
                 "flex items-center gap-3 w-full py-2.5 px-3 rounded-lg",
-                "text-[var(--neutral-700)] dark:text-[var(--neutral-300)]",
-                "hover:bg-[var(--neutral-100)] dark:hover:bg-white/10",
+                "text-[var(--neutral-300)]",
+                "hover:bg-primary/20",
                 "transition-all duration-200"
               )}
             >
@@ -241,7 +241,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
         </div>
 
         {/* Bottom section */}
-        <div className="fixed bottom-0 start-0 end-0 p-4 border-t border-[var(--neutral-100)] dark:border-white/10 bg-[var(--neutral-50)] dark:bg-[var(--neutral-900)] w-[300px] sm:w-[350px]">
+        <div className="fixed bottom-0 start-0 end-0 p-4 border-t border-primary/20 bg-[var(--neutral-900)] w-[300px] sm:w-[350px]">
           <Button
             className={cn(
               "w-full",
