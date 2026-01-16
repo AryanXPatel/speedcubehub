@@ -46,7 +46,7 @@ export function ShopPagination({
           "min-w-[200px]",
           "border-[var(--neutral-200)]",
           "text-[var(--neutral-700)]",
-          "hover:bg-[var(--neutral-50)]",
+          "hover:bg-muted",
           "hover:border-[var(--neutral-300)]",
           "transition-all duration-200"
         )}

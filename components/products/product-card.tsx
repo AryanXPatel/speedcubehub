@@ -80,7 +80,7 @@ export function ProductCard({
       <div
         className={cn(
           "relative aspect-square overflow-hidden",
-          "bg-[var(--neutral-50)]"
+          "bg-muted"
         )}
       >
         <Link href={`/product/${product.slug}`} className="block h-full">

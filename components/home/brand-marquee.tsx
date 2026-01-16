@@ -29,7 +29,7 @@ export function BrandMarquee({
 
   return (
     <section className={cn(
-      "py-6 md:py-8 bg-[var(--neutral-50)] overflow-hidden",
+      "py-6 md:py-8 bg-[var(--background)] overflow-hidden",
       "border-y border-[var(--neutral-100)]",
       className
     )}>

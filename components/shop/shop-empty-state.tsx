@@ -25,7 +25,7 @@ export function ShopEmptyState({ onClearFilters }: ShopEmptyStateProps) {
       <div
         className={cn(
           "w-20 h-20 rounded-2xl mb-6",
-          "bg-[var(--neutral-100)]",
+          "bg-muted",
           "flex items-center justify-center"
         )}
       >

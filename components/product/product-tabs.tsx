@@ -352,7 +352,7 @@ function ReviewsTab({ product }: { product: Product }) {
                 <span className="text-sm text-[var(--neutral-300)] w-6">
                   {stars}
                 </span>
-                <div className="flex-1 h-2 bg-[var(--neutral-100)] rounded-full overflow-hidden">
+                <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
                   <div
                     className="h-full bg-[var(--brand-500)] rounded-full transition-all duration-500"
                     style={{ width: `${percentage}%` }}

@@ -44,7 +44,7 @@ export function TrustFeatures({ className }: TrustFeaturesProps) {
     <section
       className={cn(
         "border-y border-[var(--neutral-100)]",
-        "bg-[var(--neutral-50)]",
+        "bg-muted",
         "py-6 md:py-8",
         className
       )}

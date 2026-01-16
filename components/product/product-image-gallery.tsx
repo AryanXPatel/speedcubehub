@@ -137,7 +137,7 @@ export function ProductImageGallery({
           ref={imageRef}
           className={cn(
             "relative aspect-square overflow-hidden",
-            "bg-[var(--neutral-50)]",
+            "bg-muted",
             "rounded-xl border border-[var(--neutral-200)]",
             "cursor-zoom-in"
           )}
@@ -176,7 +176,7 @@ export function ProductImageGallery({
               className={cn(
                 "relative aspect-square overflow-hidden",
                 "rounded-lg",
-                "bg-[var(--neutral-50)]",
+                "bg-muted",
                 "border-2 transition-all duration-200",
                 selectedIndex === index
                   ? "border-[var(--brand-600)] shadow-sm"

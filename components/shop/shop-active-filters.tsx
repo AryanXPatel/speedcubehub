@@ -88,8 +88,8 @@ export function ShopActiveFilters({
           variant="secondary"
           className={cn(
             "gap-1.5 pe-1.5 h-7",
-            "bg-[var(--neutral-100)]",
-            "text-[var(--neutral-700)]",
+            "bg-muted",
+            "text-muted-foreground",
             "hover:bg-[var(--neutral-200)]",
             "transition-colors duration-150"
           )}

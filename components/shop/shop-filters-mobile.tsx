@@ -214,7 +214,7 @@ function FilterOption({
         "transition-colors duration-150",
         checked
           ? "bg-[var(--brand-50)] text-[var(--brand-700)] font-medium"
-          : "hover:bg-[var(--neutral-50)] text-[var(--neutral-700)]"
+          : "hover:bg-muted text-muted-foreground"
       )}
     >
       <div className="flex items-center gap-2.5">

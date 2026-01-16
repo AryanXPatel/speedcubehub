@@ -137,7 +137,7 @@ export function CategoryHeader({ category, subcategory, productCount }: Category
         <Badge
           className={cn(
             "shrink-0 self-start md:self-auto",
-            "bg-[var(--neutral-100)] text-[var(--neutral-700)]",
+            "bg-muted text-muted-foreground",
             "border border-[var(--neutral-200)]",
             "px-3 py-1.5 text-sm font-medium",
             "rounded-full"

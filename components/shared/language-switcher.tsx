@@ -57,7 +57,7 @@ export function LanguageSwitcher({
               onClick={() => switchLocale(loc)}
               className={cn(
                 "cursor-pointer",
-                locale === loc && "bg-[var(--neutral-100)] font-medium"
+                locale === loc && "bg-muted font-medium"
               )}
             >
               <span className={loc === "ar" ? "font-arabic" : ""}>
@@ -105,7 +105,7 @@ export function LanguageSwitcher({
             onClick={() => switchLocale(loc)}
             className={cn(
               "cursor-pointer",
-              locale === loc && "bg-[var(--neutral-100)] font-medium"
+              locale === loc && "bg-muted font-medium"
             )}
           >
             <span className={loc === "ar" ? "font-arabic" : ""}>
