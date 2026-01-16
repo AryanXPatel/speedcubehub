@@ -23,7 +23,7 @@ export function NewArrivalsSection({
   const tCommon = useTranslations("common");
 
   return (
-    <section className={cn("py-16 md:py-20 bg-white", className)}>
+    <section className={cn("py-16 md:py-20 bg-card", className)}>
       <div className="container mx-auto px-4">
         <SectionHeader
           eyebrow={t("eyebrow")}

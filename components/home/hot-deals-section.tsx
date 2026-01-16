@@ -31,21 +31,21 @@ export function HotDealsSection({
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
           <div>
             {/* Eyebrow - Subtle, not red */}
-            <p className="text-eyebrow text-[var(--neutral-500)] dark:text-[var(--neutral-400)] mb-2">
+            <p className="text-eyebrow text-[var(--neutral-400)] mb-2">
               {t("eyebrow")}
             </p>
             {/* Title - Clean, no emoji */}
-            <h2 className="text-display text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--neutral-900)] dark:text-white">
+            <h2 className="text-display text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white">
               {t("title")}
             </h2>
-            <p className="mt-3 text-[var(--neutral-600)] dark:text-[var(--neutral-400)] max-w-md">
+            <p className="mt-3 text-[var(--neutral-400)] max-w-md">
               {t("description")}
             </p>
           </div>
 
           {/* Timer - Refined styling */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-            <span className="text-sm font-medium text-[var(--neutral-500)] dark:text-[var(--neutral-400)] uppercase tracking-wide">
+            <span className="text-sm font-medium text-[var(--neutral-400)] uppercase tracking-wide">
               {t("endsIn")}
             </span>
             <CountdownTimer endDate={endDate} />

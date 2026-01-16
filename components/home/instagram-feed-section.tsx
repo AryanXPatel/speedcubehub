@@ -39,15 +39,15 @@ export function InstagramFeedSection({
     : placeholderPosts;
 
   return (
-    <section className={cn("py-16 md:py-20 bg-[var(--neutral-50)]", className)}>
+    <section className={cn("py-16 md:py-20 bg-[var(--background)]", className)}>
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>
-            <p className="text-eyebrow text-[var(--neutral-500)] mb-2">
+            <p className="text-eyebrow text-[var(--neutral-400)] mb-2">
               {t("eyebrow")}
             </p>
-            <h2 className="text-display text-2xl md:text-3xl font-bold tracking-tight text-[var(--neutral-900)]">
+            <h2 className="text-display text-2xl md:text-3xl font-bold tracking-tight text-white">
               {t("title")}
             </h2>
           </div>
@@ -81,9 +81,9 @@ export function InstagramFeedSection({
               rel="noopener noreferrer"
               className={cn(
                 "group relative aspect-square rounded-lg overflow-hidden",
-                "bg-[var(--neutral-100)]",
+                "bg-[var(--neutral-800)]",
                 "transition-all duration-300",
-                "hover:shadow-lg hover:shadow-black/[0.06]",
+                "hover:shadow-lg hover:shadow-black/[0.2]",
                 "animate-fade-in-up"
               )}
               style={{ animationDelay: `${index * 40}ms` }}

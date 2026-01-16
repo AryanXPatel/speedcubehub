@@ -46,7 +46,7 @@ export function WhyGanSection({ features, className }: WhyGanSectionProps) {
   };
 
   return (
-    <section className={cn("py-16 md:py-20 bg-white", className)}>
+    <section className={cn("py-16 md:py-20 bg-card", className)}>
       <div className="container mx-auto px-4">
         <SectionHeader
           eyebrow={t("eyebrow")}
@@ -64,39 +64,39 @@ export function WhyGanSection({ features, className }: WhyGanSectionProps) {
               <div
                 key={index}
                 className={cn(
-                  "bg-[var(--neutral-50)] rounded-xl p-6 md:p-8 text-center",
-                  "border border-[var(--neutral-100)]",
+                  "bg-[var(--background)] rounded-xl p-6 md:p-8 text-center",
+                  "border border-[var(--neutral-800)]",
                   "transition-all duration-300",
-                  "hover:border-[var(--neutral-200)]",
-                  "hover:shadow-lg hover:shadow-black/[0.03]",
+                  "hover:border-[var(--neutral-700)]",
+                  "hover:shadow-lg hover:shadow-black/[0.1]",
                   "animate-fade-in-up"
                 )}
                 style={{ animationDelay: `${index * 80}ms` }}
               >
                 {/* Icon */}
-                <div className="w-12 h-12 mx-auto mb-4 bg-white rounded-xl flex items-center justify-center border border-[var(--neutral-200)] shadow-sm">
+                <div className="w-12 h-12 mx-auto mb-4 bg-card rounded-xl flex items-center justify-center border border-[var(--neutral-700)] shadow-sm">
                   <HugeiconsIcon
                     icon={IconComponent}
-                    className="w-5 h-5 text-[var(--neutral-700)]"
+                    className="w-5 h-5 text-[var(--neutral-200)]"
                   />
                 </div>
 
                 {/* Title */}
-                <h3 className="font-semibold text-base text-[var(--neutral-900)] mb-2">
+                <h3 className="font-semibold text-base text-white mb-2">
                   {translated.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-sm text-[var(--neutral-600)] mb-5 leading-relaxed">
+                <p className="text-sm text-[var(--neutral-300)] mb-5 leading-relaxed">
                   {translated.description}
                 </p>
 
                 {/* Stat */}
-                <div className="pt-4 border-t border-[var(--neutral-200)]">
-                  <p className="text-3xl md:text-4xl font-bold text-[var(--brand-600)]">
+                <div className="pt-4 border-t border-[var(--neutral-700)]">
+                  <p className="text-3xl md:text-4xl font-bold text-[var(--brand-400)]">
                     {translated.stat}
                   </p>
-                  <p className="text-eyebrow text-[var(--neutral-500)] mt-1">
+                  <p className="text-eyebrow text-[var(--neutral-400)] mt-1">
                     {translated.statLabel}
                   </p>
                 </div>

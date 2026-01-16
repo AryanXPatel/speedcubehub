@@ -40,7 +40,7 @@ export function ShopByCategorySection({
   const tCommon = useTranslations("common");
 
   return (
-    <section className={cn("py-16 md:py-20 bg-[var(--neutral-50)]", className)}>
+    <section className={cn("py-16 md:py-20 bg-[var(--background)]", className)}>
       <div className="container mx-auto px-4">
         <SectionHeader
           eyebrow={t("eyebrow")}
@@ -57,11 +57,11 @@ export function ShopByCategorySection({
                 key={category.id}
                 href={`/category/${category.slug}`}
                 className={cn(
-                  "group relative bg-white rounded-xl p-5 md:p-6 text-center",
-                  "border border-[var(--neutral-200)]",
+                  "group relative bg-card rounded-xl p-5 md:p-6 text-center",
+                  "border border-[var(--neutral-700)]",
                   "transition-all duration-300",
-                  "hover:border-[var(--neutral-300)]",
-                  "hover:shadow-xl hover:shadow-black/[0.04]",
+                  "hover:border-[var(--neutral-600)]",
+                  "hover:shadow-xl hover:shadow-black/[0.2]",
                   "hover:-translate-y-1",
                   "animate-fade-in-up"
                 )}
@@ -70,23 +70,23 @@ export function ShopByCategorySection({
                 {/* Icon */}
                 <div className={cn(
                   "w-14 h-14 mx-auto mb-4 rounded-xl flex items-center justify-center",
-                  "bg-[var(--neutral-50)] border border-[var(--neutral-100)]",
-                  "group-hover:bg-[var(--brand-50)] group-hover:border-[var(--brand-100)]",
+                  "bg-[var(--neutral-800)] border border-[var(--neutral-700)]",
+                  "group-hover:bg-[var(--brand-900)] group-hover:border-[var(--brand-800)]",
                   "transition-all duration-300 group-hover:scale-105"
                 )}>
                   <HugeiconsIcon
                     icon={IconComponent}
-                    className="w-6 h-6 text-[var(--neutral-600)] group-hover:text-[var(--brand-600)] transition-colors duration-300"
+                    className="w-6 h-6 text-[var(--neutral-300)] group-hover:text-[var(--brand-400)] transition-colors duration-300"
                   />
                 </div>
 
                 {/* Name */}
-                <h3 className="font-semibold text-[var(--neutral-900)] mb-1 text-sm">
+                <h3 className="font-semibold text-white mb-1 text-sm">
                   {category.name}
                 </h3>
 
                 {/* CTA */}
-                <p className="text-eyebrow text-[var(--neutral-400)] flex items-center justify-center gap-1 group-hover:text-[var(--brand-600)] transition-colors duration-200">
+                <p className="text-eyebrow text-[var(--neutral-500)] flex items-center justify-center gap-1 group-hover:text-[var(--brand-400)] transition-colors duration-200">
                   {tCommon("learnMore")}
                   <HugeiconsIcon 
                     icon={ArrowRight01Icon} 

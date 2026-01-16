@@ -62,35 +62,35 @@ export function NewsletterSection({
     <section
       className={cn(
         "py-14 md:py-16",
-        "bg-white",
-        "border-y border-[var(--neutral-100)]",
+        "bg-card",
+        "border-y border-[var(--neutral-800)]",
         className
       )}
     >
       <div className="container mx-auto px-4">
         <div className="max-w-xl mx-auto text-center">
           {/* Eyebrow */}
-          <p className="text-eyebrow text-[var(--neutral-500)] mb-3">
+          <p className="text-eyebrow text-[var(--neutral-400)] mb-3">
             {t("eyebrow")}
           </p>
 
           {/* Title */}
-          <h2 className="text-display text-2xl md:text-3xl font-bold tracking-tight text-[var(--neutral-900)] mb-3">
+          <h2 className="text-display text-2xl md:text-3xl font-bold tracking-tight text-white mb-3">
             {t("title", { percent: discountPercent })}
           </h2>
 
           {/* Description */}
-          <p className="text-[var(--neutral-600)] mb-8 text-sm">
+          <p className="text-[var(--neutral-300)] mb-8 text-sm">
             {t("description")}
           </p>
 
           {/* Form */}
           {isSubmitted ? (
-            <div className="bg-[var(--brand-50)] border border-[var(--brand-200)] rounded-xl p-6">
-              <p className="font-semibold text-[var(--brand-900)] mb-1">
+            <div className="bg-[var(--brand-900)] border border-[var(--brand-700)] rounded-xl p-6">
+              <p className="font-semibold text-[var(--brand-200)] mb-1">
                 {t("thankYou")}
               </p>
-              <p className="text-sm text-[var(--brand-700)]">
+              <p className="text-sm text-[var(--brand-300)]">
                 {t("checkEmail", { percent: discountPercent })}
               </p>
             </div>
@@ -112,10 +112,10 @@ export function NewsletterSection({
                   required
                   className={cn(
                     "ps-10 h-11",
-                    "bg-[var(--neutral-50)]",
-                    "border-[var(--neutral-200)]",
-                    "focus:border-[var(--neutral-300)]",
-                    "focus:bg-white"
+                    "bg-[var(--neutral-800)]",
+                    "border-[var(--neutral-700)]",
+                    "focus:border-[var(--neutral-600)]",
+                    "focus:bg-[var(--neutral-800)]"
                   )}
                 />
               </div>
@@ -141,7 +141,7 @@ export function NewsletterSection({
           )}
 
           {/* Disclaimer */}
-          <p className="text-xs text-[var(--neutral-400)] mt-6">
+          <p className="text-xs text-[var(--neutral-500)] mt-6">
             {t("noSpam")}
           </p>
         </div>
