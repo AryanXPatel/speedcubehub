@@ -83,7 +83,7 @@ export function VariantSelector({
     <div className={cn("space-y-4", className)}>
       {product.options.map((option) => (
         <div key={option.name}>
-          <label className="block text-sm font-medium text-[var(--neutral-700)] mb-2">
+          <label className="block text-sm font-medium text-[var(--neutral-300)] mb-2">
             {option.name}
             {selectedOptions[option.name] && (
               <span className="text-[var(--neutral-500)] font-normal ms-1">
@@ -108,8 +108,8 @@ export function VariantSelector({
                     isSelected
                       ? "border-[var(--brand-600)] bg-[var(--brand-50)] text-[var(--brand-700)]"
                       : isAvailable
-                      ? "border-[var(--neutral-200)] hover:border-[var(--neutral-300)] text-[var(--neutral-700)]"
-                      : "border-[var(--neutral-100)] text-[var(--neutral-300)] cursor-not-allowed line-through"
+                      ? "border-[var(--neutral-200)] hover:border-[var(--neutral-300)] text-[var(--neutral-300)]"
+                      : "border-[var(--neutral-100)] text-[var(--neutral-500)] cursor-not-allowed line-through"
                   )}
                 >
                   {value}

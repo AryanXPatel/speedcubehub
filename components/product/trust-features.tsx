@@ -59,7 +59,7 @@ export function TrustFeatures({ className }: TrustFeaturesProps) {
               <div
                 className={cn(
                   "shrink-0 w-10 h-10 md:w-11 md:h-11 rounded-xl",
-                  "bg-white border border-[var(--neutral-200)]",
+                  "bg-card border border-[var(--neutral-200)]",
                   "flex items-center justify-center",
                   "shadow-sm"
                 )}
@@ -70,7 +70,7 @@ export function TrustFeatures({ className }: TrustFeaturesProps) {
                 />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-[var(--neutral-900)] leading-tight">
+                <div className="text-sm font-semibold text-white leading-tight">
                   {feature.title}
                 </div>
                 <div className="text-xs text-[var(--neutral-500)] mt-0.5 leading-snug">

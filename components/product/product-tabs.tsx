@@ -83,10 +83,10 @@ function DescriptionTab({ product }: { product: Product }) {
 
   return (
     <div className="max-w-3xl animate-fade-in">
-      <h3 className="text-xl font-bold text-[var(--neutral-900)] mb-4">
+      <h3 className="text-xl font-bold text-white mb-4">
         {t("aboutProduct")}
       </h3>
-      <div className="prose prose-sm max-w-none text-[var(--neutral-600)]">
+      <div className="prose prose-sm max-w-none text-[var(--neutral-300)]">
         <p className="leading-relaxed">
           {product.description ||
             `The ${product.name} is a premium speedcube designed for cubers who demand the best performance. 
@@ -101,7 +101,7 @@ function DescriptionTab({ product }: { product: Product }) {
 
       {/* Features List */}
       <div className="mt-8">
-        <h4 className="text-sm font-semibold text-[var(--neutral-900)] mb-4 uppercase tracking-wide">
+        <h4 className="text-sm font-semibold text-white mb-4 uppercase tracking-wide">
           {t("keyFeatures")}
         </h4>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -111,7 +111,7 @@ function DescriptionTab({ product }: { product: Product }) {
                 icon={CheckmarkCircle01Icon}
                 className="w-5 h-5 text-emerald-600 shrink-0"
               />
-              <span className="text-sm text-[var(--neutral-700)]">
+              <span className="text-sm text-[var(--neutral-300)]">
                 {tag.label}
               </span>
             </li>
@@ -148,7 +148,7 @@ function SpecificationsTab({ product }: { product: Product }) {
 
   return (
     <div className="max-w-3xl animate-fade-in">
-      <h3 className="text-xl font-bold text-[var(--neutral-900)] mb-6">
+      <h3 className="text-xl font-bold text-white mb-6">
         {t("technicalSpecs")}
       </h3>
 
@@ -159,13 +159,13 @@ function SpecificationsTab({ product }: { product: Product }) {
             key={index}
             className={cn(
               "p-4 rounded-xl",
-              "bg-[var(--neutral-50)] border border-[var(--neutral-100)]"
+              "bg-muted border border-[var(--neutral-100)]"
             )}
           >
-            <div className="text-xs font-medium text-[var(--neutral-500)] uppercase tracking-wide mb-1">
+            <div className="text-xs font-medium text-[var(--neutral-400)] uppercase tracking-wide mb-1">
               {spec.label}
             </div>
-            <div className="text-base font-semibold text-[var(--neutral-900)]">
+            <div className="text-base font-semibold text-white">
               {spec.value}
             </div>
           </div>
@@ -184,10 +184,10 @@ function SpecificationsTab({ product }: { product: Product }) {
                     "border-b border-[var(--neutral-100)]"
                 )}
               >
-                <td className="px-4 py-3 text-sm text-[var(--neutral-500)] bg-[var(--neutral-50)] w-1/3">
+                <td className="px-4 py-3 text-sm text-[var(--neutral-400)] bg-muted w-1/3">
                   {spec.label}
                 </td>
-                <td className="px-4 py-3 text-sm font-medium text-[var(--neutral-900)]">
+                <td className="px-4 py-3 text-sm font-medium text-white">
                   {spec.value}
                 </td>
               </tr>
@@ -222,7 +222,7 @@ function ShippingTab() {
 
   return (
     <div className="max-w-3xl animate-fade-in">
-      <h3 className="text-xl font-bold text-[var(--neutral-900)] mb-6">
+      <h3 className="text-xl font-bold text-white mb-6">
         {t("shippingAndReturns")}
       </h3>
 
@@ -232,20 +232,20 @@ function ShippingTab() {
             key={index}
             className={cn(
               "flex items-start gap-4 p-4 rounded-xl",
-              "bg-[var(--neutral-50)] border border-[var(--neutral-100)]"
+              "bg-muted border border-[var(--neutral-100)]"
             )}
           >
-            <div className="p-2 rounded-lg bg-white border border-[var(--neutral-200)]">
+            <div className="p-2 rounded-lg bg-card border border-[var(--neutral-200)]">
               <HugeiconsIcon
                 icon={item.icon}
                 className="w-5 h-5 text-[var(--brand-600)]"
               />
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-[var(--neutral-900)] mb-1">
+              <h4 className="text-sm font-semibold text-white mb-1">
                 {item.title}
               </h4>
-              <p className="text-sm text-[var(--neutral-600)]">
+              <p className="text-sm text-[var(--neutral-300)]">
                 {item.description}
               </p>
             </div>
@@ -332,7 +332,7 @@ function ReviewsTab({ product }: { product: Product }) {
       {/* Review Summary */}
       <div className="flex flex-col sm:flex-row sm:items-center gap-6 mb-8 pb-8 border-b border-[var(--neutral-200)]">
         <div className="text-center sm:text-start">
-          <div className="text-5xl font-bold text-[var(--neutral-900)]">
+          <div className="text-5xl font-bold text-white">
             {product.rating.toFixed(1)}
           </div>
           <StarRating rating={product.rating} size="md" className="mt-2" />
@@ -349,7 +349,7 @@ function ReviewsTab({ product }: { product: Product }) {
             const percentage = reviews.length > 0 ? Math.round((count / total) * 100) : 0;
             return (
               <div key={stars} className="flex items-center gap-3">
-                <span className="text-sm text-[var(--neutral-600)] w-6">
+                <span className="text-sm text-[var(--neutral-300)] w-6">
                   {stars}
                 </span>
                 <div className="flex-1 h-2 bg-[var(--neutral-100)] rounded-full overflow-hidden">
@@ -430,14 +430,14 @@ function ReviewsTab({ product }: { product: Product }) {
               key={review.id}
               className={cn(
                 "p-5 rounded-xl",
-                "bg-white border border-[var(--neutral-200)]",
+                "bg-card border border-[var(--neutral-200)]",
                 "shadow-[var(--shadow-card)]"
               )}
             >
               <div className="flex items-start justify-between mb-3">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="font-semibold text-[var(--neutral-900)]">
+                    <span className="font-semibold text-white">
                       {review.author}
                     </span>
                     {review.verified && (
@@ -457,11 +457,11 @@ function ReviewsTab({ product }: { product: Product }) {
                 </span>
               </div>
               {review.title && (
-                <h4 className="font-medium text-[var(--neutral-900)] mb-2">
+                <h4 className="font-medium text-white mb-2">
                   {review.title}
                 </h4>
               )}
-              <p className="text-sm text-[var(--neutral-600)] leading-relaxed">
+              <p className="text-sm text-[var(--neutral-300)] leading-relaxed">
                 {review.content}
               </p>
             </div>
@@ -478,8 +478,8 @@ function ReviewsTab({ product }: { product: Product }) {
               "px-6 py-3 rounded-xl",
               "text-sm font-medium",
               "border border-[var(--neutral-200)]",
-              "text-[var(--neutral-700)] hover:text-[var(--neutral-900)]",
-              "hover:border-[var(--neutral-300)] hover:bg-[var(--neutral-50)]",
+              "text-[var(--neutral-300)] hover:text-white",
+              "hover:border-[var(--neutral-300)] hover:bg-muted",
               "transition-all duration-200"
             )}
           >
