@@ -98,9 +98,9 @@ export function Header({ className }: HeaderProps) {
     <header
       className={cn(
         "sticky top-0 z-50 w-full",
-        "bg-white/80 dark:bg-[var(--neutral-950)]/80",
+        "bg-card/95",
         "backdrop-blur-xl",
-        "border-b border-[var(--neutral-200)] dark:border-white/10",
+        "border-b border-primary/30",
         "transition-all duration-300",
         className
       )}
@@ -111,7 +111,7 @@ export function Header({ className }: HeaderProps) {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden hover:bg-[var(--neutral-100)] transition-colors duration-200"
+            className="md:hidden hover:bg-primary/20 transition-colors duration-200"
             onClick={() => setMobileNavOpen(true)}
             aria-label={t("openMenu")}
           >
@@ -147,17 +147,16 @@ export function Header({ className }: HeaderProps) {
                       <NavigationMenuTrigger
                         className={cn(
                           "text-sm font-medium px-3 py-2 rounded-lg",
-                          "text-[var(--neutral-600)] hover:text-[var(--neutral-900)]",
-                          "dark:text-[var(--neutral-400)] dark:hover:text-white",
+                          "text-muted-foreground hover:text-white",
                           "transition-colors duration-200",
-                          "data-[state=open]:bg-[var(--neutral-100)] dark:data-[state=open]:bg-white/10",
-                          item.featured && "text-[var(--burgundy-600)] dark:text-[var(--burgundy-400)]"
+                          "data-[state=open]:bg-primary/20",
+                          item.featured && "text-[var(--burgundy-400)]"
                         )}
                       >
                         {getNavLabel(item.label)}
                       </NavigationMenuTrigger>
                       <NavigationMenuContent>
-                        <ul className="grid gap-1 p-3 w-52 bg-white dark:bg-[var(--neutral-900)] rounded-xl shadow-xl border border-[var(--neutral-200)] dark:border-white/10">
+                        <ul className="grid gap-1 p-3 w-52 bg-card rounded-xl shadow-xl border border-primary/30">
                           {item.children.map((child) => (
                             <li key={child.href}>
                               <NavigationMenuLink asChild>
@@ -165,9 +164,8 @@ export function Header({ className }: HeaderProps) {
                                   href={child.href}
                                   className={cn(
                                     "block px-3 py-2.5 text-sm rounded-lg",
-                                    "text-[var(--neutral-600)] hover:text-[var(--neutral-900)]",
-                                    "dark:text-[var(--neutral-400)] dark:hover:text-white",
-                                    "hover:bg-[var(--neutral-100)] dark:hover:bg-white/10",
+                                    "text-muted-foreground hover:text-white",
+                                    "hover:bg-primary/20",
                                     "transition-all duration-200"
                                   )}
                                 >
@@ -186,10 +184,9 @@ export function Header({ className }: HeaderProps) {
                         className={cn(
                           "nav-link",
                           "text-sm font-medium px-3 py-2 rounded-lg inline-flex items-center",
-                          "text-[var(--neutral-600)] hover:text-[var(--neutral-900)]",
-                          "dark:text-[var(--neutral-400)] dark:hover:text-white",
+                          "text-muted-foreground hover:text-white",
                           "transition-colors duration-200",
-                          item.featured && "text-[var(--burgundy-600)] dark:text-[var(--burgundy-400)]"
+                          item.featured && "text-[var(--burgundy-400)]"
                         )}
                       >
                         {getNavLabel(item.label)}
@@ -207,7 +204,7 @@ export function Header({ className }: HeaderProps) {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200"
+              className="md:hidden hover:bg-primary/20 transition-colors duration-200"
               onClick={() => setSearchOpen(true)}
               aria-label={tCommon("search")}
             >
@@ -219,15 +216,15 @@ export function Header({ className }: HeaderProps) {
               onClick={() => setSearchOpen(true)}
               className={cn(
                 "hidden md:flex items-center gap-2 px-3 py-2 rounded-lg",
-                "bg-[var(--neutral-100)] dark:bg-white/10",
-                "text-sm text-[var(--neutral-400)]",
-                "hover:bg-[var(--neutral-200)] dark:hover:bg-white/15",
+                "bg-primary/20",
+                "text-sm text-muted-foreground",
+                "hover:bg-primary/30",
                 "transition-colors duration-200"
               )}
             >
               <HugeiconsIcon icon={Search01Icon} className="w-4 h-4" />
               <span>{tCommon("search")}</span>
-              <kbd className="hidden lg:inline-flex ml-2 px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-white/10 rounded border border-[var(--neutral-200)] dark:border-white/20">
+              <kbd className="hidden lg:inline-flex ml-2 px-1.5 py-0.5 text-[10px] font-mono bg-primary/20 rounded border border-primary/30">
                 ⌘K
               </kbd>
             </button>
@@ -246,7 +243,7 @@ export function Header({ className }: HeaderProps) {
             <Button
               variant="ghost"
               size="icon"
-              className="hidden sm:flex hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200 relative"
+              className="hidden sm:flex hover:bg-primary/20 transition-colors duration-200 relative"
               aria-label={t("wishlist")}
               asChild
             >
@@ -264,7 +261,7 @@ export function Header({ className }: HeaderProps) {
             <Button
               variant="ghost"
               size="icon"
-              className="relative hover:bg-[var(--neutral-100)] dark:hover:bg-white/10 transition-colors duration-200"
+              className="relative hover:bg-primary/20 transition-colors duration-200"
               aria-label={t("cart")}
               onClick={openCart}
             >
