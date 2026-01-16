@@ -50,8 +50,8 @@ export function ForgotPasswordForm({ onBackToLogin }: ForgotPasswordFormProps) {
   if (submitted) {
     return (
       <div className="text-center space-y-4 py-4">
-        <div className="mx-auto w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
-          <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-8 text-green-600" />
+        <div className="mx-auto w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center">
+          <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-8 text-green-400" />
         </div>
         <div className="space-y-2">
           <h3 className="text-lg font-semibold text-foreground">Check your email</h3>
