@@ -225,7 +225,7 @@
     font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.15;
-    color: var(--neutral-900);
+    color: #FFFFFF;
   }
 
   /* RTL Arabic Typography */
@@ -317,7 +317,7 @@
 
   /* Gradient text */
   .text-gradient {
-    background: linear-gradient(135deg, var(--brand-500), var(--brand-700));
+    background: linear-gradient(135deg, #78A6D2, #194E80);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -325,13 +325,13 @@
 
   /* Glass effect (lighter) */
   .glass {
-    background: oklch(1 0 0 / 85%);
+    background: rgba(7, 23, 38, 0.85);
     backdrop-filter: blur(16px) saturate(180%);
     -webkit-backdrop-filter: blur(16px) saturate(180%);
   }
 
   .glass-dark {
-    background: oklch(0.12 0.02 250 / 85%);
+    background: rgba(4, 13, 22, 0.90);
     backdrop-filter: blur(16px) saturate(180%);
     -webkit-backdrop-filter: blur(16px) saturate(180%);
   }
@@ -504,7 +504,7 @@
 
 .btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px oklch(0.45 0.13 350 / 25%);
+  box-shadow: 0 4px 12px rgba(25, 78, 128, 0.4);
 }
 
 .btn-primary:active {
@@ -553,15 +553,15 @@
 
 /* ========== SECTION BACKGROUNDS ========== */
 .bg-section-white {
-  background: oklch(1 0 0);
+  background: #071726;
 }
 
 .bg-section-subtle {
-  background: oklch(0.99 0.002 250);
+  background: #0A2236;
 }
 
 .bg-section-muted {
-  background: oklch(0.97 0.003 250);
+  background: #0F3A5E;
 }
 
 /* ========== SCROLLBAR STYLING (Minimal) ========== */
@@ -575,18 +575,18 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--neutral-300);
+  background: #194E80;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--neutral-400);
+  background: #1F5F99;
 }
 
 /* ========== SELECTION STYLING ========== */
 ::selection {
-  background: oklch(0.52 0.14 350 / 15%);
-  color: var(--foreground);
+  background: rgba(25, 78, 128, 0.4);
+  color: #FFFFFF;
 }
 
 /* ========== CUSTOM COMPONENTS ========== */
