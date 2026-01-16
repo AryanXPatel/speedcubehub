@@ -18,7 +18,7 @@ const badgeStyles: Record<ProductBadgeType, { className: string; flagshipClassNa
     labelKey: "new",
   },
   PRO: {
-    className: "bg-[var(--neutral-900)] hover:bg-[var(--neutral-900)] text-white border-[var(--neutral-900)] dark:bg-white dark:text-[var(--neutral-900)] dark:border-white",
+    className: "bg-white hover:bg-white text-[var(--neutral-900)] border-white",
     flagshipClassName: "bg-white/90 hover:bg-white/90 text-[var(--neutral-900)] border-white/90",
     labelKey: "pro",
   },

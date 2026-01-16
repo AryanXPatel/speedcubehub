@@ -37,7 +37,7 @@ export function StatsSection({ stats, className }: StatsSectionProps) {
   return (
     <section
       className={cn(
-        "py-14 md:py-16 bg-[var(--neutral-50)] border-y border-[var(--neutral-100)]",
+        "py-14 md:py-16 bg-[var(--background)] border-y border-[var(--neutral-800)]",
         className
       )}
     >
@@ -53,23 +53,23 @@ export function StatsSection({ stats, className }: StatsSectionProps) {
                 className={cn(
                   "text-center p-4 rounded-xl",
                   "transition-all duration-300",
-                  "hover:bg-white hover:shadow-lg hover:shadow-black/[0.03]",
+                  "hover:bg-card hover:shadow-lg hover:shadow-black/[0.1]",
                   "animate-fade-in-up"
                 )}
                 style={{ animationDelay: `${index * 80}ms` }}
               >
                 <div className="mb-3 flex justify-center">
-                  <div className="w-10 h-10 rounded-lg bg-white border border-[var(--neutral-200)] flex items-center justify-center shadow-sm">
+                  <div className="w-10 h-10 rounded-lg bg-card border border-[var(--neutral-700)] flex items-center justify-center shadow-sm">
                     <HugeiconsIcon
                       icon={IconComponent}
-                      className="w-5 h-5 text-[var(--brand-600)]"
+                      className="w-5 h-5 text-[var(--brand-400)]"
                     />
                   </div>
                 </div>
-                <p className="text-3xl md:text-4xl font-bold text-[var(--neutral-900)] mb-1">
+                <p className="text-3xl md:text-4xl font-bold text-white mb-1">
                   {stat.value}
                 </p>
-                <p className="text-eyebrow text-[var(--neutral-500)]">
+                <p className="text-eyebrow text-[var(--neutral-400)]">
                   {labelKey ? t(labelKey) : stat.label}
                 </p>
               </div>

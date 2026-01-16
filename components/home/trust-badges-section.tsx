@@ -46,7 +46,7 @@ export function TrustBadgesSection({
   return (
     <section
       className={cn(
-        "py-4 bg-[var(--neutral-50)]",
+        "py-4 bg-[var(--background)]",
         "border-y border-[var(--neutral-100)]",
         className
       )}
@@ -64,11 +64,11 @@ export function TrustBadgesSection({
                 className={cn(
                   "flex items-center gap-3 px-3 py-2",
                   "group cursor-default",
-                  !isLast && "md:border-e md:border-[var(--neutral-200)]"
+                  !isLast && "md:border-e md:border-primary/30"
                 )}
               >
                 {/* Icon */}
-                <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-white flex items-center justify-center border border-[var(--neutral-200)] shadow-sm group-hover:border-[var(--brand-200)] transition-colors duration-200">
+                <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-card flex items-center justify-center border border-primary/30 shadow-sm group-hover:border-[var(--brand-200)] transition-colors duration-200">
                   <HugeiconsIcon
                     icon={IconComponent}
                     className="w-4 h-4 text-[var(--neutral-600)] group-hover:text-[var(--brand-600)] transition-colors duration-200"

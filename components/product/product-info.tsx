@@ -145,7 +145,7 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
       </div>
 
       {/* Title */}
-      <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[var(--neutral-900)] tracking-tight leading-tight">
+      <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight">
         {product.name}
       </h1>
 
@@ -163,7 +163,7 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
 
       {/* Price */}
       <div className="flex items-baseline gap-3 flex-wrap">
-        <span className="text-3xl md:text-4xl font-bold text-[var(--neutral-900)]">
+        <span className="text-3xl md:text-4xl font-bold text-white">
           {formatPrice(activePrice, product.currency)}
         </span>
         {activeCompareAtPrice && discount > 0 && (
@@ -185,7 +185,7 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
 
       {/* Description */}
       {product.description && (
-        <p className="text-[var(--neutral-600)] text-base leading-relaxed">
+        <p className="text-[var(--neutral-300)] text-base leading-relaxed">
           {product.description}
         </p>
       )}
@@ -209,14 +209,14 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
               key={index}
               className={cn(
                 "p-4 rounded-xl",
-                "bg-[var(--neutral-50)]",
+                "bg-muted",
                 "border border-[var(--neutral-100)]"
               )}
             >
-              <div className="text-xs font-medium text-[var(--neutral-500)] uppercase tracking-wide mb-1">
+              <div className="text-xs font-medium text-[var(--neutral-400)] uppercase tracking-wide mb-1">
                 {spec.label}
               </div>
-              <div className="text-sm font-semibold text-[var(--neutral-900)]">
+              <div className="text-sm font-semibold text-white">
                 {spec.value}
               </div>
             </div>
@@ -254,15 +254,15 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
             disabled={quantity <= 1}
             className={cn(
               "w-10 h-10 rounded-lg flex items-center justify-center",
-              "text-[var(--neutral-600)] hover:text-[var(--neutral-900)]",
-              "hover:bg-[var(--neutral-100)] transition-colors",
+              "text-[var(--neutral-300)] hover:text-white",
+              "hover:bg-muted transition-colors",
               "disabled:opacity-40 disabled:cursor-not-allowed"
             )}
             aria-label={t("decreaseQuantity")}
           >
             <HugeiconsIcon icon={MinusSignIcon} className="w-4 h-4" />
           </button>
-          <span className="w-12 text-center font-semibold text-[var(--neutral-900)]">
+          <span className="w-12 text-center font-semibold text-white">
             {quantity}
           </span>
           <button
@@ -270,8 +270,8 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
             disabled={quantity >= 10}
             className={cn(
               "w-10 h-10 rounded-lg flex items-center justify-center",
-              "text-[var(--neutral-600)] hover:text-[var(--neutral-900)]",
-              "hover:bg-[var(--neutral-100)] transition-colors",
+              "text-[var(--neutral-300)] hover:text-white",
+              "hover:bg-muted transition-colors",
               "disabled:opacity-40 disabled:cursor-not-allowed"
             )}
             aria-label={t("increaseQuantity")}
@@ -314,8 +314,8 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
           disabled={!isAvailable || !activeVariantId || isAddingToCart}
           className={cn(
             "flex-1 h-12 rounded-xl font-semibold",
-            "border-[var(--neutral-900)] text-[var(--neutral-900)]",
-            "hover:bg-[var(--neutral-900)] hover:text-white",
+            "border-[var(--neutral-200)] text-white",
+            "hover:bg-[var(--neutral-800)] hover:text-white",
             "transition-all duration-200"
           )}
         >
@@ -332,7 +332,7 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
             "border-[var(--neutral-200)]",
             isWishlisted
               ? "bg-[var(--brand-50)] border-[var(--brand-200)] text-[var(--brand-600)]"
-              : "text-[var(--neutral-600)] hover:border-[var(--brand-200)] hover:text-[var(--brand-600)]",
+              : "text-[var(--neutral-300)] hover:border-[var(--brand-200)] hover:text-[var(--brand-600)]",
             "transition-all duration-200"
           )}
           aria-label={tCommon("addToWishlist")}
@@ -352,7 +352,7 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
           className={cn(
             "h-12 w-12 rounded-xl",
             "border-[var(--neutral-200)]",
-            "text-[var(--neutral-600)] hover:border-[var(--neutral-300)] hover:text-[var(--neutral-900)]",
+            "text-[var(--neutral-300)] hover:border-[var(--neutral-300)] hover:text-white",
             "transition-all duration-200"
           )}
           aria-label={t("share")}
@@ -378,13 +378,13 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
       </button>
 
       {/* Shipping & Returns Info */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-[var(--neutral-50)] rounded-xl border border-[var(--neutral-100)]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-muted rounded-xl border border-[var(--neutral-100)]">
         <div className="flex items-start gap-3">
-          <div className="p-2 rounded-lg bg-white border border-[var(--neutral-100)]">
-            <HugeiconsIcon icon={TruckDeliveryIcon} className="w-4 h-4 text-[var(--neutral-600)]" />
+          <div className="p-2 rounded-lg bg-card border border-[var(--neutral-100)]">
+            <HugeiconsIcon icon={TruckDeliveryIcon} className="w-4 h-4 text-[var(--neutral-300)]" />
           </div>
           <div>
-            <div className="text-sm font-semibold text-[var(--neutral-900)]">
+            <div className="text-sm font-semibold text-white">
               {t("freeShipping")}
             </div>
             <div className="text-xs text-[var(--neutral-500)]">
@@ -393,11 +393,11 @@ export function ProductInfo({ product, className }: ProductInfoProps) {
           </div>
         </div>
         <div className="flex items-start gap-3">
-          <div className="p-2 rounded-lg bg-white border border-[var(--neutral-100)]">
-            <HugeiconsIcon icon={SecurityCheckIcon} className="w-4 h-4 text-[var(--neutral-600)]" />
+          <div className="p-2 rounded-lg bg-card border border-[var(--neutral-100)]">
+            <HugeiconsIcon icon={SecurityCheckIcon} className="w-4 h-4 text-[var(--neutral-300)]" />
           </div>
           <div>
-            <div className="text-sm font-semibold text-[var(--neutral-900)]">
+            <div className="text-sm font-semibold text-white">
               {t("warranty")}
             </div>
             <div className="text-xs text-[var(--neutral-500)]">

@@ -37,21 +37,21 @@ export function TestimonialsSection({
   };
 
   return (
-    <section className={cn("py-16 md:py-20 bg-[var(--neutral-50)]", className)}>
+    <section className={cn("py-16 md:py-20 bg-[var(--background)]", className)}>
       <div className="container mx-auto px-4">
         {/* Featured Quote */}
         <div
           className={cn(
-            "relative bg-white rounded-2xl p-8 md:p-10 mb-12 overflow-hidden",
-            "border border-[var(--neutral-200)]",
-            "shadow-lg shadow-black/[0.03]"
+            "relative bg-card rounded-2xl p-8 md:p-10 mb-12 overflow-hidden",
+            "border border-[var(--neutral-700)]",
+            "shadow-lg shadow-black/[0.1]"
           )}
         >
           {/* Decorative accent */}
-          <div className="absolute top-0 start-0 w-24 h-24 bg-[var(--brand-50)] rounded-br-full" />
+          <div className="absolute top-0 start-0 w-24 h-24 bg-[var(--brand-900)] rounded-br-full" />
 
           <div className="relative grid md:grid-cols-2 gap-8 items-center">
-            <div className="aspect-square max-w-[260px] mx-auto md:mx-0 bg-[var(--neutral-100)] rounded-xl" />
+            <div className="aspect-square max-w-[260px] mx-auto md:mx-0 bg-[var(--neutral-800)] rounded-xl" />
             <div>
               <div className="mb-4">
                 <HugeiconsIcon
@@ -59,15 +59,15 @@ export function TestimonialsSection({
                   className="w-8 h-8 text-[var(--brand-300)]"
                 />
               </div>
-              <p className="text-eyebrow text-[var(--brand-600)] mb-2">
+              <p className="text-eyebrow text-[var(--brand-400)] mb-2">
                 {t("inspirational")}
               </p>
-              <blockquote className="text-xl md:text-2xl font-semibold text-[var(--neutral-900)] mb-6 leading-snug">
+              <blockquote className="text-xl md:text-2xl font-semibold text-white mb-6 leading-snug">
                 {t("quote")}
               </blockquote>
               <div>
-                <p className="font-semibold text-[var(--neutral-900)]">Kevin Deyk</p>
-                <p className="text-sm text-[var(--neutral-500)]">Team Member / Pro Cuber</p>
+                <p className="font-semibold text-white">Kevin Deyk</p>
+                <p className="text-sm text-[var(--neutral-400)]">Team Member / Pro Cuber</p>
               </div>
             </div>
           </div>
@@ -85,11 +85,11 @@ export function TestimonialsSection({
             <div
               key={testimonial.id}
               className={cn(
-                "bg-white rounded-xl p-6",
-                "border border-[var(--neutral-200)]",
+                "bg-card rounded-xl p-6",
+                "border border-[var(--neutral-700)]",
                 "transition-all duration-300",
-                "hover:border-[var(--neutral-300)]",
-                "hover:shadow-lg hover:shadow-black/[0.03]",
+                "hover:border-[var(--neutral-600)]",
+                "hover:shadow-lg hover:shadow-black/[0.1]",
                 "animate-fade-in-up"
               )}
               style={{ animationDelay: `${index * 80}ms` }}
@@ -98,7 +98,7 @@ export function TestimonialsSection({
               <StarRating rating={testimonial.rating} size="sm" className="mb-4" />
 
               {/* Content */}
-              <p className="text-[var(--neutral-600)] text-sm mb-6 line-clamp-4 leading-relaxed">
+              <p className="text-[var(--neutral-300)] text-sm mb-6 line-clamp-4 leading-relaxed">
                 {testimonial.content}
               </p>
 
@@ -106,7 +106,7 @@ export function TestimonialsSection({
               <div className="flex items-center gap-3">
                 <Avatar className="w-10 h-10">
                   <AvatarImage src={testimonial.avatar} />
-                  <AvatarFallback className="bg-[var(--neutral-100)] text-sm font-medium text-[var(--neutral-600)]">
+                  <AvatarFallback className="bg-[var(--neutral-800)] text-sm font-medium text-[var(--neutral-300)]">
                     {testimonial.author
                       .split(" ")
                       .map((n) => n[0])
@@ -114,10 +114,10 @@ export function TestimonialsSection({
                   </AvatarFallback>
                 </Avatar>
                 <div>
-                  <p className="font-semibold text-sm text-[var(--neutral-900)]">
+                  <p className="font-semibold text-sm text-white">
                     {testimonial.author}
                   </p>
-                  <p className="text-xs text-[var(--neutral-500)]">{getTranslatedRole(testimonial.role)}</p>
+                  <p className="text-xs text-[var(--neutral-400)]">{getTranslatedRole(testimonial.role)}</p>
                 </div>
               </div>
             </div>
@@ -127,7 +127,7 @@ export function TestimonialsSection({
         <div className="mt-8 text-center">
           <Link
             href="/reviews"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--neutral-600)] hover:text-[var(--brand-600)] transition-colors duration-200 group"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--neutral-300)] hover:text-[var(--brand-400)] transition-colors duration-200 group"
           >
             {t("readAllReviews")}
             <HugeiconsIcon 

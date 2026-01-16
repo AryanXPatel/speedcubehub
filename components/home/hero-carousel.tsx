@@ -109,13 +109,13 @@ export function HeroCarousel({
   const currentSlide = displaySlides[currentIndex];
 
   return (
-    <section className={cn("relative overflow-hidden bg-white", className)}>
+    <section className={cn("relative overflow-hidden bg-card", className)}>
       {/* Subtle gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[var(--neutral-50)] via-white to-[var(--brand-50)]/30" />
-      
+      <div className="absolute inset-0 bg-gradient-to-br from-[var(--background)] via-[var(--card)] to-[var(--brand-950)]/30" />
+
       {/* Decorative elements */}
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[var(--brand-50)]/40 to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-[var(--brand-100)]/20 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[var(--brand-950)]/40 to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-[var(--brand-900)]/20 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2 pointer-events-none" />
 
       <div className="container mx-auto px-4 relative">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[480px] md:min-h-[540px] py-12 md:py-16">
@@ -146,15 +146,15 @@ export function HeroCarousel({
             </div>
 
             {/* Title */}
-            <h1 className="text-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--neutral-900)] mb-1.5 leading-[1.08]">
+            <h1 className="text-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-1.5 leading-[1.08]">
               {currentSlide.title}
             </h1>
-            <h2 className="text-display text-2xl md:text-3xl lg:text-4xl font-semibold text-[var(--brand-600)] mb-4">
+            <h2 className="text-display text-2xl md:text-3xl lg:text-4xl font-semibold text-[var(--brand-400)] mb-4">
               {currentSlide.subtitle}
             </h2>
 
             {/* Description */}
-            <p className="text-[var(--neutral-600)] text-base md:text-lg mb-6 max-w-md mx-auto lg:mx-0 leading-relaxed">
+            <p className="text-[var(--neutral-300)] text-base md:text-lg mb-6 max-w-md mx-auto lg:mx-0 leading-relaxed">
               {currentSlide.description}
             </p>
 
@@ -163,10 +163,10 @@ export function HeroCarousel({
               <div className="flex flex-wrap items-center gap-6 md:gap-8 justify-center lg:justify-start mb-6">
                 {currentSlide.specs.map((spec, index) => (
                   <div key={index} className="flex flex-col">
-                    <span className="text-eyebrow text-[var(--neutral-400)] mb-0.5">
+                    <span className="text-eyebrow text-[var(--neutral-500)] mb-0.5">
                       {spec.label}
                     </span>
-                    <span className="font-semibold text-[var(--neutral-900)] text-base">
+                    <span className="font-semibold text-white text-base">
                       {spec.value}
                     </span>
                   </div>
@@ -177,10 +177,10 @@ export function HeroCarousel({
             {/* Price & CTAs */}
             <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
               <div className="text-start">
-                <p className="text-eyebrow text-[var(--neutral-400)] mb-0.5">
+                <p className="text-eyebrow text-[var(--neutral-500)] mb-0.5">
                   {tCommon("startingAt")}
                 </p>
-                <p className="text-2xl md:text-3xl font-bold text-[var(--neutral-900)]">
+                <p className="text-2xl md:text-3xl font-bold text-white">
                   {formatPrice(currentSlide.price, currentSlide.currency)}
                 </p>
               </div>
@@ -206,7 +206,7 @@ export function HeroCarousel({
                     asChild
                     variant="outline"
                     size="lg"
-                    className="border-[var(--neutral-200)] text-[var(--neutral-700)] hover:bg-[var(--neutral-50)] hover:border-[var(--neutral-300)] transition-all duration-200"
+                    className="border-[var(--neutral-700)] text-[var(--neutral-200)] hover:bg-[var(--neutral-800)] hover:border-[var(--neutral-600)] transition-all duration-200"
                   >
                     <Link href={currentSlide.ctaSecondary.href}>
                       {currentSlide.ctaSecondary.label}
@@ -227,11 +227,11 @@ export function HeroCarousel({
           >
             <div className="relative aspect-square max-w-[90%] sm:max-w-[340px] md:max-w-[420px] mx-auto">
               {/* Soft glow behind product */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand-200)]/40 via-[var(--brand-100)]/30 to-transparent rounded-full blur-3xl scale-90" />
-              
+              <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand-700)]/40 via-[var(--brand-800)]/30 to-transparent rounded-full blur-3xl scale-90" />
+
               {/* Subtle ring decoration */}
-              <div className="absolute inset-4 border border-[var(--neutral-200)]/50 rounded-full" />
-              <div className="absolute inset-8 border border-[var(--neutral-200)]/30 rounded-full" />
+              <div className="absolute inset-4 border border-[var(--neutral-700)]/50 rounded-full" />
+              <div className="absolute inset-8 border border-[var(--neutral-700)]/30 rounded-full" />
 
               {/* Image Container */}
               <div className="relative w-full h-full animate-float">
@@ -254,10 +254,10 @@ export function HeroCarousel({
           {/* Arrow Controls */}
           <button
             onClick={prevSlide}
-            className="p-2 rounded-full bg-white hover:bg-[var(--neutral-50)] transition-all duration-200 border border-[var(--neutral-200)] shadow-sm hover:shadow-md"
+            className="p-2 rounded-full bg-[var(--neutral-800)] hover:bg-[var(--neutral-700)] transition-all duration-200 border border-[var(--neutral-700)] shadow-sm hover:shadow-md"
             aria-label={t("previousSlide")}
           >
-            <HugeiconsIcon icon={ArrowLeft01Icon} className="w-4 h-4 text-[var(--neutral-600)] rtl-flip" />
+            <HugeiconsIcon icon={ArrowLeft01Icon} className="w-4 h-4 text-[var(--neutral-300)] rtl-flip" />
           </button>
 
           {/* Slide indicators */}
@@ -268,9 +268,9 @@ export function HeroCarousel({
                 onClick={() => goToSlide(index)}
                 className={cn(
                   "h-1.5 rounded-full transition-all duration-300",
-                  index === currentIndex 
-                    ? "w-8 bg-[var(--brand-600)]" 
-                    : "w-1.5 bg-[var(--neutral-300)] hover:bg-[var(--neutral-400)]"
+                  index === currentIndex
+                    ? "w-8 bg-[var(--brand-400)]"
+                    : "w-1.5 bg-[var(--neutral-600)] hover:bg-[var(--neutral-500)]"
                 )}
                 aria-label={t("goToSlide", { number: index + 1 })}
               />
@@ -279,10 +279,10 @@ export function HeroCarousel({
 
           <button
             onClick={nextSlide}
-            className="p-2 rounded-full bg-white hover:bg-[var(--neutral-50)] transition-all duration-200 border border-[var(--neutral-200)] shadow-sm hover:shadow-md"
+            className="p-2 rounded-full bg-[var(--neutral-800)] hover:bg-[var(--neutral-700)] transition-all duration-200 border border-[var(--neutral-700)] shadow-sm hover:shadow-md"
             aria-label={t("nextSlide")}
           >
-            <HugeiconsIcon icon={ArrowRight01Icon} className="w-4 h-4 text-[var(--neutral-600)] rtl-flip" />
+            <HugeiconsIcon icon={ArrowRight01Icon} className="w-4 h-4 text-[var(--neutral-300)] rtl-flip" />
           </button>
         </div>
       </div>

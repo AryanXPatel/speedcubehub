@@ -40,7 +40,7 @@ export function ProductPrice({
           sizeStyles[size],
           isFlagship
             ? "text-white"
-            : "text-[var(--neutral-900)] dark:text-white"
+            : "text-white"
         )}
       >
         {formatPrice(price, currency)}
@@ -64,7 +64,7 @@ export function ProductPrice({
                 "text-xs font-semibold px-1.5 py-0.5 rounded",
                 isFlagship
                   ? "text-emerald-400 bg-emerald-500/20"
-                  : "text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 dark:text-emerald-400"
+                  : "text-emerald-400 bg-emerald-900/20"
               )}
             >
               -{discount}%

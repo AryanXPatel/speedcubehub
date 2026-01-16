@@ -20,7 +20,7 @@ export function RelatedProducts({ products, className }: RelatedProductsProps) {
     <section
       className={cn(
         "py-12 md:py-16",
-        "bg-[var(--neutral-50)]",
+        "bg-[var(--background)]",
         "border-t border-[var(--neutral-100)]",
         className
       )}

@@ -81,10 +81,10 @@ export function ProductImageGallery({
               className={cn(
                 "absolute start-3 top-1/2 -translate-y-1/2 z-10",
                 "w-10 h-10 rounded-full",
-                "bg-white/90 backdrop-blur-sm",
+                "bg-card/95 backdrop-blur-sm",
                 "border border-[var(--neutral-200)]",
                 "flex items-center justify-center",
-                "text-[var(--neutral-600)] hover:text-[var(--neutral-900)]",
+                "text-[var(--neutral-300)] hover:text-white",
                 "shadow-sm hover:shadow-md",
                 "transition-all duration-200",
                 "hover:scale-105 active:scale-95"
@@ -98,10 +98,10 @@ export function ProductImageGallery({
               className={cn(
                 "absolute end-3 top-1/2 -translate-y-1/2 z-10",
                 "w-10 h-10 rounded-full",
-                "bg-white/90 backdrop-blur-sm",
+                "bg-card/95 backdrop-blur-sm",
                 "border border-[var(--neutral-200)]",
                 "flex items-center justify-center",
-                "text-[var(--neutral-600)] hover:text-[var(--neutral-900)]",
+                "text-[var(--neutral-300)] hover:text-white",
                 "shadow-sm hover:shadow-md",
                 "transition-all duration-200",
                 "hover:scale-105 active:scale-95"
@@ -118,10 +118,10 @@ export function ProductImageGallery({
           className={cn(
             "absolute bottom-4 end-4 z-10",
             "px-3 py-1.5 rounded-full",
-            "bg-white/90 backdrop-blur-sm",
+            "bg-card/95 backdrop-blur-sm",
             "border border-[var(--neutral-200)]",
             "flex items-center gap-1.5",
-            "text-xs text-[var(--neutral-600)]",
+            "text-xs text-[var(--neutral-300)]",
             "shadow-sm",
             "pointer-events-none",
             "transition-opacity duration-200",
@@ -137,7 +137,7 @@ export function ProductImageGallery({
           ref={imageRef}
           className={cn(
             "relative aspect-square overflow-hidden",
-            "bg-[var(--neutral-50)]",
+            "bg-muted",
             "rounded-xl border border-[var(--neutral-200)]",
             "cursor-zoom-in"
           )}
@@ -176,7 +176,7 @@ export function ProductImageGallery({
               className={cn(
                 "relative aspect-square overflow-hidden",
                 "rounded-lg",
-                "bg-[var(--neutral-50)]",
+                "bg-muted",
                 "border-2 transition-all duration-200",
                 selectedIndex === index
                   ? "border-[var(--brand-600)] shadow-sm"

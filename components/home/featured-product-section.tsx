@@ -25,7 +25,7 @@ export function FeaturedProductSection({
   return (
     <section
       className={cn(
-        "py-16 md:py-20 bg-[var(--neutral-50)]",
+        "py-16 md:py-20 bg-[var(--background)]",
         className
       )}
     >
@@ -34,11 +34,11 @@ export function FeaturedProductSection({
           {/* Product Image - Left Side */}
           <div className="relative aspect-square max-w-lg mx-auto lg:mx-0">
             {/* Subtle background shape */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white via-[var(--neutral-100)] to-[var(--brand-50)]/50 rounded-3xl" />
-            
+            <div className="absolute inset-0 bg-gradient-to-br from-[var(--card)] via-[var(--neutral-800)] to-[var(--brand-900)]/50 rounded-3xl" />
+
             {/* Decorative rings */}
-            <div className="absolute inset-8 border border-[var(--neutral-200)]/40 rounded-full" />
-            <div className="absolute inset-16 border border-[var(--neutral-200)]/30 rounded-full" />
+            <div className="absolute inset-8 border border-[var(--neutral-700)]/40 rounded-full" />
+            <div className="absolute inset-16 border border-[var(--neutral-700)]/30 rounded-full" />
             
             <div className="relative z-10 p-4 sm:p-8 animate-float">
               <Image
@@ -55,25 +55,25 @@ export function FeaturedProductSection({
           {/* Product Details - Right Side */}
           <div className="text-center lg:text-start">
             {/* Eyebrow */}
-            <p className="text-eyebrow text-[var(--brand-600)] mb-3 font-semibold">
+            <p className="text-eyebrow text-[var(--brand-400)] mb-3 font-semibold">
               {tFeatured("eyebrow")}
             </p>
 
             {/* Product Name */}
-            <h2 className="text-display text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--neutral-900)] mb-5">
+            <h2 className="text-display text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5">
               {product.name}
             </h2>
 
             {/* Rating */}
             <div className="flex items-center justify-center lg:justify-start gap-3 mb-5">
               <StarRating rating={product.rating} size="md" />
-              <span className="text-sm font-medium text-[var(--neutral-500)] tracking-wide">
+              <span className="text-sm font-medium text-[var(--neutral-400)] tracking-wide">
                 {product.reviewsCount.toLocaleString()} {tCommon("reviews")}
               </span>
             </div>
 
             {/* Description */}
-            <p className="text-[var(--neutral-600)] text-base md:text-lg leading-relaxed max-w-md mx-auto lg:mx-0 mb-8">
+            <p className="text-[var(--neutral-300)] text-base md:text-lg leading-relaxed max-w-md mx-auto lg:mx-0 mb-8">
               {tFeatured("description")}
             </p>
 

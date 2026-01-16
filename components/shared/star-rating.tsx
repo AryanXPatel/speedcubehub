@@ -39,7 +39,7 @@ export function StarRating({
 
   const emptyColor = isFlagship
     ? "text-[var(--neutral-600)]"
-    : "text-[var(--neutral-300)] dark:text-[var(--neutral-600)]";
+    : "text-[var(--neutral-600)]";
 
   return (
     <div className={cn("flex items-center gap-0.5", className)}>

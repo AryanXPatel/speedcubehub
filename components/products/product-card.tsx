@@ -67,7 +67,7 @@ export function ProductCard({
     <div
       className={cn(
         "group relative flex flex-col rounded-xl overflow-hidden",
-        "bg-white",
+        "bg-card",
         "border border-[var(--neutral-200)]",
         "transition-all duration-300",
         "hover:border-[var(--neutral-300)]",
@@ -80,7 +80,7 @@ export function ProductCard({
       <div
         className={cn(
           "relative aspect-square overflow-hidden",
-          "bg-[var(--neutral-50)]"
+          "bg-muted"
         )}
       >
         <Link href={`/product/${product.slug}`} className="block h-full">
@@ -111,12 +111,12 @@ export function ProductCard({
             onClick={handleWishlistToggle}
             className={cn(
               "absolute top-2.5 end-2.5 p-2 rounded-full z-20",
-              "bg-white/90 backdrop-blur-sm",
+              "bg-card/95 backdrop-blur-sm",
               "border border-[var(--neutral-200)]",
               "opacity-0 group-hover:opacity-100",
               isWishlisted && "opacity-100 bg-[var(--brand-50)] border-[var(--brand-500)]",
               "transition-all duration-200",
-              "hover:bg-white hover:border-[var(--brand-500)]",
+              "hover:bg-card hover:border-[var(--brand-500)]",
               "hover:scale-105"
             )}
             aria-label={isWishlisted ? t("removeFromWishlist") : t("addToWishlist")}
@@ -148,7 +148,7 @@ export function ProductCard({
             <Button
               variant="secondary"
               size="sm"
-              className="w-full font-medium bg-white hover:bg-[var(--neutral-50)] text-[var(--neutral-900)]"
+              className="w-full font-medium bg-card hover:bg-muted text-white"
             >
               <HugeiconsIcon icon={ViewIcon} className="w-4 h-4 me-1.5" />
               {t("quickView")}
@@ -174,7 +174,7 @@ export function ProductCard({
           <h3
             className={cn(
               "font-semibold line-clamp-2 mb-2",
-              "text-[var(--neutral-900)]",
+              "text-white",
               "transition-colors duration-200",
               "hover:text-[var(--brand-600)]",
               isCompact ? "text-sm" : "text-sm md:text-[15px]"
